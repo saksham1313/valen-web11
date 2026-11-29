@@ -4,7 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Privacy Policy | Valen</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;700;800&display=swap">
+    <link rel="stylesheet" href="styles.css?v=4">
+    <script type="speculationrules">
+    {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/pulse/*"}}]}, "eagerness": "moderate"}]}
+    </script>
     <style>
         .legal-content {
             max-width: 800px;
@@ -39,7 +45,7 @@
     <nav class="navbar">
         <div class="container nav-container">
             <a href="index.html" class="logo-container">
-                <img src="logo.png" alt="Valen Logo" class="logo-img">
+                <img src="logo.png" alt="Valen Logo" class="logo-img" width="42" height="42">
                 <span class="logo-text">Valen</span>
             </a>
         </div>
@@ -48,7 +54,7 @@
     <main class="container">
         <div class="legal-content">
             <h1>Privacy Policy</h1>
-            <p>Last Updated: April 16, 2026</p>
+            <p>Last Updated: November 28, 2026</p>
             
             <p>At Valen, we take your privacy seriously. This policy describes how we handle your data.</p>
             
@@ -56,10 +62,10 @@
             <p>Valen is designed as a local-first application. Your workout data, recovery metrics, and personal training information are stored locally on your device by default.</p>
 
             <h2>2. Optional Cloud Backup</h2>
-            <p>On supported platforms, Valen Pro users may choose to enable cloud backup. When enabled, your exported training data is stored in Firebase Storage under your Google account so you can restore it later. Cloud backup is optional and requires an explicit sign-in.</p>
+            <p>On supported platforms, any Valen user can choose to enable cloud backup for free by creating a Valen account. When enabled, your exported training data is stored in Firebase Storage in a private container tied to your account so you can restore it later. Cloud backup is optional and requires an explicit sign-in.</p>
 
             <h2>3. Personal Data Collection</h2>
-            <p>Valen does not require you to create an account to use the core app. If you choose to enable cloud backup, Google authentication is used only to identify your private backup container.</p>
+            <p>Valen does not require you to create an account to use the core app. If you choose to create one, you can sign in with Google or with an email address and password. Your sign-in (handled by Firebase Authentication) is used only to identify your private backup container and to let you reset your password. We store your email address for this purpose and do not use it for marketing.</p>
 
             <h2>4. No Third-Party Selling</h2>
             <p>We do not sell your data. Outside of the optional cloud backup flow you initiate, Valen does not upload your workout data to our servers.</p>
@@ -78,7 +84,7 @@
 
     <footer class="footer">
         <div class="container">
-            <img src="logo.png" alt="Valen Logo" class="footer-logo">
+            <img src="logo.png" alt="Valen Logo" class="footer-logo" width="42" height="42" loading="lazy">
             <p class="footer-motto">Train smarter. Recover better.</p>
             <div class="footer-nav">
                 <a href="privacy.html">Privacy Policy</a>

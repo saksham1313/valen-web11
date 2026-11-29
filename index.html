@@ -61,7 +61,8 @@
     "featureList": [
         "Recovery tracking for 24 muscle subzones",
         "Hour by hour fatigue decay",
-        "Subzone diagnosis and corrective sessions",
+        "Subzone diagnosis and fix-the-gaps sessions",
+        "Strength trends and personal records",
         "Adaptive weekly plan with 4 to 6 week training blocks",
         "Saved routines",
         "Quick Log",
@@ -70,7 +71,7 @@
         "209 exercises mapped to subzones",
         "Home screen widgets",
         "Works offline",
-        "Optional encrypted cloud backup",
+        "Free encrypted cloud backup",
         "No ads",
         "No account required",
         "Export and import your data as JSON"
@@ -123,7 +124,7 @@
             "name": "What is free and what is Pro?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Free: the full recovery map, unlimited logging and history, 209 exercises, daily suggestions, saved routines, rest timer, plate calculator and the overload streak. Pro: adaptive weekly plan and training blocks, corrective session, score breakdowns, strain vs recovery, split over time, physique trajectory, Smart Rest, widgets and encrypted cloud backup. $24.99 a year or $49.99 once."
+                "text": "Free: the full recovery map, unlimited logging and history, 209 exercises, the volume split ring, balance, saved routines, rest timer, plate calculator, the overload streak and encrypted cloud backup with a free account. Pro: adaptive weekly plan and training blocks, strength trends and records, fix-the-gaps sessions, split over time, physique trajectory, Smart Rest and widgets. $24.99 a year or $49.99 once."
             }
         },
         {
@@ -147,7 +148,7 @@
             "name": "Does it work offline? Is my data private?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes to both. Logging and every recovery calculation run on your phone, and there is no account. Cloud backup is optional, encrypted, Pro only, and deletable. Anonymous analytics and crash reports are on by default and can be turned off in Settings."
+                "text": "Yes to both. Logging and every recovery calculation run on your phone, and an account is optional. Cloud backup is free with a Google or email account, encrypted, and deletable. Anonymous analytics and crash reports are on by default and can be turned off in Settings."
             }
         },
         {
@@ -180,8 +181,11 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=3">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;700;800&display=swap">
+    <link rel="stylesheet" href="styles.css?v=4">
+    <script type="speculationrules">
+    {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/pulse/*"}}]}, "eagerness": "moderate"}]}
+    </script>
     <link rel="stylesheet" href="home.css?v=45">
 
     <!-- PostHog -->
@@ -234,7 +238,7 @@
     <nav class="navbar">
         <div class="container nav-container">
             <a href="index.html" class="logo-container" aria-label="Valen home">
-                <img src="logo.png" alt="Valen Logo" class="logo-img">
+                <img src="logo.png" alt="Valen Logo" class="logo-img" width="42" height="42">
                 <span class="logo-text">Valen</span>
             </a>
             <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
@@ -556,25 +560,25 @@
 
                 <div class="h-feature rv" id="diagnosis">
                     <div class="h-fcopy">
-                        <span class="h-eyebrow">Diagnosis</span><span class="h-pro">Pro</span>
+                        <span class="h-eyebrow">Diagnosis</span>
                         <h3>Finds what is lagging. Builds the fix.</h3>
                         <p>Spots subzones getting too little volume, then builds a short session to fix them.</p>
                     </div>
-                    <div class="h-fvisual pair"><div class="h-phone"><img src="assets/app/07-corrective.jpg" alt="Valen corrective session card showing one gap to close and an 8 minute session" width="720" height="1560" loading="lazy"></div><div class="h-phone"><img src="assets/app/10b-zone-detail.jpg" alt="Valen legs volume split showing each subzone against its ideal range" width="720" height="1560" loading="lazy"></div></div>
+                    <div class="h-fvisual pair"><div class="h-phone"><img src="assets/app/07-corrective.jpg" alt="Valen fix the gaps card showing obliques and hamstrings behind, each with the exercise that fixes it" width="720" height="1560" loading="lazy"></div><div class="h-phone"><img src="assets/app/10b-zone-detail.jpg" alt="Valen legs volume split showing each subzone against its ideal range" width="720" height="1560" loading="lazy"></div></div>
                 </div>
 
                 <div class="h-feature rv flip">
                     <div class="h-fcopy">
-                        <span class="h-eyebrow">Daily suggestions</span>
-                        <h3>What to train today.</h3>
-                        <p>Sessions ranked by how ready each muscle is. Exercises pre-filled.</p>
+                        <span class="h-eyebrow">Progression</span>
+                        <h3>Watch your build shift.</h3>
+                        <p>How each muscle's share of your training moved over 3 months, and the weak spots worth fixing next.</p>
                     </div>
-                    <div class="h-fvisual"><div class="h-phone"><img src="assets/app/06-suggestions.jpg" alt="Valen suggested sessions list with legs, balanced and light sessions" width="720" height="1560" loading="lazy"></div></div>
+                    <div class="h-fvisual pair"><div class="h-phone"><img src="assets/app/13-progression-trends.jpg" alt="Valen progression trends showing mid chest, front delts and rear delts moving into their healthy ranges over three months" width="720" height="1560" loading="lazy"></div><div class="h-phone"><img src="assets/app/14-weak-spots.jpg" alt="Valen weak spots showing obliques and hamstrings below their target share with easy exercises to add" width="720" height="1560" loading="lazy"></div></div>
                 </div>
 
                 <div class="h-feature rv" id="planner">
                     <div class="h-fcopy">
-                        <span class="h-eyebrow">Weekly plan</span><span class="h-pro">Pro</span>
+                        <span class="h-eyebrow">Weekly plan</span>
                         <h3>A plan that moves with your recovery.</h3>
                         <p>Reshuffles your week when a muscle isn't ready. Runs 4 to 6 week blocks.</p>
                     </div>
@@ -583,11 +587,11 @@
 
                 <div class="h-feature rv flip">
                     <div class="h-fcopy">
-                        <span class="h-eyebrow">Insights and progress</span><span class="h-pro">Pro</span>
+                        <span class="h-eyebrow">Insights and progress</span>
                         <h3>See where your volume goes.</h3>
-                        <p>Push vs pull, weekly targets, strain vs recovery, and a 3 month trend.</p>
+                        <p>Where your sets went over 7, 14 or 28 days, which lifts are climbing, and every new record.</p>
                     </div>
-                    <div class="h-fvisual pair"><div class="h-phone"><img src="assets/app/03-insights.jpg" alt="Valen insights showing volume split and fatigue now" width="720" height="1560" loading="lazy"></div><div class="h-phone"><img src="assets/app/13-progression-trends.jpg" alt="Valen progression trends showing which muscles are improving and slipping over three months" width="720" height="1560" loading="lazy"></div></div>
+                    <div class="h-fvisual pair"><div class="h-phone"><img src="assets/app/03-insights.jpg" alt="Valen insights ring showing where 265 sets went across six muscle groups in 28 days" width="720" height="1560" loading="lazy"></div><div class="h-phone"><img src="assets/app/27-strength.jpg" alt="Valen strength card showing five lifts climbing with trend lines and recent records" width="720" height="1560" loading="lazy"></div></div>
                 </div>
             </div>
         </section>
@@ -629,19 +633,19 @@
         <section class="h-section" id="gym">
             <div class="h-wrap">
                 <h2 class="h-h2">Keep your routine.</h2>
-                <p class="h-lead">Saved routines with readiness dots. Physique goals. Built for one hand.</p>
+                <p class="h-lead">Saved routines with readiness dots. Search by muscle. Built for one hand.</p>
                 <div class="h-strip rv">
-                    <figure class="h-shot"><div class="h-phone"><img src="assets/app/11-routines.jpg" alt="Valen saved routines list with readiness tags" width="720" height="1560" loading="lazy"></div><figcaption>Routines with readiness tags</figcaption></figure>
-                    <figure class="h-shot"><div class="h-phone"><img src="assets/app/16-physique-goals.jpg" alt="Valen physique goal picker with Balanced, V-Taper, Wide Frame, Fuller Chest, Bigger Arms and Stronger Base" width="720" height="1560" loading="lazy"></div><figcaption>Physique goals</figcaption></figure>
+                    <figure class="h-shot"><div class="h-phone"><img src="assets/app/11-routines.jpg" alt="Valen saved routines for push, pull and legs, each marked primed" width="720" height="1560" loading="lazy"></div><figcaption>Routines with readiness tags</figcaption></figure>
+                    <figure class="h-shot"><div class="h-phone"><img src="assets/app/22-library.jpg" alt="Valen exercise library filtered to shoulders and rear delts" width="720" height="1560" loading="lazy"></div><figcaption>Find exercises by muscle</figcaption></figure>
                     <figure class="h-shot"><div class="h-phone"><img src="assets/app/24-quick-log.jpg" alt="Valen Quick Log with muscle groups and a set count" width="720" height="1560" loading="lazy"></div><figcaption>Quick Log</figcaption></figure>
-                    <figure class="h-shot"><div class="h-phone"><img src="assets/app/18-rest-timer.jpg" alt="Valen rest timer counting down between sets" width="720" height="1560" loading="lazy"></div><figcaption>Rest timer</figcaption></figure>
+                    <figure class="h-shot"><div class="h-phone"><img src="assets/app/18-rest-timer.jpg" alt="Valen bench press card with three logged sets, last set and PR, and the rest timer running" width="720" height="1560" loading="lazy"></div><figcaption>Rest timer</figcaption></figure>
                 </div>
                 <div class="h-chips">
-                    <span>Smart Rest <em>Pro</em></span>
+                    <span>Smart Rest</span>
                     <span>Plate calculator</span>
                     <span>Warm-up, drop and failure sets</span>
                     <span>Search that gets "db curl"</span>
-                    <span>Home widgets <em>Pro</em></span>
+                    <span>Home widgets</span>
                     <span>kg or lb</span>
                     <span>Fully offline</span>
                     <span>No account</span>
@@ -661,7 +665,7 @@
                     <div class="h-card win rv">
                         <h3>Pro</h3>
                         <div class="cost">$24.99 a year, or $49.99 once</div>
-                        <p>Weekly plan, diagnosis, insights, Smart Rest, widgets, backup.</p>
+                        <p>Weekly plan, diagnosis, strength trends, Smart Rest, widgets.</p>
                     </div>
                 </div>
                 <div class="h-links" aria-label="More">
@@ -689,7 +693,7 @@
                     </details>
                     <details class="rv">
                         <summary>What is free and what is Pro?</summary>
-                        <p>Free: the full recovery map, unlimited logging and history, 209 exercises, daily suggestions, saved routines, rest timer, plate calculator and the overload streak. Pro: adaptive weekly plan and training blocks, corrective session, score breakdowns, strain vs recovery, split over time, physique trajectory, Smart Rest, widgets and encrypted cloud backup. $24.99 a year or $49.99 once.</p>
+                        <p>Free: the full recovery map, unlimited logging and history, 209 exercises, the volume split ring, balance, saved routines, rest timer, plate calculator, the overload streak and encrypted cloud backup with a free account. Pro: adaptive weekly plan and training blocks, strength trends and records, fix-the-gaps sessions, split over time, physique trajectory, Smart Rest and widgets. $24.99 a year or $49.99 once.</p>
                     </details>
                     <details class="rv">
                         <summary>What is the corrective session?</summary>
@@ -701,7 +705,7 @@
                     </details>
                     <details class="rv">
                         <summary>Does it work offline? Is my data private?</summary>
-                        <p>Yes to both. Logging and every recovery calculation run on your phone, and there is no account. Cloud backup is optional, encrypted, Pro only, and deletable. Anonymous analytics and crash reports are on by default and can be turned off in Settings.</p>
+                        <p>Yes to both. Logging and every recovery calculation run on your phone, and an account is optional. Cloud backup is free with a Google or email account, encrypted, and deletable. Anonymous analytics and crash reports are on by default and can be turned off in Settings.</p>
                     </details>
                     <details class="rv">
                         <summary>How is it different from Hevy, Strong or Fitbod?</summary>
@@ -746,7 +750,7 @@
     <footer class="footer">
         <div class="container footer-inner">
             <div class="footer-brand">
-                <img src="logo.png" alt="Valen Logo" class="footer-logo">
+                <img src="logo.png" alt="Valen Logo" class="footer-logo" width="42" height="42" loading="lazy">
                 <p class="footer-motto">Built by people who got tired of wasted sessions.</p>
             </div>
             <div class="footer-nav">

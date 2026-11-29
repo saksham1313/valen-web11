@@ -1,4 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;700;800&display=swap');
+/* Fonts are linked from each page's <head> so they start downloading in parallel with this file. */
+
+/* Native cross-fade between pages. Browsers without support ignore it. */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
 
 @keyframes heroReveal {
     0% {
@@ -36,6 +42,7 @@
 
 
 :root {
+    color-scheme: dark;
     --bg: #081317;
     --bg-2: #0C171D;
     --panel: #10212B;
@@ -441,7 +448,7 @@ button,
     left: 0;
     right: 0;
     bottom: 0;
-    background-image: url('assets/hero.png');
+    background-image: url('assets/hero-bg.webp');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;

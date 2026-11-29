@@ -58,7 +58,13 @@
         .caffeine-article li { margin-bottom: 14px; }
         .caffeine-article .article-note { font-size: 14px; color: var(--text-faint); border-top: 1px solid rgba(255,255,255,0.08); padding-top: 20px; }
     </style>
-    <link rel="stylesheet" href="styles.css?v=3">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;700;800&display=swap">
+    <link rel="stylesheet" href="styles.css?v=4">
+    <script type="speculationrules">
+    {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/pulse/*"}}]}, "eagerness": "moderate"}]}
+    </script>
     <link rel="stylesheet" href="blog-visuals.css?v=1">
     <script defer src="blog-visuals.js?v=1"></script>
 
@@ -112,7 +118,7 @@
     <nav class="navbar">
         <div class="container nav-container">
             <a href="index.html" class="logo-container" aria-label="Valen home">
-                <img src="logo.png" alt="Valen Logo" class="logo-img">
+                <img src="logo.png" alt="Valen Logo" class="logo-img" width="42" height="42">
                 <span class="logo-text">Valen</span>
             </a>
             <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
@@ -229,7 +235,7 @@
     <footer class="footer">
         <div class="container footer-inner">
             <div class="footer-brand">
-                <img src="logo.png" alt="Valen Logo" class="footer-logo">
+                <img src="logo.png" alt="Valen Logo" class="footer-logo" width="42" height="42" loading="lazy">
                 <p class="footer-motto">Built by people who got tired of wasted sessions.</p>
             </div>
             <div class="footer-nav">
