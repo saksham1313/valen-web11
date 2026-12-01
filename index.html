@@ -87,13 +87,15 @@
             "@type": "Offer",
             "name": "Valen Pro Yearly",
             "price": "24.99",
-            "priceCurrency": "USD"
+            "priceCurrency": "USD",
+            "description": "Annual subscription on Google Play. New installs get Pro free for 14 days first, no card needed."
         },
         {
             "@type": "Offer",
             "name": "Valen Pro Lifetime",
             "price": "49.99",
-            "priceCurrency": "USD"
+            "priceCurrency": "USD",
+            "description": "One-time purchase on Google Play. New installs get Pro free for 14 days first, no card needed."
         }
     ]
 }
@@ -124,7 +126,15 @@
             "name": "What is free and what is Pro?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Free: the full recovery map, unlimited logging and history, 209 exercises, the volume split ring, balance, saved routines, rest timer, plate calculator, the overload streak and encrypted cloud backup with a free account. Pro: adaptive weekly plan and training blocks, strength trends and records, fix-the-gaps sessions, split over time, physique trajectory, Smart Rest and widgets. $24.99 a year or $49.99 once."
+                "text": "New installs get Pro free for 14 days, with no card and no sign-up. After that, free keeps the full recovery map, unlimited logging and history, 209 exercises, the volume split ring, balance, saved routines, rest timer, plate calculator, the consistency streak, the share card and encrypted cloud backup with a free account. Pro adds the adaptive weekly plan and training blocks, strength trends and records, fix-the-gaps sessions, split over time, physique trajectory, Smart Rest and widgets. $24.99 a year or $49.99 once."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Is there a free trial of Pro?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Pro is free for 14 days, starting when you finish setup. No card and no sign-up. When it ends you drop to the free plan, unless you pick yearly or lifetime on Google Play."
             }
         },
         {
@@ -186,7 +196,7 @@
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/pulse/*"}}]}, "eagerness": "moderate"}]}
     </script>
-    <link rel="stylesheet" href="home.css?v=45">
+    <link rel="stylesheet" href="home.css?v=48">
 
     <!-- PostHog -->
     <script>
@@ -275,6 +285,25 @@
             </div>
         </section>
 
+        <!-- Sub-hero: the core loop in one look. Log sets, recovery updates. -->
+        <section class="h-section h-loop" id="loop" aria-labelledby="loop-title">
+            <div class="h-wrap">
+                <div class="h-feature">
+                    <div class="h-fcopy">
+                        <span class="h-eyebrow">How you use it</span>
+                        <h2 class="h-h2" id="loop-title">Log your sets. See what's recovered.</h2>
+                        <p>Pick an exercise, tap your sets, start rest. Each set updates recovery for the exact muscles it worked.</p>
+                        <ol class="h-loop-steps">
+                            <li><b>Log</b><span>Weight and reps, one tap per set.</span></li>
+                            <li><b>Rest</b><span>A timer for every set.</span></li>
+                            <li><b>Read</b><span>Your body map, by muscle part.</span></li>
+                        </ol>
+                    </div>
+                    <div class="h-fvisual pair"><div class="h-phone"><img src="assets/app/18-rest-timer.jpg" alt="Valen workout screen for barbell bench press with three sets of 65 kg for 8 reps logged, last and best set shown, and the rest timer running at 3:46" width="720" height="1560" fetchpriority="high"></div><div class="h-phone"><img src="assets/app/01-recovery-map.jpg" alt="Valen recovery map with front and back body coloured by how recovered each muscle is" width="720" height="1560" loading="lazy"></div></div>
+                </div>
+            </div>
+        </section>
+
         <div class="h-proof">
             <div class="h-wrap h-proof-grid">
                 <div class="h-proof-item"><div class="h-proof-num">24</div><div class="h-proof-label">muscle subzones, not 6 muscle groups</div></div>
@@ -282,6 +311,22 @@
                 <div class="h-proof-item"><div class="h-proof-num">0</div><div class="h-proof-label">wearables needed</div></div>
             </div>
         </div>
+
+        <section class="h-section" id="screens" aria-labelledby="screens-title">
+            <div class="h-wrap">
+                <h2 class="h-h2" id="screens-title">See it in the app.</h2>
+                <p class="h-lead">The same screens you see on Google Play. Swipe through.</p>
+                <div class="h-play-strip" role="region" aria-label="Valen app screenshots" tabindex="0">
+                    <figure class="h-play"><img src="assets/screenshots/play-07.webp" alt="Valen workout logger for barbell bench press with three sets of 65 kg for 8 reps logged, last and best sets shown, and the rest timer at 3:46" width="540" height="960" loading="lazy" decoding="async"></figure>
+                    <figure class="h-play"><img src="assets/screenshots/play-01.webp" alt="Valen home screen recovery map, front and back body coloured by recovery with arms, chest, core, shoulders, back and legs labelled, and a Start workout button" width="540" height="960" loading="lazy" decoding="async"></figure>
+                    <figure class="h-play"><img src="assets/screenshots/play-02.webp" alt="Valen legs detail over a 21-day window: quads 26%, calves 22% marked high, glutes 21%, and hamstrings 13% marked critical and undertrained" width="540" height="960" loading="lazy" decoding="async"></figure>
+                    <figure class="h-play"><img src="assets/screenshots/play-03.webp" alt="Valen barbell bench press detail with mid chest as the primary muscle, an estimated 1RM of 80.7 kg, a 65 kg PR and a strength trend chart" width="540" height="960" loading="lazy" decoding="async"></figure>
+                    <figure class="h-play"><img src="assets/screenshots/play-04.webp" alt="Valen Insights ring showing 265 sets over 28 days split across chest, back, shoulders, arms, legs and core, with legs at 27% and core at 4%, and a balance score of 82" width="540" height="960" loading="lazy" decoding="async"></figure>
+                    <figure class="h-play"><img src="assets/screenshots/play-05.webp" alt="Valen weekly plan for block 1, week 1 of 5, with 3 of 5 sessions done, today set as a rest day and back, arms and shoulders ready by tomorrow" width="540" height="960" loading="lazy" decoding="async"></figure>
+                    <figure class="h-play"><img src="assets/screenshots/play-06.webp" alt="Valen exercise library filtered to rear delts, listing reverse pec deck, prone rear delt raise, reverse fly, band pull-apart, face pull and prone Y-raise" width="540" height="960" loading="lazy" decoding="async"></figure>
+                </div>
+            </div>
+        </section>
 
         <section class="h-section" id="problem">
             <div class="h-wrap">
@@ -602,7 +647,7 @@
                 <div class="h-tablewrap rv">
                     <table class="h-table">
                         <thead><tr><th class="corner"></th><th class="v" scope="col"><img src="assets/logos/valen.png" alt="" width="40" height="40" loading="lazy"><span>Valen</span></th><th class="" scope="col"><img src="assets/logos/hevy.png" alt="" width="40" height="40" loading="lazy"><span>Hevy</span></th><th class="" scope="col"><img src="assets/logos/strong.png" alt="" width="40" height="40" loading="lazy"><span>Strong</span></th><th class="" scope="col"><img src="assets/logos/fitbod.png" alt="" width="40" height="40" loading="lazy"><span>Fitbod</span></th></tr></thead>
-                        <tbody><tr><th scope="row">Recovery tracking</th><td class="v"><span class="c tx">24 subzones</span></td><td><span class="c n" aria-label="No">&#10005;</span></td><td><span class="c n" aria-label="No">&#10005;</span></td><td><span class="c tx">Per muscle group</span></td></tr><tr><th scope="row">Upper vs lower chest, separately</th><td class="v"><span class="c y" aria-label="Yes">&#10003;</span></td><td><span class="c n" aria-label="No">&#10005;</span></td><td><span class="c n" aria-label="No">&#10005;</span></td><td><span class="c n" aria-label="No">&#10005;</span></td></tr><tr><th scope="row">Finds what is lagging and builds the fix</th><td class="v"><span class="c y" aria-label="Yes">&#10003;</span></td><td><span class="c n" aria-label="No">&#10005;</span></td><td><span class="c n" aria-label="No">&#10005;</span></td><td><span class="c n" aria-label="No">&#10005;</span></td></tr><tr><th scope="row">Plan that adapts to your recovery</th><td class="v"><span class="c y" aria-label="Yes">&#10003;</span></td><td><span class="c n" aria-label="No">&#10005;</span></td><td><span class="c n" aria-label="No">&#10005;</span></td><td><span class="c tx">Generates each session</span></td></tr><tr><th scope="row">Push and pull balance</th><td class="v"><span class="c y" aria-label="Yes">&#10003;</span></td><td><span class="c tx">Basic</span></td><td><span class="c n" aria-label="No">&#10005;</span></td><td><span class="c y" aria-label="Yes">&#10003;</span></td></tr><tr><th scope="row">Social feed</th><td class="v"><span class="c n" aria-label="No">&#10005;</span></td><td><span class="c y" aria-label="Yes">&#10003;</span></td><td><span class="c n" aria-label="No">&#10005;</span></td><td><span class="c n" aria-label="No">&#10005;</span></td></tr><tr><th scope="row">Smartwatch app</th><td class="v"><span class="c n" aria-label="No">&#10005;</span></td><td><span class="c y" aria-label="Yes">&#10003;</span></td><td><span class="c y" aria-label="Yes">&#10003;</span></td><td><span class="c y" aria-label="Yes">&#10003;</span></td></tr><tr><th scope="row">Offline, no account</th><td class="v"><span class="c y" aria-label="Yes">&#10003;</span></td><td><span class="c tx">Syncs</span></td><td><span class="c y" aria-label="Yes">&#10003;</span></td><td><span class="c n" aria-label="No">&#10005;</span></td></tr><tr><th scope="row">Free to start</th><td class="v"><span class="c tx">Yes</span></td><td><span class="c tx">Limited</span></td><td><span class="c tx">Limited</span></td><td><span class="c tx">7-day trial</span></td></tr><tr><th scope="row">Platforms</th><td class="v"><span class="c tx">Android, iOS soon</span></td><td><span class="c tx">iOS, Android</span></td><td><span class="c tx">iOS, Android</span></td><td><span class="c tx">iOS, Android</span></td></tr></tbody>
+                        <tbody><tr><th scope="row">Recovery tracking</th><td class="v"><span class="c tx">24 subzones</span></td><td><span class="c n" aria-label="No">&#10005;</span></td><td><span class="c n" aria-label="No">&#10005;</span></td><td><span class="c tx">Per muscle group</span></td></tr><tr><th scope="row">Upper vs lower chest, separately</th><td class="v"><span class="c y" aria-label="Yes">&#10003;</span></td><td><span class="c n" aria-label="No">&#10005;</span></td><td><span class="c n" aria-label="No">&#10005;</span></td><td><span class="c n" aria-label="No">&#10005;</span></td></tr><tr><th scope="row">Finds what is lagging and builds the fix</th><td class="v"><span class="c y" aria-label="Yes">&#10003;</span></td><td><span class="c n" aria-label="No">&#10005;</span></td><td><span class="c n" aria-label="No">&#10005;</span></td><td><span class="c n" aria-label="No">&#10005;</span></td></tr><tr><th scope="row">Plan that adapts to your recovery</th><td class="v"><span class="c y" aria-label="Yes">&#10003;</span></td><td><span class="c n" aria-label="No">&#10005;</span></td><td><span class="c n" aria-label="No">&#10005;</span></td><td><span class="c tx">Generates each session</span></td></tr><tr><th scope="row">Push and pull balance</th><td class="v"><span class="c y" aria-label="Yes">&#10003;</span></td><td><span class="c tx">Basic</span></td><td><span class="c n" aria-label="No">&#10005;</span></td><td><span class="c y" aria-label="Yes">&#10003;</span></td></tr><tr><th scope="row">Social feed</th><td class="v"><span class="c n" aria-label="No">&#10005;</span></td><td><span class="c y" aria-label="Yes">&#10003;</span></td><td><span class="c n" aria-label="No">&#10005;</span></td><td><span class="c n" aria-label="No">&#10005;</span></td></tr><tr><th scope="row">Smartwatch app</th><td class="v"><span class="c n" aria-label="No">&#10005;</span></td><td><span class="c y" aria-label="Yes">&#10003;</span></td><td><span class="c y" aria-label="Yes">&#10003;</span></td><td><span class="c y" aria-label="Yes">&#10003;</span></td></tr><tr><th scope="row">Offline, no account</th><td class="v"><span class="c y" aria-label="Yes">&#10003;</span></td><td><span class="c tx">Syncs</span></td><td><span class="c y" aria-label="Yes">&#10003;</span></td><td><span class="c n" aria-label="No">&#10005;</span></td></tr><tr><th scope="row">Free to start</th><td class="v"><span class="c tx">Yes, plus 14 days of Pro</span></td><td><span class="c tx">Limited</span></td><td><span class="c tx">Limited</span></td><td><span class="c tx">7-day trial</span></td></tr><tr><th scope="row">Platforms</th><td class="v"><span class="c tx">Android, iOS soon</span></td><td><span class="c tx">iOS, Android</span></td><td><span class="c tx">iOS, Android</span></td><td><span class="c tx">iOS, Android</span></td></tr></tbody>
                     </table>
                 </div>
                 <p class="h-note">Based on public information, November 2026. Apps change, so check before you decide. <a href="hevy-vs-strong-vs-valen.html">Hevy and Strong</a>, <a href="fitbod-vs-valen.html">Fitbod</a>, in detail.</p>
@@ -655,17 +700,19 @@
 
         <section class="h-section alt" id="plans">
             <div class="h-wrap">
-                <h2 class="h-h2">Free is the full recovery map.</h2>
+                <h2 class="h-h2">Pro free for 14 days. No card.</h2>
+                <p class="h-lead">Every new install gets Pro when you finish setup. No sign-up. After 14 days you keep the free app, or pick a plan.</p>
                 <div class="h-price">
                     <div class="h-card rv">
                         <h3>Free</h3>
                         <div class="cost">$0, no ads</div>
-                        <p>Recovery map, logging, history, suggestions, routines.</p>
+                        <p>Recovery map, logging, history, rest timer, Insights basics, cloud backup, share card.</p>
                     </div>
                     <div class="h-card win rv">
                         <h3>Pro</h3>
-                        <div class="cost">$24.99 a year, or $49.99 once</div>
-                        <p>Weekly plan, diagnosis, strength trends, Smart Rest, widgets.</p>
+                        <span class="h-trial">Free for 14 days</span>
+                        <div class="cost">Then $24.99 a year, or $49.99 once</div>
+                        <p>Weekly plan, strength trends, fix the gaps, physique trajectory, Smart Rest, widgets.</p>
                     </div>
                 </div>
                 <div class="h-links" aria-label="More">
@@ -693,7 +740,11 @@
                     </details>
                     <details class="rv">
                         <summary>What is free and what is Pro?</summary>
-                        <p>Free: the full recovery map, unlimited logging and history, 209 exercises, the volume split ring, balance, saved routines, rest timer, plate calculator, the overload streak and encrypted cloud backup with a free account. Pro: adaptive weekly plan and training blocks, strength trends and records, fix-the-gaps sessions, split over time, physique trajectory, Smart Rest and widgets. $24.99 a year or $49.99 once.</p>
+                        <p>New installs get Pro free for 14 days, with no card and no sign-up. After that, free keeps the full recovery map, unlimited logging and history, 209 exercises, the volume split ring, balance, saved routines, rest timer, plate calculator, the consistency streak, the share card and encrypted cloud backup with a free account. Pro adds the adaptive weekly plan and training blocks, strength trends and records, fix-the-gaps sessions, split over time, physique trajectory, Smart Rest and widgets. $24.99 a year or $49.99 once.</p>
+                    </details>
+                    <details class="rv">
+                        <summary>Is there a free trial of Pro?</summary>
+                        <p>Yes. Pro is free for 14 days, starting when you finish setup. No card and no sign-up. When it ends you drop to the free plan, unless you pick yearly or lifetime on Google Play.</p>
                     </details>
                     <details class="rv">
                         <summary>What is the corrective session?</summary>

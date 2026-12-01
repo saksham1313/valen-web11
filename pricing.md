@@ -1,23 +1,32 @@
 # Pricing, Valen
 
+## Pro free trial
+- Pro free for 14 days. No card, no sign-up.
+- Starts automatically when a new install finishes onboarding. One trial per install.
+- When it ends, the app drops to the Free plan. Nothing is charged, because no card is taken.
+
 ## Free
 - Price: $0
 - Platform: Google Play (iOS coming soon)
 - Account: Not required, local storage by default
 - Caps: none on logged sessions, saved routines or custom exercises. No ads.
-- Includes: full recovery heatmap (front/back body, updates hour-by-hour), unlimited workout logging, exercise library with muscle-subzone mapping, volume split across six muscle groups, balance score, free encrypted cloud backup (Google or email account), rest timer with push notification, plate calculator, JSON data export and import, unlimited training history
+- Includes: full recovery heatmap (front/back body, updates hour-by-hour), unlimited workout logging, exercise library with muscle-subzone mapping, Insights basics (volume split across six muscle groups, balance score, consistency streak), free encrypted cloud backup (Google or email account), rest timer with push notification, plate calculator, share card, JSON data export and import, unlimited training history
 
 ## Pro, Yearly
 - Price: $24.99/year (USD, may vary by region/store)
+- Billing: annual subscription through Google Play
 - Includes everything in Free, plus:
-  - Adaptive weekly planner (reschedules training around real-time fatigue, not a fixed split)
-  - Deep muscle insights: subzone drill-down, 48h fatigue forecast, 7-day load trend
-  - Strength trends and records, fix-the-gaps sessions, split over time, training intelligence, physique trajectory
+  - Adaptive weekly plan with training blocks (reshuffles around what has recovered, not a fixed split)
+  - Strength trends and records
+  - Fix-the-gaps corrective sessions for muscles falling behind
+  - Split over time
+  - Physique trajectory (balance over time)
   - Smart Rest timer (rest time adjusts to the set)
   - Home-screen widgets
 
 ## Pro, Lifetime
 - Price: $49.99 one-time (USD, may vary by region/store)
+- Billing: one-time purchase through Google Play
 - Includes: everything in Pro Yearly, paid once instead of annually
 - Note: pays for itself vs. the yearly plan in under 2 years
 
@@ -28,4 +37,4 @@
 - Recovery is estimated from logged sets, not measured. It is not medical advice.
 - Details: https://www.valenapp.tech/what-valen-does-not-do.html
 
-Last updated: 2026-11-30
+Last updated: 2026-12-02

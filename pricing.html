@@ -8,7 +8,7 @@
     <title>Pricing | Valen</title>
     <link rel="canonical" href="https://www.valenapp.tech/pricing.html">
     <meta name="description"
-        content="Valen pricing: the full recovery map and unlimited logging on every plan, and Pro at $24.99 a year or $49.99 once for adaptive weekly planning, strength trends and deeper insights. Cloud backup is free.">
+        content="Valen Pro is free for 14 days, no card. Then $24.99 a year or $49.99 once for the adaptive weekly plan, strength trends and deeper insights. The recovery map, logging and cloud backup stay free.">
 
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -16,7 +16,7 @@
 
     <meta property="og:title" content="Pricing | Valen">
     <meta property="og:description"
-        content="Valen pricing: the full recovery map and unlimited logging on every plan, and Pro at $24.99 a year or $49.99 once for adaptive weekly planning, strength trends and deeper insights. Cloud backup is free.">
+        content="Valen Pro is free for 14 days, no card. Then $24.99 a year or $49.99 once for the adaptive weekly plan, strength trends and deeper insights. The recovery map, logging and cloud backup stay free.">
     <meta property="og:image" content="https://www.valenapp.tech/og-image.png">
     <meta property="og:url" content="https://www.valenapp.tech/pricing.html">
     <meta property="og:type" content="website">
@@ -24,7 +24,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Pricing | Valen">
     <meta name="twitter:description"
-        content="Valen pricing: the full recovery map and unlimited logging on every plan, and Pro at $24.99 a year or $49.99 once for adaptive weekly planning, strength trends and deeper insights. Cloud backup is free.">
+        content="Valen Pro is free for 14 days, no card. Then $24.99 a year or $49.99 once for the adaptive weekly plan, strength trends and deeper insights. The recovery map, logging and cloud backup stay free.">
     <meta name="twitter:image" content="https://www.valenapp.tech/og-image.png">
 
     
@@ -35,7 +35,7 @@
     "name": "Valen",
     "applicationCategory": "HealthApplication",
     "operatingSystem": "Android",
-    "description": "Unlock weekly planning, strength trends and advanced recovery insights in Valen.",
+    "description": "Valen Pro is free for 14 days for new installs, with no card and no sign-up. Then yearly or lifetime on Google Play.",
     "url": "https://www.valenapp.tech/pricing.html",
     "image": "https://www.valenapp.tech/og-image.png",
     "offers": [
@@ -44,6 +44,7 @@
             "name": "Valen Pro Yearly",
             "price": "24.99",
             "priceCurrency": "USD",
+            "description": "Annual subscription on Google Play. New installs get Pro free for 14 days first, no card needed.",
             "url": "https://www.valenapp.tech/pricing.html",
             "availability": "https://schema.org/InStock"
         },
@@ -52,6 +53,7 @@
             "name": "Valen Pro Lifetime",
             "price": "49.99",
             "priceCurrency": "USD",
+            "description": "One-time purchase on Google Play. New installs get Pro free for 14 days first, no card needed.",
             "url": "https://www.valenapp.tech/pricing.html",
             "availability": "https://schema.org/InStock"
         }
@@ -65,6 +67,14 @@
     "mainEntity": [
         {
             "@type": "Question",
+            "name": "Is there a free trial of Pro?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Every new install gets Pro free for 14 days, starting when you finish setup. No card and no sign-up. When it ends you drop to the free plan, unless you pick yearly or lifetime."
+            }
+        },
+        {
+            "@type": "Question",
             "name": "How much does Valen Pro cost?",
             "acceptedAnswer": {
                 "@type": "Answer",
@@ -76,7 +86,7 @@
             "name": "Is the free plan a trial?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "No. It is permanent. You get the full recovery map, unlimited logging, the subzone exercise library and unlimited history, with no account and no payment. Fitbod, for comparison, gives a 7-day trial before it asks you to pay."
+                "text": "No. Free is permanent. You keep the full recovery map, unlimited logging, the subzone exercise library and unlimited history, with no account and no payment. The 14-day trial is for Pro only."
             }
         },
         {
@@ -130,7 +140,7 @@
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/pulse/*"}}]}, "eagerness": "moderate"}]}
     </script>
-    <link rel="stylesheet" href="home.css?v=44">
+    <link rel="stylesheet" href="home.css?v=46">
 
     <!-- PostHog -->
     <script>
@@ -205,8 +215,8 @@
     <main>
         <section class="h-section" style="padding-top: 72px;">
             <div class="h-wrap">
-                <h1 class="h-h2" style="font-size: clamp(2.4rem, 5.4vw, 3.8rem);">Free is the full recovery map.</h1>
-                <p class="h-lead">Pro adds planning and deeper insights. Yearly or once. Local pricing shows at checkout on Google Play.</p>
+                <h1 class="h-h2" style="font-size: clamp(2.4rem, 5.4vw, 3.8rem);">Pro free for 14 days. No card.</h1>
+                <p class="h-lead">Pro starts when you finish setup. No sign-up. After 14 days you keep the free app, or pick yearly or lifetime on Google Play.</p>
 
                 <div class="h-price">
                     <div class="h-card rv">
@@ -219,18 +229,22 @@
                             <li>Daily session suggestions</li>
                             <li>Saved routines</li>
                             <li>Rest timer and plate calculator</li>
-                            <li>Overload streak</li>
+                            <li>Insights basics: split, balance, streak</li>
+                            <li>Cloud backup with a free account</li>
+                            <li>Share card</li>
                             <li>JSON export and import</li>
                         </ul>
                         <div class="h-cta-row"><a href="https://play.google.com/store/apps/details?id=com.valen.health" class="h-btn h-btn-ghost" target="_blank" rel="noreferrer" data-cta="pricing-free">Get Valen</a></div>
                     </div>
                     <div class="h-card win rv">
                         <h3>Pro</h3>
+                        <span class="h-trial">Free for 14 days, no card</span>
                         <div class="cost">Everything in Free, plus</div>
                         <ul>
-                            <li>Weekly plan and training blocks</li>
-                            <li>Diagnosis and fix-the-gaps sessions</li>
-                            <li>Strength trends and records, split over time</li>
+                            <li>Adaptive weekly plan and training blocks</li>
+                            <li>Strength trends and records</li>
+                            <li>Fix-the-gaps sessions</li>
+                            <li>Split over time</li>
                             <li>Physique trajectory</li>
                             <li>Smart Rest</li>
                             <li>Home screen widgets</li>
@@ -239,10 +253,10 @@
                             <div><b>$24.99</b><span>a year, cancel any time</span></div>
                             <div><b>$49.99</b><span>once, yours for good</span></div>
                         </div>
-                        <div class="h-cta-row"><a href="https://play.google.com/store/apps/details?id=com.valen.health" class="h-btn h-btn-primary" target="_blank" rel="noreferrer" data-cta="pricing-pro"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l220.7-221.2 60.1 60.1L104.6 499z"/></svg> Get Valen Pro</a></div>
+                        <div class="h-cta-row"><a href="https://play.google.com/store/apps/details?id=com.valen.health" class="h-btn h-btn-primary" target="_blank" rel="noreferrer" data-cta="pricing-pro"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l220.7-221.2 60.1 60.1L104.6 499z"/></svg> Try Pro free for 14 days</a></div>
                     </div>
                 </div>
-                <p class="h-note">Prices are USD references and vary by region.</p>
+                <p class="h-note">Prices are USD references and vary by region. The trial needs no card, so nothing is charged when it ends.</p>
                 <div class="h-links" aria-label="Comparisons">
                     <a href="hevy-vs-strong-vs-valen.html">vs Hevy and Strong</a>
                     <a href="fitbod-vs-valen.html">vs Fitbod</a>
@@ -257,12 +271,16 @@
                 <h2 class="h-h2">Before you buy</h2>
                 <div class="h-faq">
                     <details class="rv">
+                        <summary>Is there a free trial of Pro?</summary>
+                        <p>Yes. Every new install gets Pro free for 14 days, starting when you finish setup. No card and no sign-up. When it ends you drop to the free plan, unless you pick yearly or lifetime.</p>
+                    </details>
+                    <details class="rv">
                         <summary>How much does Valen Pro cost?</summary>
                         <p>$24.99 USD a year or $49.99 USD once. Google Play adjusts the price for your region and shows it in local currency at checkout.</p>
                     </details>
                     <details class="rv">
                         <summary>Is the free plan a trial?</summary>
-                        <p>No. It is permanent. You get the full recovery map, unlimited logging, the subzone exercise library and unlimited history, with no account and no payment. Fitbod, for comparison, gives a 7-day trial before it asks you to pay.</p>
+                        <p>No. Free is permanent. You keep the full recovery map, unlimited logging, the subzone exercise library and unlimited history, with no account and no payment. The 14-day trial is for Pro only.</p>
                     </details>
                     <details class="rv">
                         <summary>Yearly or lifetime?</summary>

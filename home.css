@@ -504,3 +504,33 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     .h-table thead th, .h-table td { min-width: 80px; padding-left: 6px; padding-right: 6px; }
     .h-table thead th.corner { width: 112px; min-width: 112px; }
 }
+
+/* Play Store screenshots strip. Frames are baked into the images, so the card is a thin rim only. */
+.h-play-strip { display: flex; gap: 20px; overflow-x: auto; padding: 36px 4px 14px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: var(--h-line-strong) transparent; }
+.h-play-strip:focus-visible { outline: 2px solid var(--h-teal); outline-offset: 4px; border-radius: 12px; }
+.h-play { flex: 0 0 auto; width: 232px; margin: 0; scroll-snap-align: start; border-radius: 22px; border: 1px solid var(--h-line-strong); overflow: hidden; background: #0E1C24; }
+.h-play img { display: block; width: 100%; height: auto; }
+
+/* Free Pro trial line on pricing cards */
+.h-trial { display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .02em; padding: 5px 12px; border-radius: 99px; border: 1px solid rgba(30, 168, 173, .45); color: var(--h-mint); margin-bottom: 14px; }
+@media (max-width: 768px) {
+    .h-play-strip { margin: 0 -1.25rem; padding: 24px 1.25rem 8px; gap: 14px; scroll-padding: 0 1.25rem; scrollbar-width: none; }
+    .h-play-strip::-webkit-scrollbar { display: none; }
+    .h-play { width: 60vw; max-width: 236px; border-radius: 18px; }
+}
+
+/* Sub-hero: the core loop (log, rest, read) right under the hero. */
+.h-loop { padding-top: 24px; padding-bottom: 8px; }
+.h-loop .h-feature { padding: 24px 0; }
+.h-loop .h-h2 { margin: 8px 0 12px; }
+.h-loop-steps { list-style: none; counter-reset: loop; margin: 22px 0 0; padding: 0; display: grid; gap: 12px; }
+.h-loop-steps li { counter-increment: loop; display: grid; grid-template-columns: 34px auto 1fr; align-items: baseline; gap: 10px; }
+.h-loop-steps li::before { content: counter(loop); width: 28px; height: 28px; border-radius: 14px; border: 1px solid var(--h-line-strong); display: grid; place-items: center; font-weight: 700; font-size: 13px; color: #2DD4BF; align-self: center; }
+.h-loop-steps b { font-weight: 700; color: #fff; }
+.h-loop-steps span { color: rgba(255, 255, 255, .62); }
+@media (max-width: 900px) {
+  .h-loop .h-feature { gap: 28px; }
+  .h-loop-steps li { grid-template-columns: 34px 1fr; row-gap: 0; align-items: center; }
+  .h-loop-steps li::before { grid-row: span 2; }
+  .h-loop-steps span { grid-column: 2; font-size: 14px; }
+}
