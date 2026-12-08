@@ -202,11 +202,13 @@
             api_host: '/pulse',
             ui_host: 'https://eu.posthog.com',
             person_profiles: 'identified_only',
+            respect_dnt: true,
             capture_pageview: true,
             capture_pageleave: true,
             capture_performance: true
         });
     </script>
+    <script defer src="site-analytics.js?v=1"></script>
 </head>
 
 <body class="home">
@@ -226,7 +228,7 @@
                 <span style="font-size: 0.9rem;">Best Apps of the Week #32, read the feature</span>
             </a>
             <div class="store-ribbon-actions">
-                <a href="https://play.google.com/store/apps/details?id=com.valen.health" class="store-button store-button-live"
+                <a href="https://play.google.com/store/apps/details?id=com.valen.health&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dribbon%26utm_campaign%3Dpricing" class="store-button store-button-live"
                     target="_blank" rel="noreferrer">
                     <svg viewBox="0 0 512 512" width="16" height="16" fill="currentColor" style="margin-right: 2px;">
                         <path
@@ -259,7 +261,7 @@
                 <a href="pricing.html">Pricing</a>
                 <a href="blog.html">Blog</a>
                 <a href="index.html#faq">FAQ</a>
-                <a href="https://play.google.com/store/apps/details?id=com.valen.health" class="nav-cta" target="_blank"
+                <a href="https://play.google.com/store/apps/details?id=com.valen.health&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dnav%26utm_campaign%3Dpricing" class="nav-cta" target="_blank"
                     rel="noreferrer">Get Valen</a>
             </div>
         </div>
@@ -287,7 +289,7 @@
                             <li>Share card</li>
                             <li>JSON export and import</li>
                         </ul>
-                        <div class="h-cta-row"><a href="https://play.google.com/store/apps/details?id=com.valen.health" class="h-btn h-btn-ghost" target="_blank" rel="noreferrer" data-cta="pricing-free">Get Valen</a></div>
+                        <div class="h-cta-row"><a href="https://play.google.com/store/apps/details?id=com.valen.health&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dpricing_free%26utm_campaign%3Dpricing" class="h-btn h-btn-ghost" target="_blank" rel="noreferrer" data-cta="pricing-free">Get Valen</a></div>
                     </div>
                     <div class="h-card win rv">
                         <h3>Pro</h3>
@@ -306,7 +308,7 @@
                             <div><b>$24.99</b><span>a year, cancel any time</span></div>
                             <div><b>$49.99</b><span>once, yours for good</span></div>
                         </div>
-                        <div class="h-cta-row"><a href="https://play.google.com/store/apps/details?id=com.valen.health" class="h-btn h-btn-primary" target="_blank" rel="noreferrer" data-cta="pricing-pro"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l220.7-221.2 60.1 60.1L104.6 499z"/></svg> Try Pro free for 14 days</a></div>
+                        <div class="h-cta-row"><a href="https://play.google.com/store/apps/details?id=com.valen.health&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dpricing_pro%26utm_campaign%3Dpricing" class="h-btn h-btn-primary" target="_blank" rel="noreferrer" data-cta="pricing-pro"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l220.7-221.2 60.1 60.1L104.6 499z"/></svg> Try Pro free for 14 days</a></div>
                     </div>
                 </div>
                 <p class="h-note">Prices are USD references and vary by region. The trial needs no card, so nothing is charged when it ends.</p>
@@ -363,7 +365,7 @@
             <div class="h-wrap">
                 <h2 class="h-h2">Know which muscles are ready to train.</h2>
                 <div class="h-cta-row">
-                    <a href="https://play.google.com/store/apps/details?id=com.valen.health" class="h-btn h-btn-primary" target="_blank" rel="noreferrer" data-cta="pricing-final"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l220.7-221.2 60.1 60.1L104.6 499z"/></svg> Get Valen on Google Play</a>
+                    <a href="https://play.google.com/store/apps/details?id=com.valen.health&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dfinal_cta%26utm_campaign%3Dpricing" class="h-btn h-btn-primary" target="_blank" rel="noreferrer" data-cta="pricing-final"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l220.7-221.2 60.1 60.1L104.6 499z"/></svg> Get Valen on Google Play</a>
                 </div>
                 <p class="h-micro">iOS coming soon.</p>
             </div>

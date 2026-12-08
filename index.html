@@ -258,11 +258,13 @@
             api_host: '/pulse',
             ui_host: 'https://eu.posthog.com',
             person_profiles: 'identified_only',
+            respect_dnt: true,
             capture_pageview: true,
             capture_pageleave: true,
             capture_performance: true
         });
     </script>
+    <script defer src="site-analytics.js?v=1"></script>
 </head>
 
 <body class="home">
@@ -282,7 +284,7 @@
                 <span style="font-size: 0.9rem;">Best Apps of the Week #32, read the feature</span>
             </a>
             <div class="store-ribbon-actions">
-                <a href="https://play.google.com/store/apps/details?id=com.valen.health" class="store-button store-button-live"
+                <a href="https://play.google.com/store/apps/details?id=com.valen.health&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dribbon%26utm_campaign%3Dindex" class="store-button store-button-live"
                     target="_blank" rel="noreferrer">
                     <svg viewBox="0 0 512 512" width="16" height="16" fill="currentColor" style="margin-right: 2px;">
                         <path
@@ -314,7 +316,7 @@
                 <a href="pricing.html">Pricing</a>
                 <a href="blog.html">Blog</a>
                 <a href="#faq">FAQ</a>
-                <a href="https://play.google.com/store/apps/details?id=com.valen.health" class="nav-cta" target="_blank"
+                <a href="https://play.google.com/store/apps/details?id=com.valen.health&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dnav%26utm_campaign%3Dindex" class="nav-cta" target="_blank"
                     rel="noreferrer">Get Valen</a>
             </div>
         </div>
@@ -331,7 +333,7 @@
                 <h1>Train what's recovered.<br><em>Rest what's not.</em></h1>
                 <p class="h-sub">Valen tracks recovery for 24 parts of your body from your workout log, then tells you exactly what to train today.</p>
                 <div class="h-cta-row">
-                    <a href="https://play.google.com/store/apps/details?id=com.valen.health" class="h-btn h-btn-primary" target="_blank" rel="noreferrer" data-cta="hero-play"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l220.7-221.2 60.1 60.1L104.6 499z"/></svg> Get Valen on Google Play</a>
+                    <a href="https://play.google.com/store/apps/details?id=com.valen.health&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dhero%26utm_campaign%3Dindex" class="h-btn h-btn-primary" target="_blank" rel="noreferrer" data-cta="hero-play"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l220.7-221.2 60.1 60.1L104.6 499z"/></svg> Get Valen on Google Play</a>
                     <a href="#how" class="h-btn h-btn-ghost">How it works</a>
                 </div>
                 <p class="h-micro">Free on Android. No account. No wearable. Works offline.</p>
@@ -838,7 +840,7 @@
                 <h2 class="h-h2">Stop guessing which part of the muscle is ready.</h2>
                 <p class="h-lead">Log your next session and watch the map update.</p>
                 <div class="h-cta-row">
-                    <a href="https://play.google.com/store/apps/details?id=com.valen.health" class="h-btn h-btn-primary" target="_blank" rel="noreferrer" data-cta="final-play"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l220.7-221.2 60.1 60.1L104.6 499z"/></svg> Get Valen on Google Play</a>
+                    <a href="https://play.google.com/store/apps/details?id=com.valen.health&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dfinal_cta%26utm_campaign%3Dindex" class="h-btn h-btn-primary" target="_blank" rel="noreferrer" data-cta="final-play"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l220.7-221.2 60.1 60.1L104.6 499z"/></svg> Get Valen on Google Play</a>
                 </div>
                 <p class="h-micro">iOS coming soon.</p>
             </div>
@@ -846,7 +848,7 @@
 
     </main>
 
-    <div class="h-sticky" id="h-sticky"><a href="https://play.google.com/store/apps/details?id=com.valen.health" target="_blank" rel="noreferrer" data-cta="sticky-play"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l220.7-221.2 60.1 60.1L104.6 499z"/></svg> Get Valen on Google Play</a></div>
+    <div class="h-sticky" id="h-sticky"><a href="https://play.google.com/store/apps/details?id=com.valen.health&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dsticky%26utm_campaign%3Dindex" target="_blank" rel="noreferrer" data-cta="sticky-play"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l220.7-221.2 60.1 60.1L104.6 499z"/></svg> Get Valen on Google Play</a></div>
     <script>
     (function(){var b=document.getElementById('h-sticky'),h=document.querySelector('.h-hero .h-cta-row'),f=document.querySelector('.h-final'),ft=document.querySelector('.footer'),d=false;if(!b||!h||!('IntersectionObserver' in window))return;var a=false,c=false;function u(){b.classList.toggle('show',!a&&!c&&!d&&window.scrollY>200)}new IntersectionObserver(function(e){a=e[0].isIntersecting;u()}).observe(h);if(f)new IntersectionObserver(function(e){c=e[0].isIntersecting;u()}).observe(f);if(ft)new IntersectionObserver(function(e){d=e[0].isIntersecting;u()}).observe(ft);window.addEventListener('scroll',u,{passive:true})})();
     </script>
@@ -921,9 +923,7 @@
             });
             window.addEventListener('scroll', function () { nav.classList.toggle('scrolled', window.scrollY > 20); }, { passive: true });
         })();
-        document.querySelectorAll('[data-cta]').forEach(function (a) {
-            a.addEventListener('click', function () { if (window.posthog) posthog.capture('play_store_click', { location: a.getAttribute('data-cta') }); });
-        });
+        // play_store_click and cta_click are sent by site-analytics.js.
     </script>
     <!-- Metricool website analytics -->
     <img src="https://tracker.metricool.com/c3po.jpg?hash=fee2185231c703590d2e44682a022d37" width="1" height="1" alt="" aria-hidden="true" style="position:absolute;" />

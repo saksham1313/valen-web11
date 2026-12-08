@@ -78,4 +78,4 @@ Valen is built by an independent developer, not a corporation, supplement brand,
 
 - Email: hello.valenapp@gmail.com
 - Instagram: https://www.instagram.com/trainwith_valen/
-- Play Store: https://play.google.com/store/apps/details?id=com.valen.health
+- Play Store: https://play.google.com/store/apps/details?id=com.valen.health&referrer=utm_source%3Dllms%26utm_medium%3Dllms_txt%26utm_campaign%3Dllms
