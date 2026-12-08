@@ -193,7 +193,7 @@
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/pulse/*"}}]}, "eagerness": "moderate"}]}
     </script>
-    <link rel="stylesheet" href="home.css?v=46">
+    <link rel="stylesheet" href="home.css?v=47">
 
     <!-- PostHog -->
     <script>
@@ -209,6 +209,7 @@
         });
     </script>
     <script defer src="site-analytics.js?v=1"></script>
+    <script defer src="local-prices.js?v=1"></script>
 </head>
 
 <body class="home">
@@ -305,13 +306,13 @@
                             <li>Home screen widgets</li>
                         </ul>
                         <div class="h-tiers">
-                            <div><b>$14.99</b><span>a year, cancel any time</span></div>
-                            <div><b>$29.99</b><span>once, yours for good</span></div>
+                            <div><b><span data-price="year">$14.99</span></b><span>a year, cancel any time</span></div>
+                            <div><b><span data-price="once">$29.99</span></b><span>once, yours for good</span></div>
                         </div>
                         <div class="h-cta-row"><a href="https://play.google.com/store/apps/details?id=com.valen.health&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dpricing_pro%26utm_campaign%3Dpricing" class="h-btn h-btn-primary" target="_blank" rel="noreferrer" data-cta="pricing-pro"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l220.7-221.2 60.1 60.1L104.6 499z"/></svg> Try Pro free for 14 days</a></div>
                     </div>
                 </div>
-                <p class="h-note">Prices are USD references and vary by region. The trial needs no card, so nothing is charged when it ends.</p>
+                <p class="h-note"><span data-price-note>Prices are in US dollars and vary by region.</span> The trial needs no card, so nothing is charged when it ends.</p>
                 <div class="h-links" aria-label="Comparisons">
                     <a href="hevy-vs-strong-vs-valen.html">vs Hevy and Strong</a>
                     <a href="fitbod-vs-valen.html">vs Fitbod</a>
@@ -331,7 +332,7 @@
                     </details>
                     <details class="rv">
                         <summary>How much does Valen Pro cost?</summary>
-                        <p>$14.99 USD a year or $29.99 USD once. Google Play adjusts the price for your region and shows it in local currency at checkout.</p>
+                        <p><span data-price="year">$14.99</span> a year or <span data-price="once">$29.99</span> once. Google Play adjusts the price for your region and shows it in local currency at checkout.</p>
                     </details>
                     <details class="rv">
                         <summary>Is the free plan a trial?</summary>

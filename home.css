@@ -188,7 +188,7 @@ body.home .store-ribbon-label { font-weight: 600; font-size: .78rem; }
 .h-tiers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 22px; }
 .h-tiers div { border: 1px solid var(--h-line-strong); border-radius: 16px; background: rgba(8, 19, 23, .5); padding: 14px 16px; }
 .h-tiers b { display: block; font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; color: var(--h-t1); }
-.h-tiers span { font-size: .84rem; color: var(--h-t3); }
+.h-tiers span:not([data-price]) { font-size: .84rem; color: var(--h-t3); }
 .h-price .h-cta-row { margin-top: 0; }
 .h-note a { color: var(--h-mint); }
 
