@@ -13,7 +13,7 @@
 - Includes: full recovery heatmap (front/back body, updates hour-by-hour), unlimited workout logging, exercise library with muscle-subzone mapping, Insights basics (volume split across six muscle groups, balance score, consistency streak), free encrypted cloud backup (Google or email account), rest timer with push notification, plate calculator, share card, JSON data export and import, unlimited training history
 
 ## Pro, Yearly
-- Price: $24.99/year (USD, may vary by region/store)
+- Price: $14.99/year (USD, may vary by region/store)
 - Billing: annual subscription through Google Play
 - Includes everything in Free, plus:
   - Adaptive weekly plan with training blocks (reshuffles around what has recovered, not a fixed split)
@@ -25,7 +25,7 @@
   - Home-screen widgets
 
 ## Pro, Lifetime
-- Price: $49.99 one-time (USD, may vary by region/store)
+- Price: $29.99 one-time (USD, may vary by region/store)
 - Billing: one-time purchase through Google Play
 - Includes: everything in Pro Yearly, paid once instead of annually
 - Note: pays for itself vs. the yearly plan in under 2 years
