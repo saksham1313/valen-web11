@@ -76,7 +76,7 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Valen">
     <meta property="article:published_time" content="2026-09-18">
-    <meta property="article:modified_time" content="2026-09-18">
+    <meta property="article:modified_time" content="2026-12-10">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="The Smart Rest Timer: How Valen Decides How Long You Should Rest">
     <meta name="twitter:description"
@@ -92,7 +92,7 @@
     "image": "https://www.valenapp.tech/og-image.png",
     "url": "https://www.valenapp.tech/smart-rest-timer.html",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-09-18",
+    "dateModified": "2026-12-10",
     "author": {
         "@type": "Person",
         "name": "John Arthur"
@@ -210,6 +210,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;700;800&display=swap">
     <link rel="stylesheet" href="styles.css?v=4">
+    <link rel="stylesheet" href="feature-visuals.css?v=1">
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/pulse/*"}}]}, "eagerness": "moderate"}]}
     </script>
@@ -322,7 +323,7 @@
         <article class="container" style="max-width: 800px; margin: 0 auto; padding-top: 120px; padding-bottom: 80px;">
             <p class="kicker" style="text-align: center; margin-bottom: 20px;">HOW IT WORKS</p>
             <h1 class="hero-title" style="font-size: clamp(1.8rem, 5vw, 3rem); line-height: 1.1; margin-bottom: 30px; text-align: center;">The Smart Rest Timer: <br><span class="text-accent" style="display: inline-block;">How Long Should You Rest?</span></h1>
-            <p style="text-align: center; color: var(--text-faint); font-size: 0.9rem; margin-bottom: 25px;">By John Arthur &middot; Last updated September 18, 2026</p>
+            <p style="text-align: center; color: var(--text-faint); font-size: 0.9rem; margin-bottom: 25px;">By John Arthur &middot; Last updated December 10, 2026</p>
 
             <div style="margin: 0 auto 45px; max-width: 720px; border-radius: 20px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 20px 50px rgba(0,0,0,0.35);">
                 <svg viewBox="0 0 720 220" width="100%" height="auto" style="display:block; background: var(--bg-2);" role="img" aria-label="A rest timer dial next to two sets of rising rest-time bars">
@@ -387,17 +388,18 @@
                     <p style="font-size: 13px; color: var(--text-faint); margin: 10px 4px 0;">Every value here is computed from the formula above, not estimated.</p>
                 </div>
                 <h3 style="color: var(--text-primary); font-size: 28px; margin-top: 40px; margin-bottom: 20px; font-weight: 700;">Using it in the gym</h3>
-                <p style="margin-bottom: 20px;">Start a set, log it, and the timer starts on its own with the duration already chosen. You get a live notification with the countdown, so you can lock the phone. You can nudge the time by 30 seconds either way if a set felt easier or harder than the numbers say, or skip it. Rest timers also work in the background, so switching apps does not lose your place.</p>
+                <p style="margin-bottom: 20px;">Start a set, log it, and the timer starts on its own with the duration already chosen. The Start rest button becomes the countdown, with a border that drains as time runs down. Tap it to pause, hold it to skip, or add 15 seconds if a set felt harder than the numbers say. The countdown also runs live in your Android notification shade, so you can lock the phone or switch apps, and an alert tells you when rest is over. When it ends, the next set row is waiting on the exercise you are on.</p>
                 <figure style="margin: 0 0 40px;">
                     <div class="glass-panel" style="padding: 28px 18px; border: 1px solid rgba(255,255,255,0.06); background: rgba(0,0,0,0.2);">
 <div class="mk-wrap"><div class="mk-col"><div class="mk-phone"><div class="mk-notch"></div><div class="mk-title">Bench Press</div><div class="mk-sub">Set 4 logged, 96% of your best</div><div style="text-align:center; margin: 8px 0 12px;"><div style="width:120px; height:120px; margin:0 auto; border-radius:50%; border:6px solid var(--accent); display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow: inset 0 0 30px rgba(30,168,173,0.15);"><div style="font-size:30px; font-weight:800;">4:52</div><div style="font-size:10px; color:var(--text-muted); letter-spacing:.1em;">SMART REST</div></div></div>
 <div class="mk-row"><span>Suggested by</span><span style="color:var(--text-muted)">load + set count</span></div>
-<div class="mk-presets"><span class="mk-pill">-30s</span><span class="mk-pill on">Skip</span><span class="mk-pill">+30s</span></div></div><div class="mk-cap">Heavy compound, late set</div></div><div class="mk-col"><div class="mk-phone"><div class="mk-notch"></div><div class="mk-title">Cable Curl</div><div class="mk-sub">Set 1 logged, light load</div><div style="text-align:center; margin: 8px 0 12px;"><div style="width:120px; height:120px; margin:0 auto; border-radius:50%; border:6px solid var(--orange); display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow: inset 0 0 30px rgba(255,160,60,0.12);"><div style="font-size:30px; font-weight:800;">1:15</div><div style="font-size:10px; color:var(--text-muted); letter-spacing:.1em;">SMART REST</div></div></div>
+<div class="mk-presets"><span class="mk-pill">Pause</span><span class="mk-pill on">Hold to skip</span><span class="mk-pill">+15s</span></div></div><div class="mk-cap">Heavy compound, late set</div></div><div class="mk-col"><div class="mk-phone"><div class="mk-notch"></div><div class="mk-title">Cable Curl</div><div class="mk-sub">Set 1 logged, light load</div><div style="text-align:center; margin: 8px 0 12px;"><div style="width:120px; height:120px; margin:0 auto; border-radius:50%; border:6px solid var(--orange); display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow: inset 0 0 30px rgba(255,160,60,0.12);"><div style="font-size:30px; font-weight:800;">1:15</div><div style="font-size:10px; color:var(--text-muted); letter-spacing:.1em;">SMART REST</div></div></div>
 <div class="mk-row"><span>Suggested by</span><span style="color:var(--text-muted)">isolation lift</span></div>
-<div class="mk-presets"><span class="mk-pill">-30s</span><span class="mk-pill on">Skip</span><span class="mk-pill">+30s</span></div></div><div class="mk-cap">Light isolation, early set</div></div></div>
+<div class="mk-presets"><span class="mk-pill">Pause</span><span class="mk-pill on">Hold to skip</span><span class="mk-pill">+15s</span></div></div><div class="mk-cap">Light isolation, early set</div></div></div>
                     </div>
                     <figcaption style="font-size: 13px; color: var(--text-faint); margin: 10px 4px 0; text-align: center;">Illustrative mockups. Same timer, very different rest, because the work was different.</figcaption>
                 </figure>
+                <figure class="fv"><div class="fv-row"><div class="fv-col"><div class="fv-shot"><img src="assets/app/31-rest-countdown.jpg" alt="Valen exercise card where the Start rest button has become a 2:58 countdown with skip and plus 15 seconds controls" width="720" height="1560" loading="lazy"></div><div class="fv-label">The button is the timer</div></div><div class="fv-col" style="flex-basis:340px;"><div class="fv-wide"><img src="assets/app/35-rest-notification.jpg" alt="Android notification from Valen reading Resting, incline dumbbell press, with a 02:51 countdown" width="1004" height="240" loading="lazy"></div><div class="fv-label">Live in the notification shade</div></div></div><figcaption>Screens from the Valen app and the Android notification shade. The same controls work with fixed rest times and with Smart Rest.</figcaption></figure>
                 <p style="margin-bottom: 40px;">Two caveats worth saying. Smart Rest is a decision aid, not a rule. If you are pressed for time, cut it. And the rest-interval literature is not settled on every point, so if your experience says 90 seconds works for you, the fixed timer is still there.</p>
                 <figure style="margin: 0 0 40px;">
                     <div class="glass-panel" style="padding: 28px 18px; border: 1px solid rgba(255,255,255,0.06); background: rgba(0,0,0,0.2);">

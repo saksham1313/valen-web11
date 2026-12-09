@@ -89,7 +89,7 @@
         "image": "https://www.valenapp.tech/og-image.png",
         "url": "https://www.valenapp.tech/adaptive-weekly-planning.html",
         "datePublished": "2026-08-23",
-        "dateModified": "2026-08-23",
+        "dateModified": "2026-12-10",
         "author": {
             "@type": "Person",
             "name": "John Arthur"
@@ -113,6 +113,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;700;800&display=swap">
     <link rel="stylesheet" href="styles.css?v=4">
+    <link rel="stylesheet" href="feature-visuals.css?v=1">
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/pulse/*"}}]}, "eagerness": "moderate"}]}
     </script>
@@ -193,7 +194,7 @@
         <article class="container" style="max-width: 800px; margin: 0 auto; padding-top: 120px; padding-bottom: 80px;">
             <p class="kicker" style="text-align: center; margin-bottom: 20px;">PRODUCT UPDATE</p>
             <h1 class="hero-title" style="font-size: clamp(1.8rem, 5vw, 3rem); line-height: 1.1; margin-bottom: 30px; text-align: center;">Introducing <span class="text-accent" style="display: inline-block;">Adaptive Weekly Planning</span></h1>
-            <p style="text-align: center; color: var(--text-faint); font-size: 0.9rem; margin-bottom: 25px;">By John Arthur &middot; Last updated August 23, 2026</p>
+            <p style="text-align: center; color: var(--text-faint); font-size: 0.9rem; margin-bottom: 25px;">By John Arthur &middot; Last updated December 10, 2026</p>
 
             <div style="margin: 0 auto 45px; max-width: 720px; border-radius: 20px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 20px 50px rgba(0,0,0,0.35);">
                 <svg viewBox="0 0 720 220" width="100%" height="auto" style="display:block; background: var(--bg-2);" role="img" aria-label="A seven-day calendar of load bars with a curved line showing the plan adapting around them">
@@ -267,6 +268,12 @@
                 <h3 style="color: var(--text-primary); font-size: 28px; margin-top: 40px; margin-bottom: 20px; font-weight: 700;">How it actually decides</h3>
                 <p style="margin-bottom: 20px;">The planner takes three inputs: the split you chose, how often you want to train, and your real-time subzone fatigue state built from what you've actually logged. From those, it works out which day is your peak readiness day for each muscle group, so your hardest sessions land when your body is genuinely prepared for them instead of whenever the calendar says so.</p>
                 <p style="margin-bottom: 20px;">If you miss a session or train something unplanned, it doesn't just shrug and leave a gap. It adjusts the rest of the week around what actually happened. And when your systemic fatigue, not just one muscle group, is running high enough that training anything hard would be a bad idea, it flags that too, regardless of what the plan originally said.</p>
+                <p style="margin-bottom: 20px;">A missed session is not simply dropped. It moves to the next day that has room and does not pile more work onto muscles that are already tired. Each day in the week strip is marked as done, partial, different, missed or extra, so you can see how the week actually went against the plan. Every suggested day comes with a reason backed by numbers, such as "chest at 34% fatigue, last trained 3 days ago".</p>
+                <h3 style="color: var(--text-primary); font-size: 28px; margin-top: 40px; margin-bottom: 20px; font-weight: 700;">Set any day yourself</h3>
+                <p style="margin-bottom: 20px;">The plan is a starting point, not a rule. Tap Change this day to make Saturday a rest day, set Tuesday to Pull, or run one of your saved routines on a given day. Your choice always wins. Valen then tells you how recovered the muscles in that session are likely to be by that day, and rebuilds the rest of the week around it.</p>
+                <h3 style="color: var(--text-primary); font-size: 28px; margin-top: 40px; margin-bottom: 20px; font-weight: 700;">Training blocks with a planned deload</h3>
+                <p style="margin-bottom: 20px;">On top of the weekly plan, Valen can run training blocks (mesocycles) of 4, 5 or 6 weeks. Weekly volume starts near your minimum effective volume (MEV) in the intro week, builds through the middle weeks toward your maximum recoverable volume (MRV), peaks, and then drops for a deload week. Those landmarks are scaled to your training experience. If your fatigue says you need to back off before the block does, Valen flags an early deload.</p>
+                <figure class="fv"><div class="fv-row"><div class="fv-col"><div class="fv-shot"><img src="assets/app/25-mesocycle.jpg" alt="Valen weekly plan showing block 1, week 1 of 5, intro week, with 3 of 5 sessions done, today as a rest day, back, arms and shoulders ready by tomorrow, best day to push and body fatigue cards, and a Change this day button" width="720" height="1560" loading="lazy"></div><div class="fv-label">Weekly plan inside a training block</div></div></div><figcaption>Screen from the Valen app. The plan, day overrides and training blocks are part of Valen Pro, which is free for the first 14 days.</figcaption></figure>
                 <p style="margin-bottom: 40px;">None of this needs a wearable, a heart rate monitor, or a sleep tracker. It runs entirely on your training history and the same Stimulus-Recovery-Adaptation model that powers the recovery map.</p>
 
                 <h3 style="color: var(--text-primary); font-size: 28px; margin-top: 40px; margin-bottom: 20px; font-weight: 700;">Who this is for</h3>

@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- valen-android-redirect:start (keep first in <head>; not on delete-account/privacy/terms pages) -->
+    <script>
+    (function () {
+        try {
+            var ua = navigator.userAgent || "";
+            var ss = null;
+            try { ss = window.sessionStorage; ss.setItem("valenProbe", "1"); ss.removeItem("valenProbe"); } catch (e) { ss = null; }
+            if (!ss) return; // no loop guard possible, so never redirect
+            if (/[?&]stay=1(&|$)/.test(location.search)) { ss.setItem("valenStay", "1"); return; }
+            if (ss.getItem("valenStay") || ss.getItem("valenPlayOpened")) return;
+            if (!/Android/i.test(ua)) return;
+            if (navigator.webdriver) return;
+            if (/bot|crawl|spider|slurp|google|bing|yandex|baidu|duckduck|facebookexternalhit|meta-external|embedly|headless|lighthouse|pagespeed|gtmetrix|chatgpt|openai|anthropic|claude|perplexity|cohere|bytespider|amazon|petal|semrush|ahrefs|phantom|puppeteer|playwright|selenium/i.test(ua.replace(/cubot/gi, ""))) return;
+            if (/Oculus|Quest|Silk|Kindle|KF[A-Z]{2}/.test(ua)) return;
+
+            var page = location.pathname.replace(/^\/|\.html$/g, "") || "home";
+            var ref = encodeURIComponent("utm_source=valenapp.tech&utm_medium=android_redirect&utm_campaign=" + page);
+            var web = "https://play.google.com/store/apps/details?id=com.valen.health&referrer=" + ref;
+            var intent = "intent://details?id=com.valen.health&referrer=" + ref + "#Intent;scheme=market;package=com.android.vending;end";
+            // In-app browsers (WebViews) often fail on intent:// with an error page, so they get the https link.
+            var inApp = /; wv\)|FBAN|FBAV|FB_IAB|Instagram|MicroMessenger|Snapchat|musical_ly|BytedanceWebview|Line\//i.test(ua);
+
+            // A navigation started before the page has fully loaded is turned into a replace by the
+            // browser, which would drop the site from history. Push only after the load event.
+            var afterLoad = function (fn) {
+                if (document.readyState === "complete") setTimeout(fn, 0);
+                else window.addEventListener("load", function () { setTimeout(fn, 0); }, { once: true });
+            };
+            var go = function () {
+                if (ss.getItem("valenPlayOpened")) return;
+                ss.setItem("valenPlayOpened", "1"); // set before leaving: Back, reload and bfcache never redirect again
+                if (inApp) { afterLoad(function () { location.href = web; }); return; }
+                // Try the Play Store app without leaving this page. If the browser blocks it (no tap) the
+                // page is still visible after a moment, so push the https listing: the site stays in history.
+                var timer = setTimeout(function () {
+                    afterLoad(function () { if (document.visibilityState === "visible") location.href = web; });
+                }, 1800);
+                var cancel = function () { clearTimeout(timer); };
+                document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") cancel(); });
+                window.addEventListener("pagehide", cancel);
+                window.addEventListener("pageshow", function (e) { if (e.persisted) cancel(); });
+                location.href = intent;
+            };
+            var whenVisible = function () {
+                if (document.visibilityState === "visible") { document.removeEventListener("visibilitychange", whenVisible); go(); }
+            };
+            if (document.prerendering) document.addEventListener("prerenderingchange", go, { once: true });
+            else if (document.visibilityState === "hidden") document.addEventListener("visibilitychange", whenVisible);
+            else go();
+        } catch (e) {}
+    })();
+    </script>
+    <!-- valen-android-redirect:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#081317">
+    <title>Every Way to Log a Workout in Valen: Sets, Supersets, Cardio and More | Valen Blog</title>
+    <link rel="canonical" href="https://www.valenapp.tech/workout-logging-features.html">
+    <meta name="description" content="How workout logging works in Valen: hold-to-dial, prefilled sets, warm-up, drop and failure sets, supersets, cardio, holds, rest notifications and past workouts.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <meta property="og:title" content="Every Way to Log a Workout in Valen: Sets, Supersets, Cardio and More">
+    <meta property="og:description" content="How workout logging works in Valen: hold-to-dial, prefilled sets, warm-up, drop and failure sets, supersets, cardio, holds, rest notifications and past workouts.">
+    <meta property="og:image" content="https://www.valenapp.tech/og-image.png">
+    <meta property="og:url" content="https://www.valenapp.tech/workout-logging-features.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Valen">
+    <meta property="article:published_time" content="2026-12-10">
+    <meta property="article:modified_time" content="2026-12-10">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Every Way to Log a Workout in Valen: Sets, Supersets, Cardio and More">
+    <meta name="twitter:description" content="How workout logging works in Valen: hold-to-dial, prefilled sets, warm-up, drop and failure sets, supersets, cardio, holds, rest notifications and past workouts.">
+    <meta name="twitter:image" content="https://www.valenapp.tech/og-image.png">
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Every Way to Log a Workout in Valen: Sets, Supersets, Cardio and More",
+    "description": "How workout logging works in Valen: hold-to-dial, prefilled sets, warm-up, drop and failure sets, supersets, cardio, holds, rest notifications and past workouts.",
+    "image": "https://www.valenapp.tech/og-image.png",
+    "url": "https://www.valenapp.tech/workout-logging-features.html",
+    "datePublished": "2026-12-10",
+    "dateModified": "2026-12-10",
+    "author": {
+        "@type": "Organization",
+        "name": "Valen",
+        "url": "https://www.valenapp.tech/"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "Valen",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.valenapp.tech/logo-512.png"
+        }
+    },
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.valenapp.tech/workout-logging-features.html"
+    },
+    "articleSection": "Product guide",
+    "inLanguage": "en",
+    "keywords": [
+        "workout logging app",
+        "superset tracking",
+        "drop set logging",
+        "log cardio and planks",
+        "rest timer notification",
+        "log past workouts"
+    ],
+    "about": {
+        "@type": "SoftwareApplication",
+        "name": "Valen",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "Android",
+        "url": "https://www.valenapp.tech",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        }
+    },
+    "isPartOf": {
+        "@type": "Blog",
+        "name": "Valen Blog",
+        "url": "https://www.valenapp.tech/blog.html"
+    }
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "Does Valen support supersets and drop sets?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, both free. Supersets group 2 to 4 exercises with rest after the last one. Drop sets count as half a set of volume and are left out of records."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Can I log cardio and planks in Valen?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Cardio is logged as time and distance, holds like planks and dead hangs as time, loaded carries as weight and distance, and combat sports as rounds."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Can I add a workout I forgot to log?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Tap the day on the Timeline calendar and add it as a full session or a Quick Log. Past workouts can also be edited."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Does the rest timer work when the app is closed?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. On Android the countdown shows in the notification shade while Valen is in the background, and you get an alert when rest is over."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Can I switch between kg and lb?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, at any time in Settings. Valen stores weights in kg internally, so switching never changes your history."
+            }
+        }
+    ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.valenapp.tech/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Blog",
+            "item": "https://www.valenapp.tech/blog.html"
+        },
+        {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Every Way to Log a Workout in Valen: Sets, Supersets, Cardio and More",
+            "item": "https://www.valenapp.tech/workout-logging-features.html"
+        }
+    ]
+}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="styles.css?v=4">
+    <link rel="stylesheet" href="feature-visuals.css?v=1">
+    <style>
+        .article-breadcrumbs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:30px; font-size:14px; color:var(--text-faint); }
+        .article-breadcrumbs a { color:var(--text-accent); text-decoration:underline; }
+        .guide-article p { margin-bottom:20px; }
+        .guide-article h2 { color:var(--text-primary); font-size:clamp(1.5rem,4vw,1.8rem); line-height:1.3; margin:42px 0 20px; font-weight:700; }
+        .guide-article h3 { color:var(--text-primary); font-size:1.25rem; line-height:1.4; margin:28px 0 12px; font-weight:600; }
+        .guide-article a { color:var(--text-accent); text-decoration:underline; }
+        .guide-article ul, .guide-article ol { padding-left:22px; margin-bottom:24px; }
+        .guide-article li { margin-bottom:10px; }
+        .guide-article .short-answer { padding:24px 26px; margin-bottom:36px; border:1px solid var(--accent); border-radius:18px; background:rgba(30,168,173,0.06); color:var(--text-primary); }
+        .guide-article .short-answer ul { margin:0; }
+        .guide-article .pro-tag { font-size:11px; font-weight:800; letter-spacing:.06em; padding:2px 7px; border-radius:999px; border:1px solid #D3B356; color:#D3B356; vertical-align:2px; white-space:nowrap; }
+    </style>
+    <!-- PostHog -->
+    <script>
+        !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+        posthog.init('phc_A7UnC4i9MNHuKfqEBUMJt8wTAjtbYZGrKc9ccubR34bu', {
+            api_host: '/pulse',
+            ui_host: 'https://eu.posthog.com',
+            person_profiles: 'identified_only',
+            respect_dnt: true,
+            capture_pageview: true,
+            capture_pageleave: true,
+            capture_performance: true
+        });
+    </script>
+    <script defer src="site-analytics.js?v=1"></script>
+</head>
+
+<body>
+    <div class="page-glow page-glow-left"></div>
+    <div class="page-glow page-glow-right"></div>
+
+    <div class="store-ribbon" role="region" aria-label="Press mention">
+        <div class="container store-ribbon-inner">
+            <a href="https://www.androidplanet.nl/apps/beste-android-apps-games-week-32-2026/" target="_blank" rel="noopener noreferrer" class="store-ribbon-copy" style="text-decoration: none;">
+                <span class="store-ribbon-label">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;">
+                        <path d="M12 15a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"></path>
+                        <path d="M8.21 13.89 7 23l5-3 5 3-1.21-9.12"></path>
+                    </svg>
+                    Featured on Android Planet
+                </span>
+                <span style="font-size: 0.9rem;">Best Apps of the Week #32, read the feature</span>
+            </a>
+            <div class="store-ribbon-actions">
+                <a href="https://play.google.com/store/apps/details?id=com.valen.health&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dribbon%26utm_campaign%3Dworkout-logging-features" class="store-button store-button-live"
+                    target="_blank" rel="noreferrer">
+                    <svg viewBox="0 0 512 512" width="16" height="16" fill="currentColor" style="margin-right: 2px;">
+                        <path
+                            d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l220.7-221.2 60.1 60.1L104.6 499z" />
+                    </svg>
+                    Play Store
+                </a>
+                <button type="button" class="ribbon-close" aria-label="Dismiss ribbon"
+                    onclick="this.closest('.store-ribbon').style.display='none';">
+                    ×
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo-container" aria-label="Valen home">
+                <img src="logo.png" alt="Valen Logo" class="logo-img">
+                <span class="logo-text">Valen</span>
+            </a>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html#how">How it works</a>
+                <a href="index.html#features">Features</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="blog.html">Blog</a>
+                <a href="index.html#faq">FAQ</a>
+                <a href="https://play.google.com/store/apps/details?id=com.valen.health&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dnav%26utm_campaign%3Dworkout-logging-features" class="nav-cta" target="_blank"
+                    rel="noreferrer">Get Valen</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <article class="container" style="max-width: 800px; margin: 0 auto; padding-top: 120px; padding-bottom: 80px;">
+            <nav class="article-breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="blog.html">Blog</a><span aria-hidden="true">/</span><span aria-current="page">Workout logging</span></nav>
+            <p class="kicker" style="text-align: center; margin-bottom: 20px;">PRODUCT GUIDE</p>
+            <h1 class="hero-title" style="font-size: clamp(1.8rem, 5vw, 3rem); line-height: 1.15; margin-bottom: 30px; text-align: center;">Every Way to Log a Workout in Valen: <span class="text-accent" style="display: inline-block;">Sets, Supersets, Cardio</span> and More</h1>
+            <p style="text-align: center; color: var(--text-faint); font-size: 0.9rem; margin-bottom: 40px;">By <a href="index.html" style="color: inherit;">Valen</a> &middot; <time datetime="2026-12-10">December 10, 2026</time></p>
+            <div class="article-content guide-article" style="color: var(--text-secondary); font-size: 18px; line-height: 1.7; font-family: 'Inter', sans-serif;">
+<p><strong>Valen logs a set in one or two touches.</strong> Your numbers from last time are already filled in, Add set copies the set you just did, and holding a number turns it into a dial you move with your thumb. The same log handles warm-ups, drop sets, supersets, bodyweight and assisted moves, timed holds, cardio and carries, and you can add or edit past workouts the same way.</p>
+
+<div class="short-answer">
+<ul>
+<li><strong>Fast entry:</strong> last session's numbers prefilled, one-tap Add set, hold-to-dial for weight and reps.</li>
+<li><strong>Set types:</strong> normal, warm-up, drop and failure, plus supersets of 2 to 4 exercises and optional RPE.</li>
+<li><strong>Every kind of training:</strong> weight and reps, bodyweight, weighted, assisted, holds, cardio, carries and combat rounds.</li>
+<li><strong>Rest:</strong> one tap starts it, and it keeps counting in your notifications.</li>
+<li><strong>All free.</strong> Only Smart Rest, which picks rest times for you, is part of Pro.</li>
+</ul>
+</div>
+
+<h2>Logging a set</h2>
+<p>Open an exercise and the card shows the muscles it works, a form illustration, your last result and your best. The first row already holds what you did last time for that set. If it is a new exercise, Valen suggests a conservative starting weight from your bodyweight, the equipment and your training experience.</p>
+<p>A row on screen is a logged set. There are no tick boxes to tap afterwards. Add set copies your previous set, or last session's numbers for that set number, so a straight 3 × 8 is usually three taps.</p>
+
+<figure class="fv">
+<div class="fv-row">
+<div class="fv-col"><div class="fv-shot"><img src="assets/app/30-prefill.jpg" alt="Valen exercise card for incline dumbbell press with the first set prefilled at 17.5 kg for 14 reps from last session" width="720" height="1560" loading="lazy"></div><div class="fv-label">Last session filled in</div></div>
+<div class="fv-col"><div class="fv-shot"><img src="assets/app/32-hold-to-dial.jpg" alt="Valen hold-to-dial weight picker showing 15, 17.5, 20 and 22.5 kg on a vertical wheel under the thumb" width="720" height="1560" loading="lazy"></div><div class="fv-label">Hold to dial</div></div>
+<div class="fv-col"><div class="fv-shot"><img src="assets/app/33-new-record.jpg" alt="Valen new personal record banner reading heaviest ever, incline dumbbell press 22.5 kg for 14" width="720" height="1560" loading="lazy"></div><div class="fv-label">New record</div></div>
+</div>
+<figcaption>Screens from the Valen app during a set of incline dumbbell press.</figcaption>
+</figure>
+
+<h3>Hold to dial</h3>
+<p>Changing a number is the part of logging that usually needs two hands and a keyboard. In Valen you hold the weight or reps and a scroll wheel appears under your thumb. Slide up for more, down for less, and lift to save. A fast flick covers a big jump, a slow slide moves one step at a time. Tapping still opens the keyboard if you prefer typing.</p>
+<p>The steps match the equipment: 2.5 kg for dumbbells, 4 kg for kettlebells, 5 kg for plate-loaded machines and 1.25 kg for single-arm cable work. In pounds, the steps are 5, 2.5 or 1 lb. You can switch between kg and lb at any time and your history converts cleanly.</p>
+
+<h2>Set types, supersets and RPE</h2>
+<p>Tap the set number to change its type. Each type affects your numbers differently, so the recovery map and records stay accurate:</p>
+
+<figure class="fv">
+<div class="fv-row">
+<div class="fv-col" style="flex-basis:280px;"><div class="fv-phone" style="max-width:280px;"><div class="fv-notch"></div>
+<div class="fv-t" style="margin-bottom:10px;">Set 2 &middot; Dumbbell Lateral Raise</div>
+<div class="fv-card fv-line" style="justify-content:flex-start; gap:10px; border-color:rgba(255,255,255,0.3);"><span class="fv-badge" style="background:#1d2e36;">N</span><div><b>Normal</b><div class="fv-s">A regular working set</div></div></div>
+<div class="fv-card fv-line" style="justify-content:flex-start; gap:10px;"><span class="fv-badge" style="background:#3b3a1c; color:#D3B356;">W</span><div><b>Warm-up</b><div class="fv-s">Prep only, not counted toward progress</div></div></div>
+<div class="fv-card fv-line" style="justify-content:flex-start; gap:10px;"><span class="fv-badge" style="background:#173b40; color:#5fd0d3;">D</span><div><b>Drop</b><div class="fv-s">Lighter weight, straight after the last set</div></div></div>
+<div class="fv-card fv-line" style="justify-content:flex-start; gap:10px;"><span class="fv-badge" style="background:#3a1f1e; color:#E04D36;">F</span><div><b>Failure</b><div class="fv-s">Pushed to the limit (RPE 10)</div></div></div>
+</div></div>
+</div>
+<figcaption>Illustrative mock-up of the set type picker, based on the app's own labels.</figcaption>
+</figure>
+
+<ul>
+<li><strong>Warm-up sets</strong> are kept in your log but left out of volume, records and progression.</li>
+<li><strong>Drop sets</strong> count as half a set of weekly volume and are left out of records. When a set looks like a drop (lighter, straight after the last one), Valen offers to tag it with one tap.</li>
+<li><strong>Failure sets</strong> are logged at RPE 10.</li>
+<li><strong>Supersets</strong> pair 2 to 4 exercises. Rest starts only after the last exercise in the group. Supersets add a little extra fatigue to the recovery model, a bit more when both exercises hit the same muscle.</li>
+<li><strong>RPE</strong> (how hard the set felt, out of 10) is optional and accepts half points. It is off for new users and offered once after a few training days. When it is on, harder sets add more fatigue.</li>
+</ul>
+
+<h2>Bodyweight, cardio, holds and carries</h2>
+<p>Each exercise in the library knows how it should be logged, so the columns change with the movement:</p>
+<div class="fv-tablewrap"><table class="fv-table"><thead><tr><th>Kind of exercise</th><th>What you log</th><th>Examples</th></tr></thead><tbody>
+<tr><td>Weights</td><td>Weight and reps</td><td>Bench press, cable row</td></tr>
+<tr><td>Bodyweight</td><td>Reps</td><td>Push-up, pull-up</td></tr>
+<tr><td>Weighted</td><td>Added weight and reps</td><td>Weighted dip, weighted pull-up</td></tr>
+<tr><td>Assisted</td><td>Assistance and reps</td><td>Assisted pull-up machine</td></tr>
+<tr><td>Timed hold</td><td>Time</td><td>Plank, dead hang, wall sit</td></tr>
+<tr><td>Cardio</td><td>Time and distance</td><td>Running, cycling, rowing</td></tr>
+<tr><td>Loaded carry</td><td>Weight and distance</td><td>Farmer's carry</td></tr>
+<tr><td>Combat</td><td>Rounds and time</td><td>Boxing, kickboxing, BJJ</td></tr>
+</tbody></table></div>
+<p>Bodyweight, weighted and assisted are variations of the same exercise rather than separate entries, so a pull-up stays one exercise with one history whether you add a belt or use the machine.</p>
+
+<h2>Rest between sets</h2>
+<p>Start rest turns into the countdown itself. A border drains around the button as time runs down. Tap to pause, hold to skip, or add 15 seconds. When rest ends, the next set row appears on the exercise you are on. Leave the app and the countdown keeps running in your notification shade, with an alert when it is time to go again.</p>
+
+<figure class="fv">
+<div class="fv-row">
+<div class="fv-col"><div class="fv-shot"><img src="assets/app/31-rest-countdown.jpg" alt="Valen exercise card with the Start rest button turned into a 2:58 countdown with pause and plus 15 seconds controls" width="720" height="1560" loading="lazy"></div><div class="fv-label">Rest in the app</div></div>
+<div class="fv-col" style="flex-basis:340px;"><div class="fv-wide"><img src="assets/app/35-rest-notification.jpg" alt="Android notification from Valen reading Resting, incline dumbbell press, 02:51" width="1004" height="240" loading="lazy"></div><div class="fv-label">Rest in your notifications</div></div>
+</div>
+<figcaption>Screens from the Valen app and the Android notification shade.</figcaption>
+</figure>
+
+<p>Fixed rest presets run from 1 to 4 minutes, or a custom time. With Pro, <a href="smart-rest-timer.html">Smart Rest</a> sets the time from the exercise, the load and how deep into your sets you are.</p>
+
+<h2>Notes, edits and organising a session</h2>
+<ul>
+<li><strong>Exercise notes</strong> come back every time you do that exercise, which is handy for seat heights and grip widths. Each session can have its own note as well.</li>
+<li><strong>One menu per exercise</strong> lets you replace it, reorder by dragging, pair it into a superset or unpair it.</li>
+<li><strong>Select several sets</strong> to duplicate or delete them together.</li>
+<li><strong>Undo</strong> appears for a few seconds after you delete a set or exercise.</li>
+<li><strong>Readiness on every card:</strong> a 1 to 5 score for how ready your body is for that exercise right now, from recovery and this week's volume.</li>
+</ul>
+
+<h2>Personal records</h2>
+<p>A banner appears the moment you beat your heaviest weight or your best estimated one-rep max on an exercise. Records only count real working sets: warm-ups, drop sets, your first session on an exercise, sets you planned but did not lift, and obvious typos such as 1000 instead of 100 are all ignored.</p>
+
+<h2>Finishing, and logging past workouts</h2>
+<p>Finish shows your body map after the session, the set and exercise count, and a duration you can edit. If you typed numbers into a row but never logged it, Valen asks whether to add it. Workouts are named for you from what you trained, such as "Push Day" or "Chest &amp; Triceps".</p>
+<p>If you close the app mid-workout, the draft is saved and reopens where you left off. If you forget to finish entirely, Valen notices hours later, asks "Still training?", and saves the workout as ending a couple of minutes after your last set, so your duration and recovery stay realistic.</p>
+<p>Missed logging a day? Open the Timeline calendar, tap the day, and add it as a full session or a <a href="workout-app-no-learning-curve.html">Quick Log</a>. Any past workout can be opened and edited with the same cards and dial you use live. Coming from another app, you can bring your history with you: see <a href="import-workouts-from-hevy-strong.html">importing from Hevy or Strong</a>.</p>
+
+<h2 id="faq">Common questions</h2>
+<h3>Does Valen support supersets and drop sets?</h3>
+<p>Yes, both free. Supersets group 2 to 4 exercises with rest after the last one. Drop sets count as half a set of volume and are left out of records.</p>
+<h3>Can I log cardio and planks in Valen?</h3>
+<p>Yes. Cardio is logged as time and distance, holds like planks and dead hangs as time, loaded carries as weight and distance, and combat sports as rounds.</p>
+<h3>Can I add a workout I forgot to log?</h3>
+<p>Yes. Tap the day on the Timeline calendar and add it as a full session or a Quick Log. Past workouts can also be edited.</p>
+<h3>Does the rest timer work when the app is closed?</h3>
+<p>Yes. On Android the countdown shows in the notification shade while Valen is in the background, and you get an alert when rest is over.</p>
+<h3>Can I switch between kg and lb?</h3>
+<p>Yes, at any time in Settings. Valen stores weights in kg internally, so switching never changes your history.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <img src="logo.png" alt="Valen Logo" class="footer-logo">
+                <p class="footer-motto">Built by people who got tired of wasted sessions.</p>
+            </div>
+            <div class="footer-nav">
+                <a href="privacypolicy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
+                <a href="delete-account.html">Delete Account</a>
+            </div>
+            <div class="footer-contact" style="display: flex; flex-direction: column; gap: 10px;">
+                <a href="mailto:hello.valenapp@gmail.com" class="contact-link">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;">
+                        <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                    </svg>
+                    Contact us: hello.valenapp@gmail.com
+                </a>
+                <a href="https://www.instagram.com/trainwith_valen/" class="contact-link" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;">
+                        <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                    Instagram: @trainwith_valen
+                </a>
+            </div>
+            <p class="footer-dev-note" style="max-width: 600px; font-size: 0.85rem; color: var(--text-faint); line-height: 1.6; margin-top: 10px; margin-bottom: 16px;">
+                Valen is built by independent developers who train. We're not backed by a corporation, a supplement brand, or anyone with an agenda. If something's broken, unclear, or missing, we actually want to know. Feedback, bug reports, and feature ideas go to hello.valenapp@gmail.com
+            </p>
+            <p class="footer-copyright">© 2026 Valen. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.documentElement.classList.add('js-enabled');
+
+        const navToggle = document.getElementById('nav-toggle');
+        const navbar = document.querySelector('.navbar');
+
+        if (navToggle && navbar) {
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 20) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            navToggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isActive = navbar.classList.toggle('is-active');
+                navToggle.setAttribute('aria-expanded', isActive);
+            });
+
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navbar.classList.remove('is-active');
+                    navToggle.setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            document.addEventListener('click', (e) => {
+                if (navbar.classList.contains('is-active') && !navbar.contains(e.target)) {
+                    navbar.classList.remove('is-active');
+                    navToggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+        }
+    </script>
+    <!-- Metricool website analytics -->
+    <img src="https://tracker.metricool.com/c3po.jpg?hash=fee2185231c703590d2e44682a022d37" width="1" height="1" alt="" aria-hidden="true" style="position:absolute;" />
+</body>
+
+</html>
+

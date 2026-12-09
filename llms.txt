@@ -2,23 +2,94 @@
 
 > Valen is a fitness app that maps training recovery down to the muscle-subzone level, upper vs. mid vs. lower chest, anterior vs. posterior delts, push vs. pull ratio, entirely from your own workout log. No wearable, no sensors, no account required. It runs on a Stimulus-Recovery-Adaptation model to show which specific muscles are actually ready to train today.
 
+Not to be confused with other products named Valen or Valens: this Valen is the Android workout tracker at valenapp.tech, Play Store package com.valen.health, Instagram @trainwith_valen.
+
 Valen is built by an independent developer, not a corporation, supplement brand, or VC-backed company. Training data stays on-device by default; encrypted cloud backup is optional and free for anyone with a Google or email account.
 
 ## Key facts
 
-- Platform: Google Play. iOS coming soon. No Wear OS or Apple Watch app, and no Health Connect or Google Fit connection: recovery comes only from the sets you log.
+- Platform: Android, on Google Play. iOS coming soon. Recovery is calculated from the sets you log, so no watch or other wearable is needed.
 - Ads: none, on any plan. No social feed.
 - Account and offline: no account needed. Logging and all recovery calculations run on the phone, so it works offline. Data stays on the device by default. Anonymous analytics and crash reports are on by default and can be turned off in Settings.
-- Data portability: export a JSON file of your history, custom exercises and settings (free and Pro) and import it back. No CSV export, and no import from Hevy, Strong or other apps.
+- Data portability: import your full workout history from a Hevy or Strong CSV export (free). Export a JSON file of your history, custom exercises and settings (free and Pro) and import it back, replacing or merging. No CSV export.
 - Free-plan caps: none on logging, saved routines or custom exercises.
-- Ease of use: Quick Log records a session in a few taps (pick muscle groups and a number of sets). The full log records weight, reps and set types. Strong is faster for set-by-set entry, and Valen does not claim otherwise.
+- Ease of use: Quick Log records a session in a few taps (pick muscle groups and a number of sets). The full set-by-set log fills in last session's numbers, adds a set with one tap, and lets you hold a number to dial weight or reps with one thumb. A visible row is a logged set, with no tick boxes.
 - Accuracy: recovery is a model built from logged sets and published research, not a measurement. Users can mark a muscle sore or injured to override it. Not medical advice.
-- Not built for: smartwatch logging, percentage-based programs such as 5/3/1 or GZCLP, importing history from other apps.
 - Pro trial: new installs get Valen Pro free for 14 days, starting when onboarding is finished. No card and no sign-up. After that the app drops to the free tier.
 - Price: Free tier includes the full recovery heatmap, unlimited workout logging and history, exercise library with subzone mapping, rest timer, Insights basics (split, balance, consistency streak), free encrypted cloud backup with an account, and the share card. Pro is $14.99/year or a $29.99 one-time lifetime purchase on Google Play, and adds the adaptive weekly plan, strength trends and records, fix-the-gaps sessions, split over time, physique trajectory, Smart Rest and home-screen widgets.
 - Tracks 24 muscle subzones (not just "chest" or "back") with per-subzone fatigue that decays hour-by-hour, MEV/MAV/MRV volume targets per muscle per week, e1RM and PR tracking, and CNS strain.
 - Recovery is calculated entirely from logged training, no wearable, heart rate monitor, or sleep tracker required.
 - Example real-user imbalance findings the app surfaces: chest volume at 65% of weekly total vs. back at 7%; push volume running 2.2x pull volume; mid chest at 50% recovered while lower chest is at 18% recovered on the same day.
+
+## Full feature list (version 1.3, December 2026)
+
+Free unless marked (Pro). Pro is free for the first 14 days of every install.
+
+### Switching from another app
+- Import full workout history from Hevy or Strong: export a CSV in that app, then open it in Valen or use Android's Share / Open with to send the file straight to Valen.
+- Exercise matching: a curated name table, then name and alias matching, then cautious typo-tolerant matching. It never matches across equipment (a dumbbell exercise is never mapped to a barbell one).
+- A review step for anything it is unsure of: up to 3 suggested matches, keep as a custom exercise (with its muscle pre-picked, so it still counts toward your split), skip, search, or "Keep all as custom".
+- Handles kg and lb files and asks when the file does not say. Reads dates in English, French, German, Spanish, Italian and Portuguese.
+- Skips days you already logged in Valen, so nothing is duplicated. The recovery map is filled in from the imported history.
+- Onboarding has a "Coming from Hevy / Strong" option that skips the body-check questions.
+
+### Logging
+- Hold-to-dial: hold the weight or reps and slide to change it with one thumb. Tap to type instead.
+- Last session's numbers are filled in. One tap on Add set copies your last set. A visible row is a logged set.
+- Weight steps match the equipment (for example 2.5 kg dumbbells, 1.25 kg single-arm cable); kg or lb, switchable any time.
+- Warm-up sets (excluded from volume and records), drop sets (counted as half a set), failure sets, supersets of 2 to 4 exercises, optional RPE with half points.
+- Bodyweight, weighted and assisted variations of the same exercise. Timed holds, cardio (time and distance), loaded carries (weight and distance) and combat rounds.
+- Per-exercise notes that return every session, session notes, multi-select sets, drag to reorder, replace an exercise, undo after deleting.
+- Live personal record alerts that ignore warm-ups, drop sets and obvious typos.
+- Autosaved drafts, a check for typed but unlogged sets at finish, and a guardrail that ends a workout you forgot to close at your last set.
+- Log or edit past workouts from the calendar, as a full session or a Quick Log.
+- Automatic workout names from what you trained.
+
+### Rest timer
+- One tap to start. The button becomes the countdown: tap to pause, hold to skip, +15s.
+- Live countdown in the Android notification shade while the app is in the background, and an alert when rest is over.
+- Presets of 1 to 4 minutes, a custom time, or off. Smart Rest (Pro) sets rest from the exercise, the load and the set number.
+
+### Exercise library
+- 209 exercises, each weighted to the subzones it trains (primary, secondary, minor). Includes barbell, dumbbell, cable, machine, Smith machine, kettlebell, band, bodyweight, plus cardio and combat entries.
+- Filter by muscle, then by subzone (for example rear delt), equipment and movement. Search understands shorthand such as "db curl".
+- Form illustrations bundled in the app (offline) and a form video link for every exercise.
+- Exercise history: estimated 1RM trend, best set and every logged set.
+- Unlimited custom exercises with their own muscles, subzones, equipment and logging type. They count toward recovery and your split.
+
+### Recovery and volume
+- Recovery heatmap of the front and back body, updated hour by hour, with a recovery forecast per muscle.
+- Fatigue model with acute, residual and metabolic parts that fade at different speeds, scaled by effort and by training experience.
+- Mark a muscle sore or injured to override the model. A starting map from onboarding answers until real workouts replace it.
+- Volume split across six muscle groups over 7, 14 or 28 days, balance score, push vs pull flag.
+- Muscle Split (Pro): each muscle's share by subzone, shown against a healthy range.
+- Fix the Gaps (Pro): a short session that targets the subzones furthest below their range.
+- Balance over time (Pro): trends over about 4 months and weak spots, with the exercises that fix them.
+
+### Planning (Pro)
+- Adaptive weekly plan for full body, upper/lower, push/pull/legs, bro split or freestyle, 1 to 7 days a week. Reshuffles around recovery and picks up missed sessions.
+- Set any day yourself: rest, a split day or a saved routine.
+- Training blocks of 4, 5 or 6 weeks with intro, build, peak and deload weeks, set from your MEV and MRV.
+
+### Routines and Quick Log
+- Unlimited saved routines with recovery dots per muscle. Routines keep warm-up, drop and failure sets and supersets. Save the workout on screen as a routine, or add a routine to a workout in progress.
+- Quick Log: pick muscle groups (or specific parts) and a number of sets. Long-press a muscle on the body map to log it.
+
+### Progress and insights
+- Training calendar with a monthly heatmap and a week streak. Consistency against your own weekly target.
+- Strength trends with estimated 1RM, recent records and plateau alerts (Pro).
+
+### Sharing, widgets and reminders
+- Story share card for Instagram or TikTok over 7, 14 or 28 days: your photo, a dark background or a transparent sticker. Overlays: your week, one muscle's share, or a muscle split (split overlay is Pro).
+- Four home screen widgets (Pro): readiness, muscle coverage, today's suggestion, weekly volume.
+- One daily reminder, about half an hour before you usually train, skipped on days you trained or planned rest.
+
+### Data and backup
+- Free encrypted cloud backup with Google or email: automatic, Wi-Fi only, at most once a day plus after each workout. Never overwrites a cloud backup with an empty phone, keeps the previous copy, and asks before merging two phones' histories.
+- Delete only the cloud backup, or the whole account, from inside the app.
+
+### Design
+- Light and dark mode. Haptics only on big moments. Respects Reduce Motion and screen readers. Onboarding is 5 short steps.
 
 ## Pages
 
@@ -62,8 +133,12 @@ Valen is built by an independent developer, not a corporation, supplement brand,
 
 ## Product guides
 
-- [What Valen Does Not Do](https://www.valenapp.tech/what-valen-does-not-do.html): honest limits: no watch app or Health Connect, no Hevy or Strong import, no percentage programs, recovery is a model
-- [Your Data in Valen](https://www.valenapp.tech/workout-app-data-privacy-offline.html): no account, offline use, on-device data, free JSON export, optional free cloud backup, anonymous analytics
+- [What Valen Does Not Do](https://www.valenapp.tech/what-valen-does-not-do.html): scope notes on platforms, programs and how recovery is estimated
+- [Your Data in Valen](https://www.valenapp.tech/workout-app-data-privacy-offline.html): no account, offline use, on-device data, free JSON export, optional free cloud backup with safety rails, deleting your backup or account, anonymous analytics
+- [Import Your Hevy or Strong Workouts](https://www.valenapp.tech/import-workouts-from-hevy-strong.html): how the free CSV import works, exercise matching, the review step, units, dates and duplicates
+- [Every Way to Log a Workout in Valen](https://www.valenapp.tech/workout-logging-features.html): hold-to-dial, set types, supersets, RPE, cardio, holds, carries, past workouts, records and safety nets
+- [The Valen Exercise Library](https://www.valenapp.tech/exercise-library-custom-exercises.html): 209 exercises mapped to 24 subzones, filters by muscle part and equipment, form guides, exercise history and unlimited custom exercises
+- [Share Stickers, Widgets and Notifications](https://www.valenapp.tech/workout-share-stickers-widgets.html): story share cards and transparent stickers, four home screen widgets (Pro), the live rest notification and the daily reminder
 
 - [The Workout App With Zero Learning Curve](https://www.valenapp.tech/workout-app-no-learning-curve.html): Quick Log, automatic recovery analysis and suggested exercises, with no fitness knowledge needed
 - [The Ad-Free Workout App](https://www.valenapp.tech/ad-free-workout-app.html): no ads on the free plan, no social feed, on-device data by default

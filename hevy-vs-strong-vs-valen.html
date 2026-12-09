@@ -89,7 +89,7 @@
         "image": "https://www.valenapp.tech/og-image.png",
         "url": "https://www.valenapp.tech/hevy-vs-strong-vs-valen.html",
         "datePublished": "2026-08-22",
-        "dateModified": "2026-09-20",
+        "dateModified": "2026-12-10",
         "author": {
             "@type": "Person",
             "name": "John Arthur"
@@ -132,10 +132,10 @@
             },
             {
                 "@type": "Question",
-                "name": "Which app is fastest for logging sets?",
+                "name": "How quick is logging sets in each app?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Strong is built specifically around fast logging between rest periods and is the quickest of the three. Hevy is close behind. Valen logs just as completely, but every set also feeds the recovery model, which is the tradeoff for the extra data."
+                    "text": "All three are quick. Strong is built around minimal logging between rest periods, and Hevy is similar with a more visual layout. Valen fills in last session's numbers, adds a set with one tap and lets you hold a number to dial it, and every set also feeds its recovery model."
                 }
             },
             {
@@ -143,7 +143,7 @@
                 "name": "Can I move my Hevy or Strong history into Valen?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "No. Valen can import only its own JSON export file. It cannot read CSV exports from Hevy or Strong, so your old history does not carry over. Export from your old app first if you want to keep a copy."
+                    "text": "Yes. Export a CSV from Hevy or Strong and open it in Valen, or share the file straight into the app. Valen matches the exercises to its library, asks about any it is unsure of, skips days already logged in Valen, and fills in your recovery map from the imported history. The import is free."
                 }
             },
             {
@@ -159,7 +159,7 @@
                 "name": "Is Valen easier or harder to learn than Hevy or Strong?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Valen's Quick Log records a session by tapping muscle groups and a number of sets, with no exercise-by-exercise entry. The full log, with weight, reps and set types, works like the other two. Hevy and Strong are the more established loggers, and Strong is the fastest of the three for set-by-set entry."
+                    "text": "Valen's Quick Log records a session by tapping muscle groups and a number of sets, with no exercise-by-exercise entry. The full log, with weight, reps and set types, works like the other two. Last session's numbers are filled in, so most sets are one or two touches."
                 }
             },
             {
@@ -191,6 +191,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;700;800&display=swap">
     <link rel="stylesheet" href="styles.css?v=4">
+    <link rel="stylesheet" href="feature-visuals.css?v=1">
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/pulse/*"}}]}, "eagerness": "moderate"}]}
     </script>
@@ -271,7 +272,7 @@
         <article class="container" style="max-width: 800px; margin: 0 auto; padding-top: 120px; padding-bottom: 80px;">
             <p class="kicker" style="text-align: center; margin-bottom: 20px;">TRAINING APPS</p>
             <h1 class="hero-title" style="font-size: clamp(1.8rem, 5vw, 3rem); line-height: 1.1; margin-bottom: 30px; text-align: center;">Hevy vs Strong vs Valen: <br><span class="text-accent" style="display: inline-block;">The Honest Comparison for Gym Bros</span></h1>
-            <p style="text-align: center; color: var(--text-faint); font-size: 0.9rem; margin-bottom: 25px;">By John Arthur &middot; Last updated September 20, 2026</p>
+            <p style="text-align: center; color: var(--text-faint); font-size: 0.9rem; margin-bottom: 25px;">By John Arthur &middot; Last updated December 10, 2026</p>
 
             <div style="margin: 0 auto 45px; max-width: 720px; border-radius: 20px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 20px 50px rgba(0,0,0,0.35);">
                 <svg viewBox="0 0 720 220" width="100%" height="auto" style="display:block; background: var(--bg-2);" role="img" aria-label="Three app tiles side by side, with the third one highlighted and containing a subzone grid">
@@ -385,10 +386,12 @@
 
                 <h3 style="color: var(--text-primary); font-size: 28px; margin-top: 40px; margin-bottom: 20px; font-weight: 700;">Workout Logging</h3>
                 <p style="margin-bottom: 20px;">All three let you log sets, reps, and weight. This is table stakes at this point.</p>
-                <p style="margin-bottom: 20px;">Strong is the fastest. The interface was built around one thing and one thing only: getting sets logged between rest periods without fumbling around. It's genuinely hard to beat on pure logging speed.</p>
-                <p style="margin-bottom: 20px;">Hevy is close behind. Slightly more visual, slightly more modern. Logging feels good. Not quite as snappy as Strong but most people wouldn't notice the difference.</p>
-                <p style="margin-bottom: 20px;">Valen logs workouts fine. Exercise library, custom exercises, sets and reps, RPE, session notes, rest timer built in. Where it differs is that every exercise you log feeds the recovery model automatically. So logging isn't just record-keeping, it's input data. Your chest day isn't just a workout entry, it's telling the app exactly what stress you put on upper chest, mid chest, lower chest, anterior delts, and triceps separately.</p>
-                <p style="margin-bottom: 40px;"><strong>Winner:</strong> Strong on raw speed. Valen on what the log actually does afterward.</p>
+                <p style="margin-bottom: 20px;">Strong was built around getting sets logged between rest periods with as little fuss as possible, and it does that well.</p>
+                <p style="margin-bottom: 20px;">Hevy is quick too, with a more visual, modern layout.</p>
+                <p style="margin-bottom: 20px;">Valen fills in last session's numbers, adds a set with one tap, and lets you hold the weight or reps to dial them with one thumb. It handles warm-up, drop and failure sets, supersets of 2 to 4 exercises, optional RPE, bodyweight, weighted and assisted variations, timed holds, cardio and loaded carries, plus per-exercise notes and logging or editing past workouts from the calendar. The full rundown is in <a href="workout-logging-features.html" style="color: var(--accent); text-decoration: underline;">every way to log a workout in Valen</a>.</p>
+                <figure class="fv"><div class="fv-row"><div class="fv-col"><div class="fv-shot"><img src="assets/app/30-prefill.jpg" alt="Valen exercise card for incline dumbbell press with last session's 17.5 kg for 14 already filled in" width="720" height="1560" loading="lazy"></div><div class="fv-label">Last session filled in</div></div><div class="fv-col"><div class="fv-shot"><img src="assets/app/32-hold-to-dial.jpg" alt="Valen hold-to-dial weight wheel showing 17.5, 20 and 22.5 kg" width="720" height="1560" loading="lazy"></div><div class="fv-label">Hold to dial</div></div></div><figcaption>Logging in the Valen app.</figcaption></figure>
+                <p style="margin-bottom: 20px;">Where Valen differs is that every exercise you log feeds the recovery model automatically. So logging isn't just record-keeping, it's input data. Your chest day isn't just a workout entry, it's telling the app exactly what stress you put on upper chest, mid chest, lower chest, anterior delts, and triceps separately.</p>
+                <p style="margin-bottom: 40px;"><strong>Verdict:</strong> all three are quick to log with. Valen is the one where the log also drives recovery and weekly planning.</p>
 
                 <h3 style="color: var(--text-primary); font-size: 28px; margin-top: 40px; margin-bottom: 20px; font-weight: 700;">Exercise Library</h3>
                 <p style="margin-bottom: 20px;">Strong has a solid library. Covers everything most people will ever need, custom exercise creation works without friction.</p>
@@ -507,13 +510,13 @@
                 <p style="margin-bottom: 40px;"><strong>Winner:</strong> Valen, and it's not close.</p>
 
                 <h3 style="color: var(--text-primary); font-size: 28px; margin-top: 40px; margin-bottom: 20px; font-weight: 700;">Rest Timer & Plate Calculator</h3>
-                <p style="margin-bottom: 20px;">All three apps have functional rest timers and plate calculators. Valen gets a slight nod on the rest timer for being unobtrusive, but they all do the job fine. Moving on.</p>
+                <p style="margin-bottom: 20px;">All three apps have rest timers and plate calculators. In Valen, the Start rest button turns into the countdown (tap to pause, hold to skip, +15 seconds), and the countdown keeps running in the Android notification shade while you use other apps. Pro adds <a href="smart-rest-timer.html" style="color: var(--accent); text-decoration: underline;">Smart Rest</a>, which sets the rest time from the exercise, the load and the set number.</p>
                 <p style="margin-bottom: 40px;"><strong>Winner:</strong> All the same.</p>
 
                 <h3 style="color: var(--text-primary); font-size: 28px; margin-top: 40px; margin-bottom: 20px; font-weight: 700;">Sharing and Social</h3>
                 <p style="margin-bottom: 20px;">Strong: no social feed. Some people consider this a feature.</p>
                 <p style="margin-bottom: 20px;">Hevy: has a social feed where you can follow other users and see their workouts. Active community, some people love it, others find it completely irrelevant to why they downloaded a workout app.</p>
-                <p style="margin-bottom: 20px;">Valen has share cards. You export your recovery heatmap overlaid on a photo as a card to post wherever you want. No in-app social feed, no followers, no community to maintain. Just a clean export if you want to show someone what your body looked like after a hard week.</p>
+                <p style="margin-bottom: 20px;">Valen has story share cards instead of a feed. Pick your week, one muscle's share of your training or a muscle split, over 7, 14 or 28 days, and export it on your own photo, on a dark background, or as a transparent sticker to paste over an Instagram or TikTok story. Details in <a href="workout-share-stickers-widgets.html" style="color: var(--accent); text-decoration: underline;">story stickers, widgets and notifications</a>.</p>
                 <p style="margin-bottom: 40px;"><strong>Winner:</strong> depends entirely on whether you want a social feed in your workout app or not. If yes, Hevy. If no, Strong or Valen.</p>
 
                 <h3 style="color: var(--text-primary); font-size: 28px; margin-top: 40px; margin-bottom: 20px; font-weight: 700;">Offline Use & Pricing</h3>
@@ -526,15 +529,15 @@
                 <p style="margin-bottom: 20px;">Hevy: iOS and Android.</p>
                 <p style="margin-bottom: 20px;">Valen: on Google Play now, iOS coming soon.</p>
                 <p style="margin-bottom: 20px;">Watches and health platforms: Hevy lists Wear OS and Apple Watch apps. Valen has no smartwatch app and does not use Health Connect or Google Fit. It calculates recovery from the sets you log, so nothing needs to be connected.</p>
-                <p style="margin-bottom: 20px;">Switching apps: Hevy can import Strong CSV files. Valen cannot import CSV files from Hevy or Strong. It exports and imports its own JSON file only, so history from another app does not carry over. Details on the <a href="what-valen-does-not-do.html" style="color: var(--accent); text-decoration: underline;">limits page</a>.</p>
+                <p style="margin-bottom: 20px;">Switching apps: Hevy can import Strong CSV files, and Valen imports both Hevy and Strong CSV files. Exercise names are matched to Valen's library without crossing equipment, uncertain ones go to a short review, and kg or lb is checked. Export from Valen is its own JSON file, not CSV. Step by step in the <a href="import-workouts-from-hevy-strong.html" style="color: var(--accent); text-decoration: underline;">import guide</a>.</p>
                 <p style="margin-bottom: 40px;"><strong>Winner:</strong> Strong and Hevy. Valen is catching up.</p>
 
                 <hr style="border: none; border-top: 1px solid rgba(255,255,255,0.1); margin-bottom: 40px; margin-top: 60px;">
                 <h3 style="color: var(--text-primary); font-size: 28px; margin-top: 40px; margin-bottom: 20px; font-weight: 700;">Who Should Use What</h3>
-                <p style="margin-bottom: 20px;">You want the fastest possible logging experience with zero distractions: <strong>Strong.</strong></p>
+                <p style="margin-bottom: 20px;">You want a minimal logger with nothing else in it: <strong>Strong.</strong></p>
                 <p style="margin-bottom: 20px;">You want a free, modern logger with a social layer and clean progress visuals: <strong>Hevy.</strong></p>
                 <p style="margin-bottom: 20px;">You want to know what your body is actually doing between sessions and stop guessing what to train: <strong>Valen.</strong></p>
-                <p style="margin-bottom: 20px;">You want all three things: use Strong or Hevy for the logging speed if it matters that much to you, but Valen is the only one that answers the question every serious lifter eventually starts asking. Not "what did I lift" but "am I actually ready to lift again."</p>
+                <p style="margin-bottom: 20px;">Already have years of history in Hevy or Strong? Valen <a href="import-workouts-from-hevy-strong.html" style="color: var(--accent); text-decoration: underline;">imports both apps' CSV exports</a>, so switching keeps your past sessions, records and starting recovery map.</p>
 
                 <h3 id="faq" style="color: var(--text-primary); font-size: 28px; margin-top: 60px; margin-bottom: 20px; font-weight: 700;">Frequently Asked Questions</h3>
                 <div style="margin-bottom: 20px;">
@@ -546,12 +549,12 @@
                     <p style="margin-bottom: 20px;">Hevy's free tier caps saved routines, custom exercises and the history shown in its charts, and Strong's free tier also limits saved routines. Both publish their current limits, which change over time. Valen's free tier has no cap on logging, saved routines or custom exercises, and includes the full recovery heatmap and the subzone-mapped exercise library.</p>
                 </div>
                 <div style="margin-bottom: 20px;">
-                    <p style="margin-bottom: 8px; color: var(--text-primary); font-weight: 600;">Which app is fastest for logging sets?</p>
-                    <p style="margin-bottom: 20px;">Strong is built specifically around fast logging between rest periods and is the quickest of the three. Hevy is close behind. Valen logs just as completely, but every set also feeds the recovery model, which is the tradeoff for the extra data.</p>
+                    <p style="margin-bottom: 8px; color: var(--text-primary); font-weight: 600;">How quick is logging sets in each app?</p>
+                    <p style="margin-bottom: 20px;">All three are quick. Strong is built around minimal logging between rest periods, and Hevy is similar with a more visual layout. Valen fills in last session's numbers, adds a set with one tap and lets you hold a number to dial it, and every set also feeds its recovery model.</p>
                 </div>
                 <div style="margin-bottom: 20px;">
                     <p style="margin-bottom: 8px; color: var(--text-primary); font-weight: 600;">Can I move my Hevy or Strong history into Valen?</p>
-                    <p style="margin-bottom: 20px;">No. Valen can import only its own JSON export file. It cannot read CSV exports from Hevy or Strong, so your old history does not carry over. Export from your old app first if you want to keep a copy.</p>
+                    <p style="margin-bottom: 20px;">Yes. Export a CSV from Hevy or Strong and open it in Valen, or share the file straight into the app. Valen matches the exercises to its library, asks about any it is unsure of, skips days already logged in Valen, and fills in your recovery map from the imported history. The import is free.</p>
                 </div>
                 <div style="margin-bottom: 20px;">
                     <p style="margin-bottom: 8px; color: var(--text-primary); font-weight: 600;">Does Valen work with Wear OS or Apple Watch?</p>
@@ -559,7 +562,7 @@
                 </div>
                 <div style="margin-bottom: 20px;">
                     <p style="margin-bottom: 8px; color: var(--text-primary); font-weight: 600;">Is Valen easier or harder to learn than Hevy or Strong?</p>
-                    <p style="margin-bottom: 20px;">Valen's Quick Log records a session by tapping muscle groups and a number of sets, with no exercise-by-exercise entry. The full log, with weight, reps and set types, works like the other two. Hevy and Strong are the more established loggers, and Strong is the fastest of the three for set-by-set entry.</p>
+                    <p style="margin-bottom: 20px;">Valen's Quick Log records a session by tapping muscle groups and a number of sets, with no exercise-by-exercise entry. The full log, with weight, reps and set types, works like the other two. Last session's numbers are filled in, so most sets are one or two touches.</p>
                 </div>
                 <div style="margin-bottom: 40px;">
                     <p style="margin-bottom: 8px; color: var(--text-primary); font-weight: 600;">Do any of these apps track push/pull volume balance?</p>

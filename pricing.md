@@ -10,7 +10,8 @@
 - Platform: Google Play (iOS coming soon)
 - Account: Not required, local storage by default
 - Caps: none on logged sessions, saved routines or custom exercises. No ads.
-- Includes: full recovery heatmap (front/back body, updates hour-by-hour), unlimited workout logging, exercise library with muscle-subzone mapping, Insights basics (volume split across six muscle groups, balance score, consistency streak), free encrypted cloud backup (Google or email account), rest timer with push notification, plate calculator, share card, JSON data export and import, unlimited training history
+- Includes: full recovery heatmap (front/back body, updates hour-by-hour), recovery forecast per muscle, unlimited workout logging, Quick Log, logging and editing past workouts, unlimited saved routines, unlimited custom exercises, 209-exercise library with muscle-subzone mapping, form illustrations and form video links, Insights basics (volume split across six muscle groups, balance score, consistency streak, training calendar), free encrypted cloud backup (Google or email account), rest timer with a live countdown notification, plate calculator, smart daily reminder, story share card and transparent share sticker, JSON data export and import, import from Hevy and Strong CSV exports, unlimited training history
+- Logging details (all free): warm-up, drop and failure sets; supersets of 2 to 4 exercises; optional RPE; bodyweight, weighted and assisted variations; timed holds, cardio (time and distance), loaded carries and combat rounds; per-exercise notes; hold-to-dial number entry; last session's numbers filled in; live personal record alerts; autosaved drafts; kg or lb
 
 ## Pro, Yearly
 - Price: $14.99/year (USD, may vary by region/store)
@@ -22,7 +23,10 @@
   - Split over time
   - Physique trajectory (balance over time)
   - Smart Rest timer (rest time adjusts to the set)
-  - Home-screen widgets
+  - Home-screen widgets (readiness, muscle coverage, today's suggestion, weekly volume)
+  - Muscle Split: how each muscle's work divides across its subzones, against healthy ranges
+  - Plateau alerts and per-muscle deep dives
+  - Set any day of the weekly plan yourself (rest, a split day or a saved routine)
 
 ## Pro, Lifetime
 - Price: $29.99 one-time (USD, may vary by region/store)
@@ -30,11 +34,10 @@
 - Includes: everything in Pro Yearly, paid once instead of annually
 - Note: pays for itself vs. the yearly plan in under 2 years
 
-## Limits (stated plainly)
-- No Wear OS or Apple Watch app. No Health Connect or Google Fit connection.
-- Export is a JSON file only (free and Pro). No CSV export. Cannot import history from Hevy, Strong or other apps.
-- Cloud backup is free but needs an account (Google or email).
-- Recovery is estimated from logged sets, not measured. It is not medical advice.
-- Details: https://www.valenapp.tech/what-valen-does-not-do.html
+## Good to know
+- Platform: Android phones. Recovery is calculated from logged sets, so no wearable is needed.
+- Data: export as a JSON file on any plan. Import from Valen JSON files and from Hevy or Strong CSV exports.
+- Cloud backup is free with a Google or email account.
+- Recovery is an estimate from logged sets, based on published research. It is not medical advice.
 
-Last updated: 2026-12-02
+Last updated: 2026-12-10

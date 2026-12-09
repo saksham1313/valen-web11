@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- valen-android-redirect:start (keep first in <head>; not on delete-account/privacy/terms pages) -->
+    <script>
+    (function () {
+        try {
+            var ua = navigator.userAgent || "";
+            var ss = null;
+            try { ss = window.sessionStorage; ss.setItem("valenProbe", "1"); ss.removeItem("valenProbe"); } catch (e) { ss = null; }
+            if (!ss) return; // no loop guard possible, so never redirect
+            if (/[?&]stay=1(&|$)/.test(location.search)) { ss.setItem("valenStay", "1"); return; }
+            if (ss.getItem("valenStay") || ss.getItem("valenPlayOpened")) return;
+            if (!/Android/i.test(ua)) return;
+            if (navigator.webdriver) return;
+            if (/bot|crawl|spider|slurp|google|bing|yandex|baidu|duckduck|facebookexternalhit|meta-external|embedly|headless|lighthouse|pagespeed|gtmetrix|chatgpt|openai|anthropic|claude|perplexity|cohere|bytespider|amazon|petal|semrush|ahrefs|phantom|puppeteer|playwright|selenium/i.test(ua.replace(/cubot/gi, ""))) return;
+            if (/Oculus|Quest|Silk|Kindle|KF[A-Z]{2}/.test(ua)) return;
+
+            var page = location.pathname.replace(/^\/|\.html$/g, "") || "home";
+            var ref = encodeURIComponent("utm_source=valenapp.tech&utm_medium=android_redirect&utm_campaign=" + page);
+            var web = "https://play.google.com/store/apps/details?id=com.valen.health&referrer=" + ref;
+            var intent = "intent://details?id=com.valen.health&referrer=" + ref + "#Intent;scheme=market;package=com.android.vending;end";
+            // In-app browsers (WebViews) often fail on intent:// with an error page, so they get the https link.
+            var inApp = /; wv\)|FBAN|FBAV|FB_IAB|Instagram|MicroMessenger|Snapchat|musical_ly|BytedanceWebview|Line\//i.test(ua);
+
+            // A navigation started before the page has fully loaded is turned into a replace by the
+            // browser, which would drop the site from history. Push only after the load event.
+            var afterLoad = function (fn) {
+                if (document.readyState === "complete") setTimeout(fn, 0);
+                else window.addEventListener("load", function () { setTimeout(fn, 0); }, { once: true });
+            };
+            var go = function () {
+                if (ss.getItem("valenPlayOpened")) return;
+                ss.setItem("valenPlayOpened", "1"); // set before leaving: Back, reload and bfcache never redirect again
+                if (inApp) { afterLoad(function () { location.href = web; }); return; }
+                // Try the Play Store app without leaving this page. If the browser blocks it (no tap) the
+                // page is still visible after a moment, so push the https listing: the site stays in history.
+                var timer = setTimeout(function () {
+                    afterLoad(function () { if (document.visibilityState === "visible") location.href = web; });
+                }, 1800);
+                var cancel = function () { clearTimeout(timer); };
+                document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") cancel(); });
+                window.addEventListener("pagehide", cancel);
+                window.addEventListener("pageshow", function (e) { if (e.persisted) cancel(); });
+                location.href = intent;
+            };
+            var whenVisible = function () {
+                if (document.visibilityState === "visible") { document.removeEventListener("visibilitychange", whenVisible); go(); }
+            };
+            if (document.prerendering) document.addEventListener("prerenderingchange", go, { once: true });
+            else if (document.visibilityState === "hidden") document.addEventListener("visibilitychange", whenVisible);
+            else go();
+        } catch (e) {}
+    })();
+    </script>
+    <!-- valen-android-redirect:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#081317">
+    <title>How to Import Your Hevy or Strong Workouts into Valen | Valen Blog</title>
+    <link rel="canonical" href="https://www.valenapp.tech/import-workouts-from-hevy-strong.html">
+    <meta name="description" content="Move your full workout history from Hevy or Strong to Valen for free. How to export the CSV, how exercises are matched, and what the review step asks.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <meta property="og:title" content="How to Import Your Hevy or Strong Workouts into Valen">
+    <meta property="og:description" content="Move your full workout history from Hevy or Strong to Valen for free. How to export the CSV, how exercises are matched, and what the review step asks.">
+    <meta property="og:image" content="https://www.valenapp.tech/og-image.png">
+    <meta property="og:url" content="https://www.valenapp.tech/import-workouts-from-hevy-strong.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Valen">
+    <meta property="article:published_time" content="2026-12-10">
+    <meta property="article:modified_time" content="2026-12-10">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How to Import Your Hevy or Strong Workouts into Valen">
+    <meta name="twitter:description" content="Move your full workout history from Hevy or Strong to Valen for free. How to export the CSV, how exercises are matched, and what the review step asks.">
+    <meta name="twitter:image" content="https://www.valenapp.tech/og-image.png">
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "How to Import Your Hevy or Strong Workouts into Valen",
+    "description": "Move your full workout history from Hevy or Strong to Valen for free. How to export the CSV, how exercises are matched, and what the review step asks.",
+    "image": "https://www.valenapp.tech/og-image.png",
+    "url": "https://www.valenapp.tech/import-workouts-from-hevy-strong.html",
+    "datePublished": "2026-12-10",
+    "dateModified": "2026-12-10",
+    "author": {
+        "@type": "Organization",
+        "name": "Valen",
+        "url": "https://www.valenapp.tech/"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "Valen",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.valenapp.tech/logo-512.png"
+        }
+    },
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.valenapp.tech/import-workouts-from-hevy-strong.html"
+    },
+    "articleSection": "Product guide",
+    "inLanguage": "en",
+    "keywords": [
+        "import Hevy workouts",
+        "import Strong workouts",
+        "switch from Hevy",
+        "switch from Strong",
+        "workout history CSV import",
+        "Valen import"
+    ],
+    "about": {
+        "@type": "SoftwareApplication",
+        "name": "Valen",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "Android",
+        "url": "https://www.valenapp.tech",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        }
+    },
+    "isPartOf": {
+        "@type": "Blog",
+        "name": "Valen Blog",
+        "url": "https://www.valenapp.tech/blog.html"
+    }
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "Can I import my workout history from Hevy into Valen?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. In Hevy, go to Profile, Settings, Export &amp; import data, Export workouts. Then open the file in Valen from Settings, From Hevy or Strong, or share it straight to Valen. The import is free."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Can I import my workout history from Strong into Valen?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. In Strong, go to Settings and Export Strong data. Open the CSV in Valen or share it to Valen. Exercises are matched to Valen's library and you review any it is unsure of."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Will importing create duplicate workouts?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No, by default. Days you already logged in Valen are skipped. You can switch that to Keep on the summary screen if you want both."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "What happens to exercises Valen does not recognise?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "You choose: pick one of up to three suggestions, search the library, keep it as a custom exercise with its muscle group pre-selected, or skip it. Keep all as custom handles every row at once."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Does the import work with pounds?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Valen reads kg and lb files. If the file does not say, it shows one of your sets and asks which unit it was."
+            }
+        }
+    ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.valenapp.tech/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Blog",
+            "item": "https://www.valenapp.tech/blog.html"
+        },
+        {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "How to Import Your Hevy or Strong Workouts into Valen",
+            "item": "https://www.valenapp.tech/import-workouts-from-hevy-strong.html"
+        }
+    ]
+}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="styles.css?v=4">
+    <link rel="stylesheet" href="feature-visuals.css?v=1">
+    <style>
+        .article-breadcrumbs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:30px; font-size:14px; color:var(--text-faint); }
+        .article-breadcrumbs a { color:var(--text-accent); text-decoration:underline; }
+        .guide-article p { margin-bottom:20px; }
+        .guide-article h2 { color:var(--text-primary); font-size:clamp(1.5rem,4vw,1.8rem); line-height:1.3; margin:42px 0 20px; font-weight:700; }
+        .guide-article h3 { color:var(--text-primary); font-size:1.25rem; line-height:1.4; margin:28px 0 12px; font-weight:600; }
+        .guide-article a { color:var(--text-accent); text-decoration:underline; }
+        .guide-article ul, .guide-article ol { padding-left:22px; margin-bottom:24px; }
+        .guide-article li { margin-bottom:10px; }
+        .guide-article .short-answer { padding:24px 26px; margin-bottom:36px; border:1px solid var(--accent); border-radius:18px; background:rgba(30,168,173,0.06); color:var(--text-primary); }
+        .guide-article .short-answer ul { margin:0; }
+        .guide-article .pro-tag { font-size:11px; font-weight:800; letter-spacing:.06em; padding:2px 7px; border-radius:999px; border:1px solid #D3B356; color:#D3B356; vertical-align:2px; white-space:nowrap; }
+    </style>
+    <!-- PostHog -->
+    <script>
+        !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+        posthog.init('phc_A7UnC4i9MNHuKfqEBUMJt8wTAjtbYZGrKc9ccubR34bu', {
+            api_host: '/pulse',
+            ui_host: 'https://eu.posthog.com',
+            person_profiles: 'identified_only',
+            respect_dnt: true,
+            capture_pageview: true,
+            capture_pageleave: true,
+            capture_performance: true
+        });
+    </script>
+    <script defer src="site-analytics.js?v=1"></script>
+</head>
+
+<body>
+    <div class="page-glow page-glow-left"></div>
+    <div class="page-glow page-glow-right"></div>
+
+    <div class="store-ribbon" role="region" aria-label="Press mention">
+        <div class="container store-ribbon-inner">
+            <a href="https://www.androidplanet.nl/apps/beste-android-apps-games-week-32-2026/" target="_blank" rel="noopener noreferrer" class="store-ribbon-copy" style="text-decoration: none;">
+                <span class="store-ribbon-label">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;">
+                        <path d="M12 15a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"></path>
+                        <path d="M8.21 13.89 7 23l5-3 5 3-1.21-9.12"></path>
+                    </svg>
+                    Featured on Android Planet
+                </span>
+                <span style="font-size: 0.9rem;">Best Apps of the Week #32, read the feature</span>
+            </a>
+            <div class="store-ribbon-actions">
+                <a href="https://play.google.com/store/apps/details?id=com.valen.health&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dribbon%26utm_campaign%3Dimport-workouts-from-hevy-strong" class="store-button store-button-live"
+                    target="_blank" rel="noreferrer">
+                    <svg viewBox="0 0 512 512" width="16" height="16" fill="currentColor" style="margin-right: 2px;">
+                        <path
+                            d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l220.7-221.2 60.1 60.1L104.6 499z" />
+                    </svg>
+                    Play Store
+                </a>
+                <button type="button" class="ribbon-close" aria-label="Dismiss ribbon"
+                    onclick="this.closest('.store-ribbon').style.display='none';">
+                    ×
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo-container" aria-label="Valen home">
+                <img src="logo.png" alt="Valen Logo" class="logo-img">
+                <span class="logo-text">Valen</span>
+            </a>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html#how">How it works</a>
+                <a href="index.html#features">Features</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="blog.html">Blog</a>
+                <a href="index.html#faq">FAQ</a>
+                <a href="https://play.google.com/store/apps/details?id=com.valen.health&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dnav%26utm_campaign%3Dimport-workouts-from-hevy-strong" class="nav-cta" target="_blank"
+                    rel="noreferrer">Get Valen</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <article class="container" style="max-width: 800px; margin: 0 auto; padding-top: 120px; padding-bottom: 80px;">
+            <nav class="article-breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="blog.html">Blog</a><span aria-hidden="true">/</span><span aria-current="page">Import from Hevy or Strong</span></nav>
+            <p class="kicker" style="text-align: center; margin-bottom: 20px;">PRODUCT GUIDE</p>
+            <h1 class="hero-title" style="font-size: clamp(1.8rem, 5vw, 3rem); line-height: 1.15; margin-bottom: 30px; text-align: center;">How to Import Your <span class="text-accent" style="display: inline-block;">Hevy or Strong</span> Workouts into Valen</h1>
+            <p style="text-align: center; color: var(--text-faint); font-size: 0.9rem; margin-bottom: 40px;">By <a href="index.html" style="color: inherit;">Valen</a> &middot; <time datetime="2026-12-10">December 10, 2026</time></p>
+            <div class="article-content guide-article" style="color: var(--text-secondary); font-size: 18px; line-height: 1.7; font-family: 'Inter', sans-serif;">
+<p><strong>You can bring your full workout history from Hevy or Strong into Valen for free.</strong> Export a CSV file from your old app, open it in Valen, check the short review screen, and tap Import. Your past sessions, sets and records arrive in Valen, and the recovery map and volume split are filled in from that history straight away.</p>
+
+<div class="short-answer">
+<ul>
+<li><strong>Works with:</strong> the workout CSV export from Hevy and from Strong.</li>
+<li><strong>Where:</strong> Settings, then From Hevy or Strong. New users can also pick "Coming from Hevy / Strong" during setup.</li>
+<li><strong>Shortcut:</strong> use Android's Share or Open with on the export file and choose Valen.</li>
+<li><strong>Exercise names</strong> are matched to Valen's 209-exercise library. Anything uncertain goes to a quick review.</li>
+<li><strong>Price:</strong> free on every plan.</li>
+</ul>
+</div>
+
+<h2>Step 1: Export your history from Hevy or Strong</h2>
+<p>Both apps can save your workouts as a CSV file. Valen shows a small diagram of where the button is, so you do not have to hunt for it.</p>
+<ul>
+<li><strong>Hevy:</strong> Profile, then Settings, then Export &amp; import data, then Export workouts.</li>
+<li><strong>Strong:</strong> Settings, then Export Strong data.</li>
+</ul>
+<p>Save the file to your phone, or keep it open in the share menu for the next step.</p>
+
+<figure class="fv">
+<div class="fv-row">
+<div class="fv-col"><div class="fv-phone"><div class="fv-notch"></div><div class="fv-h">Import</div>
+<div class="fv-card"><div class="fv-t">Hevy</div><div class="fv-s">Profile &rsaquo; Settings &rsaquo; Export &amp; import data &rsaquo; Export workouts</div></div>
+<div class="fv-card"><div class="fv-t">Strong</div><div class="fv-s">Settings &rsaquo; Export Strong data</div></div>
+<div class="fv-btn" style="margin-top:12px;">Choose file</div></div><div class="fv-label">1. Export, then choose the file</div></div>
+<div class="fv-arrow" aria-hidden="true">&rarr;</div>
+<div class="fv-col"><div class="fv-phone"><div class="fv-notch"></div><div class="fv-h">Import</div>
+<div style="display:flex; gap:8px; margin-bottom:8px;"><div class="fv-stat"><b>214</b><span class="fv-mono">Workouts</span></div><div class="fv-stat"><b>3,982</b><span class="fv-mono">Sets</span></div></div>
+<div style="text-align:center; margin-bottom:8px;"><span class="fv-chip">MAR 2024 &rarr; DEC 2026</span></div>
+<div class="fv-card"><div class="fv-line"><span><span class="fv-dot" style="background:#94D1BC"></span> <b>61 exercises matched</b></span></div><div class="fv-line" style="margin-top:8px;"><span><span class="fv-dot" style="background:#D3B356"></span> <b>4 to check</b></span><span>&rsaquo;</span></div></div>
+<div class="fv-card fv-line"><b style="font-size:11.5px;">3 days already in Valen</b><span class="fv-toggle"><span class="on">SKIP</span><span>KEEP</span></span></div>
+<div class="fv-btn">Import</div></div><div class="fv-label">2. Review and import</div></div>
+</div>
+<figcaption>Illustrative mock-up of Valen's import screens. Numbers are an example, not a real account.</figcaption>
+</figure>
+
+<h2>Step 2: Open the file in Valen</h2>
+<p>In Valen, go to Settings and tap From Hevy or Strong, pick the app you are coming from, then tap Choose file. If you are setting Valen up for the first time, the "Coming from" step in onboarding takes you to the same place. Because your history already says how you train, Valen skips the body-check questions it would otherwise ask a new user.</p>
+<p>There is a faster route too. From your file manager, or right after exporting, use Android's Share or Open with menu and choose Import to Valen. Valen opens and starts reading the file.</p>
+
+<h2>Step 3: Check the summary</h2>
+<p>Valen reads the whole file before it changes anything. The summary shows how many workouts and sets it found and the date range they cover. Below that are the things worth a glance:</p>
+<ul>
+<li><strong>Exercises matched.</strong> How many of your exercise names were mapped to a Valen exercise with confidence.</li>
+<li><strong>To check.</strong> Names Valen was not sure about. Tap the row to review them (see the next section).</li>
+<li><strong>Days already in Valen.</strong> If you logged some sessions in both apps while trying Valen out, those days are skipped by default so nothing is counted twice. Switch to Keep if you want them anyway.</li>
+<li><strong>kg or lb.</strong> When the file does not say which unit it uses, Valen shows one of your sets, for example "100 × 8", and asks whether that was kilograms or pounds.</li>
+</ul>
+<p>Dates are read in English, French, German, Spanish, Italian and Portuguese, and files that were opened and saved again in a spreadsheet still work.</p>
+
+<h2>How exercise matching works</h2>
+<p>Hevy and Strong name exercises differently from each other and from Valen. Valen works through three passes:</p>
+<ol>
+<li><strong>A curated name table</strong> for the common names in each app, such as "Bench Press (Barbell)" in Strong.</li>
+<li><strong>Name and alias matching</strong> against the 209 exercises in Valen's library, including shorthand like "DB" for dumbbell.</li>
+<li><strong>Careful typo-tolerant matching</strong> for names that are close but not exact.</li>
+</ol>
+<p>Equipment always has to agree. A dumbbell press is never matched to a barbell press, because the two load your muscles and progress differently, and mixing them would distort your strength history.</p>
+
+<figure class="fv">
+<div class="fv-row">
+<div class="fv-col" style="flex-basis:300px;"><div class="fv-phone" style="max-width:300px;"><div class="fv-notch"></div>
+<div class="fv-mono" style="margin-bottom:8px;">4 to check</div>
+<div class="fv-card"><div class="fv-t" style="font-size:13px;">Incline Press (Smith Machine)</div>
+<div class="fv-chips"><span class="fv-chip on">Smith Machine Incline Press</span><span class="fv-chip">Incline Barbell Bench Press</span><span class="fv-chip">Smith Machine Bench Press</span></div>
+<div class="fv-chips"><span class="fv-chip">Search</span><span class="fv-chip">Custom</span><span class="fv-chip">Skip</span></div></div>
+<div class="fv-card"><div class="fv-t" style="font-size:13px;">Sissy squat (assisted)</div>
+<div class="fv-chips"><span class="fv-chip">Search</span><span class="fv-chip on">Custom</span><span class="fv-chip">Skip</span></div>
+<div class="fv-chips"><span class="fv-chip">Chest</span><span class="fv-chip">Back</span><span class="fv-chip">Shoulders</span><span class="fv-chip">Arms</span><span class="fv-chip acc">Legs</span><span class="fv-chip">Core</span></div></div>
+<div class="fv-btn ghost">Keep all as custom</div></div></div>
+</div>
+<figcaption>Illustrative mock-up of the review sheet. One tap picks a suggestion. Custom keeps the exercise as your own, with its muscle group pre-selected.</figcaption>
+</figure>
+
+<h2>Reviewing the exercises Valen was unsure about</h2>
+<p>The review sheet is built to be quick even with 20 or 30 names, which is common for long Strong histories. Each row offers:</p>
+<ul>
+<li><strong>Up to three suggested Valen exercises.</strong> One tap picks one.</li>
+<li><strong>Custom.</strong> Keeps the exercise under its original name as one of your own custom exercises. A row of muscle groups appears with Valen's best guess already selected, so the work still counts toward your recovery map and volume split.</li>
+<li><strong>Skip.</strong> Leaves that exercise out of the import.</li>
+<li><strong>Search.</strong> Opens the full library if the right match is not among the suggestions.</li>
+</ul>
+<p>If you would rather not go through them one by one, Keep all as custom settles every row at once. You can tidy up custom exercises later from the exercise library.</p>
+
+<h2>What you see after the import</h2>
+<p>When the import finishes, the body map lights up muscle by muscle from your imported sessions. From there, See my split opens Insights with your volume split already built from your history, and the recovery map reflects the last days of training you brought over.</p>
+<p>Everything else that depends on history starts working immediately: last-session numbers fill in when you log an exercise you have done before, personal records carry over so new ones are measured against your real best, and strength trends have data to draw from.</p>
+
+<figure class="fv">
+<div class="fv-row">
+<div class="fv-col"><div class="fv-shot"><img src="assets/app/01-recovery-map.jpg" alt="Valen recovery map with the front and back of the body coloured by how recovered each muscle is" width="720" height="1560" loading="lazy"></div><div class="fv-label">Recovery map</div></div>
+<div class="fv-col"><div class="fv-shot"><img src="assets/app/03-insights.jpg" alt="Valen Insights volume split ring showing where sets went across six muscle groups over 28 days" width="720" height="1560" loading="lazy"></div><div class="fv-label">Volume split</div></div>
+</div>
+<figcaption>Screens from the Valen app. After an import, both are built from your Hevy or Strong history.</figcaption>
+</figure>
+
+<h2>Good to know before you switch</h2>
+<p>Valen keeps your most recent 1,500 workouts. If your file holds more than that, the newest are kept and the summary tells you how many older sessions were left out. Imports that fail leave your data untouched: Valen shows "Import failed. Nothing was changed." and you can try again.</p>
+<p>After switching, the main difference you will notice is the recovery map. Hevy and Strong record what you lifted. Valen also spreads every set across the 24 muscle subzones it worked, so you can see, for example, that upper chest has had far less work than mid chest. The <a href="muscle-subzone-tracking-guide.html">subzone tracking guide</a> explains how that is calculated, and the <a href="hevy-vs-strong-vs-valen.html">Hevy vs Strong vs Valen comparison</a> covers the wider differences. For how day-to-day logging works once you are set up, see <a href="workout-logging-features.html">every way to log a workout in Valen</a>.</p>
+
+<h2 id="faq">Common questions</h2>
+<h3>Can I import my workout history from Hevy into Valen?</h3>
+<p>Yes. In Hevy, go to Profile, Settings, Export &amp; import data, Export workouts. Then open the file in Valen from Settings, From Hevy or Strong, or share it straight to Valen. The import is free.</p>
+<h3>Can I import my workout history from Strong into Valen?</h3>
+<p>Yes. In Strong, go to Settings and Export Strong data. Open the CSV in Valen or share it to Valen. Exercises are matched to Valen's library and you review any it is unsure of.</p>
+<h3>Will importing create duplicate workouts?</h3>
+<p>No, by default. Days you already logged in Valen are skipped. You can switch that to Keep on the summary screen if you want both.</p>
+<h3>What happens to exercises Valen does not recognise?</h3>
+<p>You choose: pick one of up to three suggestions, search the library, keep it as a custom exercise with its muscle group pre-selected, or skip it. Keep all as custom handles every row at once.</p>
+<h3>Does the import work with pounds?</h3>
+<p>Yes. Valen reads kg and lb files. If the file does not say, it shows one of your sets and asks which unit it was.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <img src="logo.png" alt="Valen Logo" class="footer-logo">
+                <p class="footer-motto">Built by people who got tired of wasted sessions.</p>
+            </div>
+            <div class="footer-nav">
+                <a href="privacypolicy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
+                <a href="delete-account.html">Delete Account</a>
+            </div>
+            <div class="footer-contact" style="display: flex; flex-direction: column; gap: 10px;">
+                <a href="mailto:hello.valenapp@gmail.com" class="contact-link">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;">
+                        <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                    </svg>
+                    Contact us: hello.valenapp@gmail.com
+                </a>
+                <a href="https://www.instagram.com/trainwith_valen/" class="contact-link" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;">
+                        <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                    Instagram: @trainwith_valen
+                </a>
+            </div>
+            <p class="footer-dev-note" style="max-width: 600px; font-size: 0.85rem; color: var(--text-faint); line-height: 1.6; margin-top: 10px; margin-bottom: 16px;">
+                Valen is built by independent developers who train. We're not backed by a corporation, a supplement brand, or anyone with an agenda. If something's broken, unclear, or missing, we actually want to know. Feedback, bug reports, and feature ideas go to hello.valenapp@gmail.com
+            </p>
+            <p class="footer-copyright">© 2026 Valen. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.documentElement.classList.add('js-enabled');
+
+        const navToggle = document.getElementById('nav-toggle');
+        const navbar = document.querySelector('.navbar');
+
+        if (navToggle && navbar) {
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 20) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            navToggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isActive = navbar.classList.toggle('is-active');
+                navToggle.setAttribute('aria-expanded', isActive);
+            });
+
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navbar.classList.remove('is-active');
+                    navToggle.setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            document.addEventListener('click', (e) => {
+                if (navbar.classList.contains('is-active') && !navbar.contains(e.target)) {
+                    navbar.classList.remove('is-active');
+                    navToggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+        }
+    </script>
+    <!-- Metricool website analytics -->
+    <img src="https://tracker.metricool.com/c3po.jpg?hash=fee2185231c703590d2e44682a022d37" width="1" height="1" alt="" aria-hidden="true" style="position:absolute;" />
+</body>
+
+</html>
+

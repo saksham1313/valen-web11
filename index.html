@@ -127,7 +127,19 @@
         "Free encrypted cloud backup",
         "No ads",
         "No account required",
-        "Export and import your data as JSON"
+        "Export and import your data as JSON",
+        "Import workout history from Hevy and Strong CSV exports",
+        "Hold-to-dial weight and reps, last session prefilled",
+        "Warm-up, drop and failure sets, supersets and optional RPE",
+        "Cardio, timed holds, loaded carries and bodyweight variations",
+        "Log and edit past workouts",
+        "Live rest countdown in the notification shade",
+        "Unlimited custom exercises",
+        "Form illustrations and form video links",
+        "Story share cards and transparent stickers",
+        "Training calendar and week streak",
+        "Daily training reminder",
+        "Light and dark mode"
     ],
     "offers": [
         {
@@ -219,15 +231,23 @@
             "name": "How is it different from Hevy, Strong or Fitbod?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Hevy and Strong are logbooks. Fitbod tracks recovery per muscle group. Valen tracks per subzone, finds which one is behind, and builds the fix. Strong is still faster for set-by-set logging, and Valen doesn't claim otherwise."
+                "text": "Hevy and Strong are logbooks. Fitbod tracks recovery per muscle group. Valen tracks per subzone, finds which one is behind, and builds the fix. You can import your Hevy or Strong history into Valen, so switching keeps your past workouts."
             }
         },
         {
             "@type": "Question",
-            "name": "What does Valen not do?",
+            "name": "Can I import my workout history from Hevy or Strong?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "No watch app, no Health Connect, no CSV import from Hevy or Strong, no percentage programs like 5/3/1. Export is a JSON file. Recovery numbers are estimates from your log, not sensor readings."
+                "text": "Yes, free. Export a CSV from Hevy or Strong and open it in Valen, or share the file straight into the app. Valen matches the exercise names to its library, asks about any it is unsure of, skips days you already logged in Valen, and fills your recovery map from the imported history."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "What do I need to use Valen?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "An Android phone. No account, no wearable and no internet connection at the gym. Recovery is calculated from the sets you log, using a model based on published research, and your data can be exported as a JSON file or backed up for free."
             }
         },
         {
@@ -337,7 +357,7 @@
                     <a href="https://play.google.com/store/apps/details?id=com.valen.health&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dhero%26utm_campaign%3Dindex" class="h-btn h-btn-primary" target="_blank" rel="noreferrer" data-cta="hero-play"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l220.7-221.2 60.1 60.1L104.6 499z"/></svg> Get Valen on Google Play</a>
                     <a href="#how" class="h-btn h-btn-ghost">How it works</a>
                 </div>
-                <p class="h-micro">Free on Android. No account. No wearable. Works offline.</p>
+                <p class="h-micro">Free on Android. No account. No wearable. Works offline. Imports Hevy and Strong history.</p>
             </div>
         </section>
 
@@ -348,10 +368,10 @@
                     <div class="h-fcopy">
                         <span class="h-eyebrow">How you use it</span>
                         <h2 class="h-h2" id="loop-title">Log your sets. See what's recovered.</h2>
-                        <p>Pick an exercise, tap your sets, start rest. Each set updates recovery for the exact muscles it worked.</p>
+                        <p>Pick an exercise, log your sets, start rest. Each set updates recovery for the exact muscles it worked.</p>
                         <ol class="h-loop-steps">
-                            <li><b>Log</b><span>Weight and reps, one tap per set.</span></li>
-                            <li><b>Rest</b><span>A timer for every set.</span></li>
+                            <li><b>Log</b><span>Last session's numbers are filled in. Hold a number to dial it.</span></li>
+                            <li><b>Rest</b><span>One tap. It keeps counting in your notifications.</span></li>
                             <li><b>Read</b><span>Your body map, by muscle part.</span></li>
                         </ol>
                     </div>
@@ -742,12 +762,18 @@
                     <figure class="h-shot"><div class="h-phone"><img src="assets/app/18-rest-timer.jpg" alt="Valen incline dumbbell press card with two logged sets, last set and PR, and the rest timer running" width="720" height="1560" loading="lazy"></div><figcaption>Rest timer</figcaption></figure>
                 </div>
                 <div class="h-chips">
+                    <span>Import from Hevy and Strong</span>
                     <span>Smart Rest</span>
                     <span>Plate calculator</span>
                     <span>Warm-up, drop and failure sets</span>
+                    <span>Supersets</span>
+                    <span>Log and edit past workouts</span>
+                    <span>Cardio, holds and carries</span>
+                    <span>Story share stickers</span>
                     <span>Search that gets "db curl"</span>
                     <span>Home widgets</span>
                     <span>kg or lb</span>
+                    <span>Light and dark mode</span>
                     <span>Fully offline</span>
                     <span>No account</span>
                 </div>
@@ -816,11 +842,15 @@
                     </details>
                     <details class="rv">
                         <summary>How is it different from Hevy, Strong or Fitbod?</summary>
-                        <p>Hevy and Strong are logbooks. Fitbod tracks recovery per muscle group. Valen tracks per subzone, finds which one is behind, and builds the fix. Strong is still faster for set-by-set logging, and Valen doesn't claim otherwise.</p>
+                        <p>Hevy and Strong are logbooks. Fitbod tracks recovery per muscle group. Valen tracks per subzone, finds which one is behind, and builds the fix. You can import your Hevy or Strong history into Valen, so switching keeps your past workouts.</p>
                     </details>
                     <details class="rv">
-                        <summary>What does Valen not do?</summary>
-                        <p>No watch app, no Health Connect, no CSV import from Hevy or Strong, no percentage programs like 5/3/1. Export is a JSON file. Recovery numbers are estimates from your log, not sensor readings.</p>
+                        <summary>Can I import my workout history from Hevy or Strong?</summary>
+                        <p>Yes, free. Export a CSV from Hevy or Strong and open it in Valen, or share the file straight into the app. Valen matches the exercise names to its library, asks about any it is unsure of, skips days you already logged in Valen, and fills your recovery map from the imported history. <a href="import-workouts-from-hevy-strong.html">How importing works</a>.</p>
+                    </details>
+                    <details class="rv">
+                        <summary>What do I need to use Valen?</summary>
+                        <p>An Android phone. No account, no wearable and no internet connection at the gym. Recovery is calculated from the sets you log, using a model based on published research, and your data can be exported as a JSON file or backed up for free.</p>
                     </details>
                     <details class="rv">
                         <summary>Is it on iPhone?</summary>
@@ -828,9 +858,11 @@
                     </details>
                 </div>
                 <div class="h-links">
-                    <a href="what-valen-does-not-do.html">Full list of limits</a>
+                    <a href="exercise-library-custom-exercises.html">The exercise library</a>
                     <a href="workout-app-data-privacy-offline.html">Data and privacy</a>
                     <a href="workout-app-no-learning-curve.html">How easy is it to learn?</a>
+                    <a href="import-workouts-from-hevy-strong.html">Switching from Hevy or Strong</a>
+                    <a href="workout-logging-features.html">How logging works</a>
                 </div>
             </div>
         </section>
