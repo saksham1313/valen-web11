@@ -139,6 +139,7 @@ Free unless marked (Pro). Pro is free for the first 14 days of every install.
 - [Every Way to Log a Workout in Valen](https://www.valenapp.tech/workout-logging-features.html): hold-to-dial, set types, supersets, RPE, cardio, holds, carries, past workouts, records and safety nets
 - [The Valen Exercise Library](https://www.valenapp.tech/exercise-library-custom-exercises.html): 209 exercises mapped to 24 subzones, filters by muscle part and equipment, form guides, exercise history and unlimited custom exercises
 - [Share Stickers, Widgets and Notifications](https://www.valenapp.tech/workout-share-stickers-widgets.html): story share cards and transparent stickers, four home screen widgets (Pro), the live rest notification and the daily reminder
+- [An Honest Review of Workout App Paid Tiers](https://www.valenapp.tech/workout-app-paid-tiers-honest-review.html): Hevy Pro, Strong PRO and Valen Pro prices (monthly, yearly, lifetime), free plan limits (Hevy 4 routines and 7 custom exercises, Strong 3 routines, Valen no cap), what each paid tier adds, three-year cost
 
 - [The Workout App With Zero Learning Curve](https://www.valenapp.tech/workout-app-no-learning-curve.html): Quick Log, automatic recovery analysis and suggested exercises, with no fitness knowledge needed
 - [The Ad-Free Workout App](https://www.valenapp.tech/ad-free-workout-app.html): no ads on the free plan, no social feed, on-device data by default
