@@ -41,7 +41,7 @@ def validate(root, slug):
     text=path.read_text()
     doc=Document(text)
     expected='https://www.valenapp.tech/'+slug+'.html'
-    assert 'valen-android-redirect:start' in text.split('</head>')[0], 'Copy the valen-android-redirect block into <head> right after <meta charset>'
+    assert 'valen-android-redirect' not in text and 'intent://' not in text, 'Do not add an Android redirect; the Play Store opens only from the download buttons'
     assert len([t for t,a in doc.elements if t=='h1'])==1, 'Exactly one H1 required'
     levels=[int(t[1]) for t,a in doc.elements if re.fullmatch('h[1-6]',t)]
     assert 2 in levels, 'Article needs H2 sections'

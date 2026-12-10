@@ -2,59 +2,6 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <!-- valen-android-redirect:start (keep first in <head>; not on delete-account/privacy/terms pages) -->
-    <script>
-    (function () {
-        try {
-            var ua = navigator.userAgent || "";
-            var ss = null;
-            try { ss = window.sessionStorage; ss.setItem("valenProbe", "1"); ss.removeItem("valenProbe"); } catch (e) { ss = null; }
-            if (!ss) return; // no loop guard possible, so never redirect
-            if (/[?&]stay=1(&|$)/.test(location.search)) { ss.setItem("valenStay", "1"); return; }
-            if (ss.getItem("valenStay") || ss.getItem("valenPlayOpened")) return;
-            if (!/Android/i.test(ua)) return;
-            if (navigator.webdriver) return;
-            if (/bot|crawl|spider|slurp|google|bing|yandex|baidu|duckduck|facebookexternalhit|meta-external|embedly|headless|lighthouse|pagespeed|gtmetrix|chatgpt|openai|anthropic|claude|perplexity|cohere|bytespider|amazon|petal|semrush|ahrefs|phantom|puppeteer|playwright|selenium/i.test(ua.replace(/cubot/gi, ""))) return;
-            if (/Oculus|Quest|Silk|Kindle|KF[A-Z]{2}/.test(ua)) return;
-
-            var page = location.pathname.replace(/^\/|\.html$/g, "") || "home";
-            var ref = encodeURIComponent("utm_source=valenapp.tech&utm_medium=android_redirect&utm_campaign=" + page);
-            var web = "https://play.google.com/store/apps/details?id=com.valen.health&referrer=" + ref;
-            var intent = "intent://details?id=com.valen.health&referrer=" + ref + "#Intent;scheme=market;package=com.android.vending;end";
-            // In-app browsers (WebViews) often fail on intent:// with an error page, so they get the https link.
-            var inApp = /; wv\)|FBAN|FBAV|FB_IAB|Instagram|MicroMessenger|Snapchat|musical_ly|BytedanceWebview|Line\//i.test(ua);
-
-            // A navigation started before the page has fully loaded is turned into a replace by the
-            // browser, which would drop the site from history. Push only after the load event.
-            var afterLoad = function (fn) {
-                if (document.readyState === "complete") setTimeout(fn, 0);
-                else window.addEventListener("load", function () { setTimeout(fn, 0); }, { once: true });
-            };
-            var go = function () {
-                if (ss.getItem("valenPlayOpened")) return;
-                ss.setItem("valenPlayOpened", "1"); // set before leaving: Back, reload and bfcache never redirect again
-                if (inApp) { afterLoad(function () { location.href = web; }); return; }
-                // Try the Play Store app without leaving this page. If the browser blocks it (no tap) the
-                // page is still visible after a moment, so push the https listing: the site stays in history.
-                var timer = setTimeout(function () {
-                    afterLoad(function () { if (document.visibilityState === "visible") location.href = web; });
-                }, 1800);
-                var cancel = function () { clearTimeout(timer); };
-                document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") cancel(); });
-                window.addEventListener("pagehide", cancel);
-                window.addEventListener("pageshow", function (e) { if (e.persisted) cancel(); });
-                location.href = intent;
-            };
-            var whenVisible = function () {
-                if (document.visibilityState === "visible") { document.removeEventListener("visibilitychange", whenVisible); go(); }
-            };
-            if (document.prerendering) document.addEventListener("prerenderingchange", go, { once: true });
-            else if (document.visibilityState === "hidden") document.addEventListener("visibilitychange", whenVisible);
-            else go();
-        } catch (e) {}
-    })();
-    </script>
-    <!-- valen-android-redirect:end -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#081317">
     <title>Protein Digestion and Muscle Recovery: What a Meal Does | Valen Blog</title>
