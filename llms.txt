@@ -135,6 +135,8 @@ Free unless marked (Pro). Pro is free for the first 14 days of every install.
 
 - [What Valen Does Not Do](https://www.valenapp.tech/what-valen-does-not-do.html): scope notes on platforms, programs and how recovery is estimated
 - [Your Data in Valen](https://www.valenapp.tech/workout-app-data-privacy-offline.html): no account, offline use, on-device data, free JSON export, optional free cloud backup with safety rails, deleting your backup or account, anonymous analytics
+- [A Free Hevy Alternative That Shows Which Muscles Are Ready](https://www.valenapp.tech/hevy-alternative.html): free Hevy alternative for Android: recovery map, unlimited free routines and history, no ads, and moving Hevy history in 3 steps
+- [A Free Strong App Alternative with No Ads and a Muscle Recovery Map](https://www.valenapp.tech/strong-app-alternative.html): free, ad-free Strong alternative for Android: fast logging, recovery map, unlimited free routines and history, and moving Strong history in 3 steps
 - [Import Your Hevy or Strong Workouts](https://www.valenapp.tech/import-workouts-from-hevy-strong.html): how the free CSV import works, exercise matching, the review step, units, dates and duplicates
 - [Every Way to Log a Workout in Valen](https://www.valenapp.tech/workout-logging-features.html): hold-to-dial, set types, supersets, RPE, cardio, holds, carries, past workouts, records and safety nets
 - [The Valen Exercise Library](https://www.valenapp.tech/exercise-library-custom-exercises.html): 209 exercises mapped to 24 subzones, filters by muscle part and equipment, form guides, exercise history and unlimited custom exercises
