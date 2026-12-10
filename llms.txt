@@ -8,7 +8,7 @@ Valen is built by an independent developer, not a corporation, supplement brand,
 
 ## Key facts
 
-- Platform: Android, on Google Play. iOS coming soon. Recovery is calculated from the sets you log, so no watch or other wearable is needed.
+- Platform: Android, on Google Play. iOS launches in February 2027. Recovery is calculated from the sets you log, so no watch or other wearable is needed.
 - Ads: none, on any plan. No social feed.
 - Account and offline: no account needed. Logging and all recovery calculations run on the phone, so it works offline. Data stays on the device by default. Anonymous analytics and crash reports are on by default and can be turned off in Settings.
 - Data portability: import your full workout history from a Hevy or Strong CSV export (free). Export a JSON file of your history, custom exercises and settings (free and Pro) and import it back, replacing or merging. No CSV export.

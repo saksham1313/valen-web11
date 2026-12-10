@@ -7,7 +7,7 @@
 
 ## Free
 - Price: $0
-- Platform: Google Play (iOS coming soon)
+- Platform: Google Play (iOS launches February 2027)
 - Account: Not required, local storage by default
 - Caps: none on logged sessions, saved routines or custom exercises. No ads.
 - Includes: full recovery heatmap (front/back body, updates hour-by-hour), recovery forecast per muscle, unlimited workout logging, Quick Log, logging and editing past workouts, unlimited saved routines, unlimited custom exercises, 209-exercise library with muscle-subzone mapping, form illustrations and form video links, Insights basics (volume split across six muscle groups, balance score, consistency streak, training calendar), free encrypted cloud backup (Google or email account), rest timer with a live countdown notification, plate calculator, smart daily reminder, story share card and transparent share sticker, JSON data export and import, import from Hevy and Strong CSV exports, unlimited training history
