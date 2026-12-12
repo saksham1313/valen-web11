@@ -409,9 +409,20 @@
         "https://doi.org/10.1007/s40279-016-0543-8",
         "https://pubmed.ncbi.nlm.nih.gov/30558493/"
       ],
-      "status": "prepared",
+      "status": "published_verified",
       "draftOrigin": "Written in chat at the user's request alongside four product and comparison pages. Study details from PubMed/DOI abstracts; acute findings not turned into growth or injury promises.",
-      "visuals": 1
+      "visuals": 1,
+      "commit": "0939d89ce6b769e6b621323c5aea2aca5113e900",
+      "deploymentStatus": "Ready \u2014 Production",
+      "deploymentUrl": "https://vercel.com/sakshambhatia1414-gmailcoms-projects/valen-web11/AQVtyXnJs9AzmP9N5MQPcWMbgmxL",
+      "verifiedAt": "2026-12-12T10:50:10Z",
+      "validation": {
+        "articleValidator": "passed",
+        "articleWords": 1261,
+        "desktopAndMobilePreview": "passed locally at desktop and 375px; no overflow, no broken images",
+        "liveSourceComparison": "5 new pages plus blog, sitemap, llms.txt and index HTTP 200 and byte-identical to commit",
+        "build": "not applicable: static site without build command"
+      }
     }
   ]
 }
