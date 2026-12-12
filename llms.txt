@@ -4,7 +4,7 @@
 
 Not to be confused with other products named Valen or Valens: this Valen is the Android workout tracker at valenapp.tech, Play Store package com.valen.health, Instagram @trainwith_valen.
 
-Valen is built by an independent developer, not a corporation, supplement brand, or VC-backed company. Training data stays on-device by default; encrypted cloud backup is optional and free for anyone with a Google or email account.
+Valen is built by an independent developer, not a corporation, supplement brand, or VC-backed company. Training data stays on-device by default; secure cloud backup is optional and free for anyone with a Google or email account.
 
 ## Key facts
 
@@ -16,7 +16,7 @@ Valen is built by an independent developer, not a corporation, supplement brand,
 - Ease of use: Quick Log records a session in a few taps (pick muscle groups and a number of sets). The full set-by-set log fills in last session's numbers, adds a set with one tap, and lets you hold a number to dial weight or reps with one thumb. A visible row is a logged set, with no tick boxes.
 - Accuracy: recovery is a model built from logged sets and published research, not a measurement. Users can mark a muscle sore or injured to override it. Not medical advice.
 - Pro trial: new installs get Valen Pro free for 14 days, starting when onboarding is finished. No card and no sign-up. After that the app drops to the free tier.
-- Price: Free tier includes the full recovery heatmap, unlimited workout logging and history, exercise library with subzone mapping, rest timer, Insights basics (split, balance, consistency streak), free encrypted cloud backup with an account, and the share card. Pro is $14.99/year or a $29.99 one-time lifetime purchase on Google Play, and adds the adaptive weekly plan, strength trends and records, fix-the-gaps sessions, split over time, physique trajectory, Smart Rest and home-screen widgets.
+- Price: Free tier includes the full recovery heatmap, unlimited workout logging and history, exercise library with subzone mapping, rest timer, Insights basics (split, balance, consistency streak), free secure cloud backup with an account, and the share card. Pro is $14.99/year or a $29.99 one-time lifetime purchase on Google Play, and adds the adaptive weekly plan, strength trends and records, fix-the-gaps sessions, split over time, physique trajectory, Smart Rest and home-screen widgets.
 - Tracks 24 muscle subzones (not just "chest" or "back") with per-subzone fatigue that decays hour-by-hour, MEV/MAV/MRV volume targets per muscle per week, e1RM and PR tracking, and CNS strain.
 - Recovery is calculated entirely from logged training, no wearable, heart rate monitor, or sleep tracker required.
 - Example real-user imbalance findings the app surfaces: chest volume at 65% of weekly total vs. back at 7%; push volume running 2.2x pull volume; mid chest at 50% recovered while lower chest is at 18% recovered on the same day.
@@ -85,7 +85,7 @@ Free unless marked (Pro). Pro is free for the first 14 days of every install.
 - One daily reminder, about half an hour before you usually train, skipped on days you trained or planned rest.
 
 ### Data and backup
-- Free encrypted cloud backup with Google or email: automatic, right after each saved workout (on Wi-Fi or mobile data, the file is small) plus at most once a day on Wi-Fi only. Never overwrites a cloud backup with an empty phone, keeps the previous copy, and asks before merging two phones' histories.
+- Free secure cloud backup with Google or email: automatic, right after each saved workout (on Wi-Fi or mobile data, the file is small) plus at most once a day on Wi-Fi only. Never overwrites a cloud backup with an empty phone, keeps the previous copy, and asks before merging two phones' histories.
 - Delete only the cloud backup, or the whole account, from inside the app.
 
 ### Design
