@@ -389,6 +389,29 @@
         "previousContentAndHistory": "preserved; unrelated local edits untouched",
         "build": "not applicable: static site without build command"
       }
+    },
+    {
+      "date": "2026-12-12",
+      "slug": "should-you-train-sore-muscles",
+      "title": "Should You Train a Sore Muscle? What Soreness Says About Recovery",
+      "topic": "Whether to train a sore muscle: DOMS as a weak damage marker, recovery after sets to failure vs short of failure, the repeated bout effect and training frequency",
+      "url": "https://www.valenapp.tech/should-you-train-sore-muscles.html",
+      "inspiration": [
+        {
+          "source": "search demand research",
+          "note": "Chosen from Google autocomplete cluster B ('is it ok to train sore muscles', 'how long do muscles take to recover') in marketing/seo/2026-12-10-search-and-ai-visibility-plan.md and the 12 Dec re-check. Requested directly by the user in chat; no Reel inspiration."
+        }
+      ],
+      "references": [
+        "https://doi.org/10.1034/j.1600-0838.2002.10178.x",
+        "https://doi.org/10.1007/s00421-017-3725-7",
+        "https://pubmed.ncbi.nlm.nih.gov/12641640/",
+        "https://doi.org/10.1007/s40279-016-0543-8",
+        "https://pubmed.ncbi.nlm.nih.gov/30558493/"
+      ],
+      "status": "prepared",
+      "draftOrigin": "Written in chat at the user's request alongside four product and comparison pages. Study details from PubMed/DOI abstracts; acute findings not turned into growth or injury promises.",
+      "visuals": 1
     }
   ]
 }
