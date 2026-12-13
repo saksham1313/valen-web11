@@ -341,8 +341,9 @@ rating ~ OrderedLogistic(score(t) / sigma, cutpoints / sigma)</div>
 <a href="research/valen_bayesian_recovery.ipynb" download>Executed notebook (.ipynb)</a>
 <a href="research/results.json" download>All numbers (results.json)</a>
 <a href="research/requirements.txt" download>Package versions</a>
+<a href="research/exercise_library_legacy.json" download>Exercise library (.json)</a>
 </div>
-<p>The notebook contains every step, including the line-by-line port of the app's engine and the legacy rule, the generator, the model, all diagnostics and all figures. It runs end to end with seed {R["seed"]} (PyMC {R["versions"]["pymc"]}, NumPyro {R["versions"]["numpyro"]}, ArviZ {R["versions"]["arviz"]}). Without my private log, the real-data section is skipped and everything else reproduces. My raw workout log is not published.</p>
+<p>The notebook contains every step, including the line-by-line port of the app's engine and the legacy rule, the generator, the model, all diagnostics and all figures. It runs end to end with seed {R["seed"]} (PyMC {R["versions"]["pymc"]}, NumPyro {R["versions"]["numpyro"]}, ArviZ {R["versions"]["arviz"]}). Put the exercise library (the app's 209 exercises with their muscle-zone weights, exported from the app at commit 6b0610e) next to the notebook. Without my private log, the real-data section is skipped and everything else reproduces. My raw workout log is not published.</p>
 
             </div>
         </article>

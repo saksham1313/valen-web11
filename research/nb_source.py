@@ -156,7 +156,8 @@ RESULTS["legacy_zone_half_life_h"] = {z: round(float(half_life(r)), 1) for z, r 
 
 if not os.path.exists("exercise_library_legacy.json"):
     raise FileNotFoundError("exercise_library_legacy.json (the app's exercise metadata, exported from valen-app @6b0610e) "
-                            "is needed to generate synthetic sessions and is not distributed with this notebook.")
+                            "is needed to generate synthetic sessions. Download it from https://www.valenapp.tech/research/exercise_library_legacy.json "
+                            "and place it next to this notebook.")
 LIB = [e for e in json.load(open("exercise_library_legacy.json"))
        if e.get("group") in ZONES and e.get("type") not in ("cardio", "combat") and not e.get("trackingType")]
 LIB_BY_GROUP = defaultdict(list)

@@ -98,7 +98,7 @@
             <nav class="article-breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Research</span></nav>
             <p class="kicker" style="text-align: center; margin-bottom: 20px;">RESEARCH</p>
             <h1 class="hero-title" style="font-size: clamp(1.8rem, 5vw, 2.8rem); line-height: 1.15; margin-bottom: 26px; text-align: center;">Learning how fast <span class="text-accent" style="display: inline-block;">each person recovers</span></h1>
-            <p style="text-align: center; color: var(--text-faint); font-size: 0.9rem; margin-bottom: 40px;">Saksham Bhatia, Valen &middot; A standalone study. Nothing here changes the app. &middot; Notebook run 2026-12-13 20:35 UTC</p>
+            <p style="text-align: center; color: var(--text-faint); font-size: 0.9rem; margin-bottom: 40px;">Saksham Bhatia, Valen &middot; A standalone study. Nothing here changes the app. &middot; Notebook run 2026-12-13 20:39 UTC</p>
             <div class="article-content guide-article" style="color: var(--text-secondary); font-size: 18px; line-height: 1.7; font-family: 'Inter', sans-serif;">
 
 <div class="short-answer">
@@ -138,7 +138,7 @@ rating ~ OrderedLogistic(score(t) / sigma, cutpoints / sigma)</div>
 <p>60 simulated users follow the app's split templates at 3 to 5 sessions a week, with between 1 and 80 sessions each. Their exercises come from the app's real 209-exercise library. Each user has a true personal effect drawn with spread &tau;&nbsp;=&nbsp;0.3, and true zone rates equal to the app's constants. That choice favours the fixed-constant baseline, which is right on average. Users rate all six zones on about 35% of days, with rating noise &sigma;&nbsp;=&nbsp;8.0 score points. That gives 5,322 ratings, of which the last 25% of each user's ratings (1,194) are held out. A further 40 new users with 80 sessions each are kept apart to test cold start.</p>
 
 <h3>Fitting and checks</h3>
-<p>The model is fitted in PyMC with the NUTS sampler (via numpyro): 2 chains, 1000 tuning steps and 1000 draws each, on a laptop CPU in 0.5 minutes. Diagnostics: <strong>0 divergent transitions</strong>, largest R-hat <strong>1.01</strong>, smallest bulk effective sample size <strong>162</strong> and tail ESS <strong>313</strong>, across 68 parameters. In posterior predictive checks, the observed recovery curve in the ratings fell inside the 90% replicated band in 8 of 8 time bins.</p>
+<p>The model is fitted in PyMC with the NUTS sampler (via numpyro): 2 chains, 1000 tuning steps and 1000 draws each, on a laptop CPU in 0.6 minutes. Diagnostics: <strong>0 divergent transitions</strong>, largest R-hat <strong>1.01</strong>, smallest bulk effective sample size <strong>162</strong> and tail ESS <strong>313</strong>, across 68 parameters. In posterior predictive checks, the observed recovery curve in the ratings fell inside the 90% replicated band in 8 of 8 time bins.</p>
 <p>The model recovered the population parameters: user spread &tau; = 0.299 (90% interval 0.241 to 0.367, true 0.3) and rating noise &sigma; = 8.26 (true 8.0). Zone half-lives:</p>
 <div class="table-wrap"><table><thead><tr><th>Zone</th><th>True half-life (app constant)</th><th>Posterior mean</th></tr></thead><tbody><tr><td>Chest</td><td>31.2 h</td><td>29.5 h</td></tr><tr><td>Back</td><td>35.2 h</td><td>37.9 h</td></tr><tr><td>Shoulders</td><td>26.8 h</td><td>26.3 h</td></tr><tr><td>Arms</td><td>25.3 h</td><td>26.5 h</td></tr><tr><td>Legs</td><td>37.1 h</td><td>36.0 h</td></tr><tr><td>Core</td><td>23.6 h</td><td>23.7 h</td></tr></tbody></table></div>
 
@@ -217,8 +217,9 @@ I actually recover. (The exported app state shows an offset of 0 for every zone.
 <a href="research/valen_bayesian_recovery.ipynb" download>Executed notebook (.ipynb)</a>
 <a href="research/results.json" download>All numbers (results.json)</a>
 <a href="research/requirements.txt" download>Package versions</a>
+<a href="research/exercise_library_legacy.json" download>Exercise library (.json)</a>
 </div>
-<p>The notebook contains every step, including the line-by-line port of the app's engine and the legacy rule, the generator, the model, all diagnostics and all figures. It runs end to end with seed 20261214 (PyMC 5.28.5, NumPyro 0.22.0, ArviZ 0.23.4). Without my private log, the real-data section is skipped and everything else reproduces. My raw workout log is not published.</p>
+<p>The notebook contains every step, including the line-by-line port of the app's engine and the legacy rule, the generator, the model, all diagnostics and all figures. It runs end to end with seed 20261214 (PyMC 5.28.5, NumPyro 0.22.0, ArviZ 0.23.4). Put the exercise library (the app's 209 exercises with their muscle-zone weights, exported from the app at commit 6b0610e) next to the notebook. Without my private log, the real-data section is skipped and everything else reproduces. My raw workout log is not published.</p>
 
             </div>
         </article>

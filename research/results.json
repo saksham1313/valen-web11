@@ -26,7 +26,7 @@
   "draws": 1000,
   "sampler": "NUTS (numpyro)",
   "target_accept": 0.9,
-  "wall_minutes": 0.5
+  "wall_minutes": 0.6
  },
  "diagnostics": {
   "divergences": 0,
@@ -443,7 +443,7 @@
   "hours_to_fresh_constant": 40.0,
   "hours_to_fresh_heuristic": 46.0
  },
- "generated_at_utc": "2026-12-13 20:35 UTC",
+ "generated_at_utc": "2026-12-13 20:39 UTC",
  "versions": {
   "pymc": "5.28.5",
   "arviz": "0.23.4",
