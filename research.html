@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#081317">
+    <title>Research: Learning How Fast Each Person Recovers | Valen</title>
+    <link rel="canonical" href="https://www.valenapp.tech/research.html">
+    <meta name="description" content="A hierarchical Bayesian model for personal muscle recovery rates, tested on synthetic users with known rates and one real training log. Methods, results, limitations and the full notebook.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <meta property="og:title" content="Research: Learning How Fast Each Person Recovers">
+    <meta property="og:description" content="A hierarchical Bayesian model for personal muscle recovery rates, with methods, results, limitations and the full notebook.">
+    <meta property="og:image" content="https://www.valenapp.tech/research/figures/fig1_true_vs_estimated.png">
+    <meta property="og:url" content="https://www.valenapp.tech/research.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Valen">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="styles.css?v=4">
+    <style>
+        .article-breadcrumbs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:30px; font-size:14px; color:var(--text-faint); }
+        .article-breadcrumbs a { color:var(--text-accent); text-decoration:underline; }
+        .guide-article p { margin-bottom:20px; }
+        .guide-article h2 { color:var(--text-primary); font-size:clamp(1.5rem,4vw,1.8rem); line-height:1.3; margin:48px 0 20px; font-weight:700; }
+        .guide-article h3 { color:var(--text-primary); font-size:1.25rem; line-height:1.4; margin:30px 0 12px; font-weight:600; }
+        .guide-article a { color:var(--text-accent); text-decoration:underline; }
+        .guide-article ul, .guide-article ol { padding-left:22px; margin-bottom:24px; }
+        .guide-article li { margin-bottom:10px; }
+        .guide-article .short-answer { padding:24px 26px; margin-bottom:36px; border:1px solid var(--accent); border-radius:18px; background:rgba(30,168,173,0.06); color:var(--text-primary); }
+        .guide-article .short-answer ul { margin:0; }
+        .guide-article .note { padding:20px 22px; margin:0 0 28px; border:1px solid var(--yellow); border-radius:16px; background:var(--yellow-low); color:var(--text-primary); font-size:16px; }
+        .guide-article .table-wrap { overflow-x:auto; margin:0 0 28px; border:1px solid var(--border); border-radius:14px; }
+        .guide-article table { width:100%; border-collapse:collapse; font-size:15px; line-height:1.5; font-variant-numeric:tabular-nums; }
+        .guide-article table.wide { min-width:560px; }
+        .guide-article th, .guide-article td { text-align:left; vertical-align:top; padding:11px 14px; border-bottom:1px solid var(--border); }
+        .guide-article thead th { color:var(--text-primary); font-weight:700; background:rgba(30,168,173,0.06); }
+        .guide-article tbody tr:last-child td { border-bottom:none; }
+        .guide-article .rs-fig { margin:8px 0 32px; }
+        .guide-article .rs-fig img { width:100%; height:auto; display:block; background:#fff; border-radius:14px; border:1px solid var(--border); }
+        .guide-article .rs-fig figcaption { font-size:14.5px; line-height:1.55; color:var(--text-muted); margin-top:10px; }
+        .guide-article .label { font-size:11px; font-weight:800; letter-spacing:.06em; padding:2px 8px; border-radius:999px; border:1px solid var(--sage); color:var(--sage); vertical-align:2px; white-space:nowrap; text-transform:uppercase; }
+        .guide-article .label.real { border-color:var(--yellow); color:var(--yellow); }
+        .guide-article .math { font-family:'DM Mono', monospace; font-size:15px; background:var(--surface-muted); border:1px solid var(--border); border-radius:12px; padding:14px 16px; overflow-x:auto; color:var(--text-primary); margin:0 0 24px; white-space:pre; }
+        .guide-article .downloads { display:flex; flex-wrap:wrap; gap:12px; margin:8px 0 28px; }
+        .guide-article .downloads a { text-decoration:none; padding:12px 18px; border-radius:999px; border:1px solid var(--accent-border); background:var(--accent-low); color:var(--accent); font-weight:600; font-size:15px; }
+        @media (max-width: 640px) { .guide-article { font-size:16.5px !important; } .guide-article .math { font-size:13px; } }
+    </style>
+    <!-- PostHog -->
+    <script>
+        !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+        posthog.init('phc_A7UnC4i9MNHuKfqEBUMJt8wTAjtbYZGrKc9ccubR34bu', {
+            api_host: '/pulse',
+            ui_host: 'https://eu.posthog.com',
+            person_profiles: 'identified_only',
+            respect_dnt: true,
+            capture_pageview: true,
+            capture_pageleave: true,
+            capture_performance: true
+        });
+    </script>
+    <script defer src="site-analytics.js?v=1"></script>
+</head>
+<body>
+    <div class="page-glow page-glow-left"></div>
+    <div class="page-glow page-glow-right"></div>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo-container" aria-label="Valen home">
+                <img src="logo.png" alt="Valen Logo" class="logo-img" width="42" height="42">
+                <span class="logo-text">Valen</span>
+            </a>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html#how">How it works</a>
+                <a href="index.html#features">Features</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="blog.html">Blog</a>
+                <a href="research.html" aria-current="page">Research</a>
+                <a href="index.html#faq">FAQ</a>
+                <a href="https://play.google.com/store/apps/details?id=com.valen.health&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dnav%26utm_campaign%3Dresearch" class="nav-cta" target="_blank"
+                    rel="noreferrer">Get Valen</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <article class="container" style="max-width: 820px; margin: 0 auto; padding-top: 110px; padding-bottom: 80px;">
+            <nav class="article-breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Research</span></nav>
+            <p class="kicker" style="text-align: center; margin-bottom: 20px;">RESEARCH</p>
+            <h1 class="hero-title" style="font-size: clamp(1.8rem, 5vw, 2.8rem); line-height: 1.15; margin-bottom: 26px; text-align: center;">Learning how fast <span class="text-accent" style="display: inline-block;">each person recovers</span></h1>
+            <p style="text-align: center; color: var(--text-faint); font-size: 0.9rem; margin-bottom: 40px;">Saksham Bhatia, Valen &middot; A standalone study. Nothing here changes the app. &middot; Notebook run 2026-12-13 20:35 UTC</p>
+            <div class="article-content guide-article" style="color: var(--text-secondary); font-size: 18px; line-height: 1.7; font-family: 'Inter', sans-serif;">
+
+<div class="short-answer">
+<ul>
+<li><strong>Question:</strong> can a hierarchical Bayesian model learn each user's own muscle recovery rate, starting from the population average and moving toward the individual as their data grows?</li>
+<li><strong>Answer on synthetic data:</strong> yes, if users give a simple recovery rating. Across 60 simulated users with known rates, the error in the estimated recovery rate fell from 0.195 with fixed constants and 0.295 with the app's old heuristic to <strong>0.117</strong> (mean absolute log error). The median half-life error fell from 4.4 h and 7.3 h to 2.8 h.</li>
+<li><strong>Calibration:</strong> 90% credible intervals contained the true rate 93.1% of the time.</li>
+<li><strong>Where it does not help:</strong> for users with 1-2, 3-4, 6-8 and 12-16 sessions its advantage over the fixed constants is not statistically clear, and for users with 24-32 and 48-80 sessions a simple per-user fit was slightly more accurate. Details below.</li>
+<li><strong>Real data:</strong> one user (me), N&nbsp;=&nbsp;1, illustrative only. My log has no recovery outcome, so the model cannot personalise anything from it yet.</li>
+</ul>
+</div>
+
+<div class="note"><strong>Labels.</strong> Results marked <span class="label">Synthetic</span> come from simulated users whose true recovery rates are known. That is the only way to check whether an estimate is right. Results marked <span class="label real">Real, N = 1</span> come from one person's training log. None of this runs in the app, and nothing here shows that it would work in production.</div>
+
+<h2>The idea in plain language</h2>
+<p>Valen shows how tired each muscle group is, on a 0 to 100 score. Every set you log adds to the score of the muscles it works, and the score then fades a little every hour. How fast it fades is a single number per muscle group. For chest, the score halves every 31.2 hours.</p>
+<p>People do not all recover at the same speed. An older version of the app tried to adjust that speed for each person with a hand-tuned rule. This study replaces the rule with a statistical model that starts every new user at the population average. It then moves toward that person's own speed as evidence comes in, and it reports how sure it is at each step.</p>
+<p>That needs evidence about recovery itself. The study assumes a simple one: an occasional rating of how each muscle group feels (fresh, good, decent, tired or sore), on the scale the app already uses at sign-up.</p>
+
+<h2>What the app actually does today</h2>
+<p>I read the engine's source code before building anything, and two facts shape this study:</p>
+<ul>
+<li>The hand-tuned rule (a per-muscle <code>personalDecayOffset</code> limited to &plusmn;0.008, plus a "confidence" that rose by 0.12 per session) was in the app from August to September 2026. Written out, it <strong>never uses anything the user reports</strong>. It compares the app's score before and after the app's own decay, so its "observation" is a function of the app's own settings and the gaps between workouts. Two users with the same schedule get the same adjustment, however differently they recover. Once active, the adjustment can only move toward slower recovery.</li>
+<li>The <strong>current app</strong> (fatigue model version 2, November 2026) removed that rule for this reason and uses three recovery components (6, 36 and 12 hour half-lives) with no per-user adjustment. The baseline here is therefore the <em>legacy</em> rule, rebuilt line by line from the last version of the code that contained it. The study also compares against fixed constants, which is effectively what the app does now.</li>
+</ul>
+
+<h2>Method</h2>
+<h3>Model</h3>
+<p>For user <em>u</em> and muscle zone <em>z</em>, the score follows the app's own update rule: add each session's stimulus (computed with the app's formulas), cap at 100 and let it decay exponentially in between. Only the decay rate is personal:</p>
+<div class="math">log k[u,z] = alpha[z] + b[u]          (decay rate, per hour)
+b[u] ~ Normal(0, tau)                   (how much users differ)
+alpha[z] ~ Normal(log k_app[z], 0.5)    (prior centred on the app's constants)
+rating ~ OrderedLogistic(score(t) / sigma, cutpoints / sigma)</div>
+<p>The rating cutpoints (20, 43.5, 63.5 and 81) are the midpoints between the scores the app already assigns to the five ratings (8, 32, 55, 72 and 90). A user with no ratings gets <em>b</em> = 0 with uncertainty <em>tau</em>, the population prior. Each rating pulls the estimate toward that user's own rate. The width of the posterior replaces the old "confidence" number.</p>
+
+<h3>Synthetic users <span class="label">Synthetic</span></h3>
+<p>60 simulated users follow the app's split templates at 3 to 5 sessions a week, with between 1 and 80 sessions each. Their exercises come from the app's real 209-exercise library. Each user has a true personal effect drawn with spread &tau;&nbsp;=&nbsp;0.3, and true zone rates equal to the app's constants. That choice favours the fixed-constant baseline, which is right on average. Users rate all six zones on about 35% of days, with rating noise &sigma;&nbsp;=&nbsp;8.0 score points. That gives 5,322 ratings, of which the last 25% of each user's ratings (1,194) are held out. A further 40 new users with 80 sessions each are kept apart to test cold start.</p>
+
+<h3>Fitting and checks</h3>
+<p>The model is fitted in PyMC with the NUTS sampler (via numpyro): 2 chains, 1000 tuning steps and 1000 draws each, on a laptop CPU in 0.5 minutes. Diagnostics: <strong>0 divergent transitions</strong>, largest R-hat <strong>1.01</strong>, smallest bulk effective sample size <strong>162</strong> and tail ESS <strong>313</strong>, across 68 parameters. In posterior predictive checks, the observed recovery curve in the ratings fell inside the 90% replicated band in 8 of 8 time bins.</p>
+<p>The model recovered the population parameters: user spread &tau; = 0.299 (90% interval 0.241 to 0.367, true 0.3) and rating noise &sigma; = 8.26 (true 8.0). Zone half-lives:</p>
+<div class="table-wrap"><table><thead><tr><th>Zone</th><th>True half-life (app constant)</th><th>Posterior mean</th></tr></thead><tbody><tr><td>Chest</td><td>31.2 h</td><td>29.5 h</td></tr><tr><td>Back</td><td>35.2 h</td><td>37.9 h</td></tr><tr><td>Shoulders</td><td>26.8 h</td><td>26.3 h</td></tr><tr><td>Arms</td><td>25.3 h</td><td>26.5 h</td></tr><tr><td>Legs</td><td>37.1 h</td><td>36.0 h</td></tr><tr><td>Core</td><td>23.6 h</td><td>23.7 h</td></tr></tbody></table></div>
+
+<h2>Results <span class="label">Synthetic</span></h2>
+<h3>Does it find each person's rate?</h3>
+<figure class="rs-fig"><a href="research/figures/fig1_true_vs_estimated.png" target="_blank" rel="noopener"><img src="research/figures/fig1_true_vs_estimated.png" alt="Scatter plots of true versus estimated recovery half-life for the hierarchical model and the legacy heuristic" loading="lazy"></a><figcaption>Every simulated user and zone. Left: the hierarchical model, with 80% intervals. Right: the legacy heuristic. Colour shows how many sessions the user logged. Rank correlation with the truth: 0.868 for the model, 0.426 for the heuristic.</figcaption></figure>
+<div class="table-wrap"><table class="wide"><thead><tr><th>Method</th><th>Mean |log error| in rate</th><th>Median half-life error</th></tr></thead><tbody><tr><td>Hierarchical Bayes</td><td>0.117</td><td>2.8 h</td></tr><tr><td>No pooling (per-user fit)</td><td>0.239</td><td>3.7 h</td></tr><tr><td>Fixed constants</td><td>0.195</td><td>4.4 h</td></tr><tr><td>Legacy heuristic</td><td>0.295</td><td>7.3 h</td></tr></tbody></table></div>
+<p>The heuristic's estimates do not depend on how the person recovers. Its learner switched on for 59.4% of user-zones (it needs six sessions that train the zone). Of those, 100% ended with a positive offset (slower predicted recovery) and 54.7% were pinned at the +0.008 limit, whatever the truth. Its correlation with the truth comes from the per-zone constants it shares with the simulation, not from learning anything about the person.</p>
+
+<h3>Error by amount of data</h3>
+<figure class="rs-fig"><a href="research/figures/fig4_error_vs_baseline.png" target="_blank" rel="noopener"><img src="research/figures/fig4_error_vs_baseline.png" alt="Bar chart of estimation error by number of sessions for four methods" loading="lazy"></a><figcaption>Mean absolute log error of the estimated rate, grouped by how many sessions the user logged. Lower is better.</figcaption></figure>
+<div class="table-wrap"><table class="wide"><thead><tr><th>Sessions</th><th>Hierarchical</th><th>No pooling</th><th>Constants</th><th>Heuristic</th><th>Hierarchical minus constants, 90% bootstrap interval</th></tr></thead><tbody><tr><td>1-2</td><td>0.165</td><td>0.503</td><td>0.206</td><td>0.206</td><td>-0.041 [-0.093, 0.005]</td></tr><tr><td>3-4</td><td>0.16</td><td>0.463</td><td>0.196</td><td>0.196</td><td>-0.036 [-0.103, 0.03]</td></tr><tr><td>6-8</td><td>0.124</td><td>0.193</td><td>0.164</td><td>0.184</td><td>-0.04 [-0.137, 0.046]</td></tr><tr><td>12-16</td><td>0.119</td><td>0.155</td><td>0.155</td><td>0.255</td><td>-0.036 [-0.144, 0.051]</td></tr><tr><td>24-32</td><td>0.085</td><td>0.077</td><td>0.235</td><td>0.442</td><td>-0.15 [-0.256, -0.056]</td></tr><tr><td>48-80</td><td>0.054</td><td>0.049</td><td>0.216</td><td>0.481</td><td>-0.162 [-0.239, -0.087]</td></tr></tbody></table></div>
+<p>The model's estimates move from the population toward the individual as data accumulate. The posterior spread of a user's effect, relative to the population spread, has a median of 0.976 for users with 1 session, 0.59 at 8 sessions and 0.247 at 80.</p>
+
+<h3>Are the uncertainty statements honest?</h3>
+<figure class="rs-fig"><a href="research/figures/fig3_coverage.png" target="_blank" rel="noopener"><img src="research/figures/fig3_coverage.png" alt="Calibration plot of nominal versus empirical credible interval coverage" loading="lazy"></a><figcaption>How often central credible intervals contained the true rate. Points on the dotted line mean perfect calibration. Error bars treat the 60 users as the sample size.</figcaption></figure>
+<div class="table-wrap"><table class="wide"><thead><tr><th>Nominal</th><th>All</th><th>1 to 4 sessions</th><th>6 to 16 sessions</th><th>24 to 80 sessions</th></tr></thead><tbody><tr><td>50%</td><td>50.6%</td><td>55.8%</td><td>45%</td><td>50.8%</td></tr><tr><td>80%</td><td>83.6%</td><td>87.5%</td><td>83.3%</td><td>80%</td></tr><tr><td>90%</td><td>93.1%</td><td>95.8%</td><td>95.8%</td><td>87.5%</td></tr><tr><td>95%</td><td>96.1%</td><td>99.2%</td><td>98.3%</td><td>90.8%</td></tr></tbody></table></div>
+
+<h3>Predicting future ratings</h3>
+<p>On the 1,194 held-out ratings (the last quarter of each user's history, never used in fitting), with the baselines given the model's own noise estimate:</p>
+<div class="table-wrap"><table class="wide"><thead><tr><th>Method</th><th>Log predictive density per rating</th><th>Accuracy</th><th>Log predictive density, ratings other than &quot;fresh&quot;</th></tr></thead><tbody><tr><td>Hierarchical Bayes</td><td>-0.6983</td><td>71.27%</td><td>-1.3298</td></tr><tr><td>No pooling (per-user fit)</td><td>-0.7002</td><td>71.61%</td><td>-1.3306</td></tr><tr><td>Fixed constants</td><td>-0.7358</td><td>70.1%</td><td>-1.3898</td></tr><tr><td>Legacy heuristic</td><td>-0.9845</td><td>57.79%</td><td>-1.3108</td></tr></tbody></table></div>
+
+<h3>Cold start: a new user's first sessions</h3>
+<figure class="rs-fig"><a href="research/figures/fig6_cold_start.png" target="_blank" rel="noopener"><img src="research/figures/fig6_cold_start.png" alt="Line charts of error and interval coverage as a new user logs sessions" loading="lazy"></a><figcaption>40 new simulated users, updated on their own after each session, as a phone would do it. Left: error. Right: how often the 90% interval held the truth, and how wide it was.</figcaption></figure>
+<div class="table-wrap"><table class="wide"><thead><tr><th>Sessions so far</th><th>Ratings so far</th><th>Hierarchical</th><th>No pooling</th><th>Constants</th><th>Heuristic</th><th>90% coverage</th><th>90% coverage, plug-in</th></tr></thead><tbody><tr><td>0</td><td>1.65</td><td>0.247</td><td>0.243</td><td>0.243</td><td>0.243</td><td>89.2%</td><td>87.9%</td></tr><tr><td>1</td><td>6.0</td><td>0.239</td><td>0.481</td><td>0.243</td><td>0.243</td><td>91.2%</td><td>90.4%</td></tr><tr><td>2</td><td>9.6</td><td>0.224</td><td>0.41</td><td>0.243</td><td>0.243</td><td>87.5%</td><td>87.5%</td></tr><tr><td>4</td><td>18.3</td><td>0.171</td><td>0.286</td><td>0.243</td><td>0.243</td><td>87.9%</td><td>86.7%</td></tr><tr><td>8</td><td>33.15</td><td>0.15</td><td>0.205</td><td>0.243</td><td>0.243</td><td>82.1%</td><td>80.4%</td></tr><tr><td>16</td><td>62.4</td><td>0.089</td><td>0.094</td><td>0.243</td><td>0.319</td><td>90.8%</td><td>89.6%</td></tr><tr><td>32</td><td>123.75</td><td>0.065</td><td>0.052</td><td>0.243</td><td>0.405</td><td>93.3%</td><td>86.3%</td></tr><tr><td>64</td><td>243.75</td><td>0.057</td><td>0.042</td><td>0.243</td><td>0.427</td><td>86.3%</td><td>77.9%</td></tr><tr><td>80</td><td>304.8</td><td>0.057</td><td>0.041</td><td>0.243</td><td>0.434</td><td>86.3%</td><td>75.8%</td></tr></tbody></table></div>
+<p>"Plug-in" fixes the population parameters at their averages. The main method keeps 40 population draws and weights them, which carries the uncertainty about the population through to each user.</p>
+
+<h2>Where the model does not win</h2>
+<ul>
+<li>Against the fixed constants (what the app does today), the improvement is <strong>not clearly distinguishable from zero</strong> for users with 1-2, 3-4, 6-8 and 12-16 sessions: the 90% bootstrap interval for the difference in error includes zero.</li><li>For users with 24-32 and 48-80 sessions, a simple per-user fit with no pooling was slightly <strong>more accurate</strong> than the hierarchical model. With that much data, pooling mostly adds a small pull toward the average.</li><li>In the cold-start test, the hierarchical estimate was <strong>slightly worse</strong> than the fixed constants before any session (0.247 versus 0.243). With no ratings it starts from estimated population averages, which carry some error, while in this simulation the fixed constants are exactly the true averages.</li><li>In the cold-start test, the per-user fit beat the hierarchical model after 32 sessions, after 64 sessions and after 80 sessions.</li><li>Cold-start 90% intervals covered the truth less than 85% of the time after 8 sessions (82.1%), so they were somewhat too narrow there.</li><li>On held-out ratings other than "fresh", where recovery speed matters most, the legacy heuristic scored a <strong>better</strong> log predictive density than the hierarchical model (-1.3108 versus -1.3298).</li><li>On held-out ratings, the per-user fit (no pooling) picked the right category slightly more often (71.61% versus 71.27%).</li><li>Some credible intervals were too narrow: 95% intervals covered 90.8% for users with 24-80 sessions; 50% intervals covered 45% for users with 6-16 sessions. The likely cause is that the population averages are estimated from only 60 users, and that error is shared by every user.</li>
+<li>With no ratings at all, every method that starts from the population is identical. The model cannot personalise anything until the user gives it an outcome.</li>
+</ul>
+
+<h2>Case study: one real training log <span class="label real">Real, N = 1</span></h2>
+
+<p>The real data is my own Valen log: <strong>68 sessions over 118 days</strong>
+(about 4.04 sessions a week, 1058 working sets). Only these aggregates are published;
+the log itself is not.</p>
+<p>The most important finding is a negative one: <strong>the log contains no recovery outcome.</strong> There are no repeated
+body checks or soreness ratings, only a post-workout effort label. So the model cannot learn my own recovery rate from it.
+My estimate stays at the population starting point, which is exactly the cold-start case above. For a typical legs
+session (median score 42.5 just after training), the model's cold-start forecast for reaching the
+"fresh" band is <strong>39 hours</strong>, with a 90% range of
+24 to 64 hours. The app's fixed constant gives
+40 hours.</p>
+<p>Replaying the same log through the legacy heuristic moved its offset to the +0.008 limit for chest, back, shoulders and arms
+(4 of 6 zones). That lengthened the predicted chest half-life from
+31.2 to 49.2 hours. This happened without any information about how
+I actually recover. (The exported app state shows an offset of 0 for every zone. I could not determine why it differs from the replay.)</p>
+
+<figure class="rs-fig"><a href="research/figures/fig7_case_study.png" target="_blank" rel="noopener"><img src="research/figures/fig7_case_study.png" alt="Predicted legs recovery curve for one real user with a cold-start uncertainty band" loading="lazy"></a><figcaption>One real user, illustrative only. Predicted fading of the legs score after a typical session. The shaded band is the model's 90% range at cold start. The dotted line is the app's constant, and the dashed line is the legacy heuristic after replaying the log.</figcaption></figure>
+
+<h2>Limitations</h2>
+<ul>
+<li><strong>The synthetic test is optimistic.</strong> The data were generated from the same family of model that is fitted. Real ratings will have personal styles (one person's "tired" is another's "decent"), noise that is not logistic, and recovery that is not a single exponential.</li>
+<li><strong>Speed and rating style are partly confounded.</strong> Someone who always rates one level higher looks like a slow recoverer. Real data would need a per-user rating offset and ratings at different times after training.</li>
+<li><strong>The rating feature does not exist.</strong> The app asks for a body check once, at sign-up. How often people would rate, and how carefully, is assumed.</li>
+<li><strong>Assumed population values.</strong> The spread between people (&tau; = 0.3) and the rating noise were chosen by me, not measured. No published estimate exists for this score.</li>
+<li><strong>One personal effect for all muscles.</strong> A person who recovers fast in legs but slowly in shoulders is not modelled.</li>
+<li><strong>Out of scope:</strong> cardio, soreness and injury flags, and the current app's three-component model.</li>
+<li><strong>The real case study is one person with no outcome data.</strong> It validates nothing; it only shows the starting point.</li>
+<li><strong>Modest compute:</strong> 2 chains of 1000 draws on a laptop CPU.</li>
+</ul>
+
+<h2>What it would take to use this in the app</h2>
+<ol>
+<li>Collect an outcome: an optional one-tap rating per muscle group, prompted at varied times after training, for example the next morning.</li>
+<li>Fit the population model offline on consenting, pseudonymised data and ship the population draws with each release.</li>
+<li>Update each user on the phone: one number per user on a 401-point grid, a few milliseconds per rating, with no network needed.</li>
+<li>Show a personal forecast only once the interval is narrow enough. Until then, show the population forecast.</li>
+<li>Port the personal effect to the current three-component recovery model and validate it again there. That has not been done.</li>
+</ol>
+
+<h2>Download and reproduce</h2>
+<div class="downloads">
+<a href="research/valen_bayesian_recovery.ipynb" download>Executed notebook (.ipynb)</a>
+<a href="research/results.json" download>All numbers (results.json)</a>
+<a href="research/requirements.txt" download>Package versions</a>
+</div>
+<p>The notebook contains every step, including the line-by-line port of the app's engine and the legacy rule, the generator, the model, all diagnostics and all figures. It runs end to end with seed 20261214 (PyMC 5.28.5, NumPyro 0.22.0, ArviZ 0.23.4). Without my private log, the real-data section is skipped and everything else reproduces. My raw workout log is not published.</p>
+
+            </div>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <img src="logo.png" alt="Valen Logo" class="footer-logo">
+                <p class="footer-motto">Built by people who got tired of wasted sessions.</p>
+            </div>
+            <div class="footer-nav">
+                <a href="privacypolicy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
+                <a href="delete-account.html">Delete Account</a>
+            </div>
+            <p class="footer-copyright">© 2026 Valen. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const navToggle = document.getElementById('nav-toggle');
+        const navbar = document.querySelector('.navbar');
+        if (navToggle && navbar) {
+            window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 20));
+            navToggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isActive = navbar.classList.toggle('is-active');
+                navToggle.setAttribute('aria-expanded', isActive);
+            });
+            document.addEventListener('click', (e) => {
+                if (navbar.classList.contains('is-active') && !navbar.contains(e.target)) {
+                    navbar.classList.remove('is-active');
+                    navToggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+        }
+    </script>
+    <!-- Metricool website analytics -->
+    <img src="https://tracker.metricool.com/c3po.jpg?hash=fee2185231c703590d2e44682a022d37" width="1" height="1" alt="" aria-hidden="true" style="position:absolute;" />
+</body>
+</html>

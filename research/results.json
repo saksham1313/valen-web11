@@ -1,0 +1,456 @@
+{
+ "legacy_half_life_h": 31.2,
+ "legacy_zone_half_life_h": {
+  "chest": 31.2,
+  "back": 35.2,
+  "shoulders": 26.8,
+  "arms": 25.3,
+  "legs": 37.1,
+  "core": 23.6
+ },
+ "synthetic": {
+  "n_users_fit": 60,
+  "n_users_coldstart": 40,
+  "tau_true": 0.3,
+  "sigma_true": 8.0,
+  "p_checkin": 0.35,
+  "n_reports_total": 5322,
+  "n_reports_train": 4128,
+  "n_reports_test": 1194,
+  "sessions_min": 1,
+  "sessions_max": 80
+ },
+ "sampling": {
+  "chains": 2,
+  "tune": 1000,
+  "draws": 1000,
+  "sampler": "NUTS (numpyro)",
+  "target_accept": 0.9,
+  "wall_minutes": 0.5
+ },
+ "diagnostics": {
+  "divergences": 0,
+  "rhat_max": 1.01,
+  "ess_bulk_min": 162,
+  "ess_tail_min": 313,
+  "n_params_checked": 68
+ },
+ "hyper": {
+  "tau_mean": 0.299,
+  "tau_90": [
+   0.241,
+   0.367
+  ],
+  "sigma_mean": 8.26,
+  "sigma_90": [
+   7.97,
+   8.56
+  ],
+  "zone_half_life_post_mean_h": {
+   "chest": 29.5,
+   "back": 37.9,
+   "shoulders": 26.3,
+   "arms": 26.5,
+   "legs": 36.0,
+   "core": 23.7
+  },
+  "zone_half_life_true_h": {
+   "chest": 31.2,
+   "back": 35.2,
+   "shoulders": 26.8,
+   "arms": 25.3,
+   "legs": 37.1,
+   "core": 23.6
+  }
+ },
+ "ppc": {
+  "bins_inside_90": 8,
+  "n_bins": 8,
+  "max_abs_freq_gap": 0.0015
+ },
+ "validation_overall": {
+  "hier": {
+   "mean_abs_log_err": 0.117,
+   "median_abs_half_life_err_h": 2.8
+  },
+  "heur": {
+   "mean_abs_log_err": 0.295,
+   "median_abs_half_life_err_h": 7.3
+  },
+  "const": {
+   "mean_abs_log_err": 0.195,
+   "median_abs_half_life_err_h": 4.4
+  },
+  "nopool": {
+   "mean_abs_log_err": 0.239,
+   "median_abs_half_life_err_h": 3.7
+  }
+ },
+ "true_vs_est": {
+  "spearman_hier": 0.868,
+  "spearman_heur": 0.426,
+  "heur_share_offset_at_plus_bound": 0.325,
+  "heur_share_learner_active": 0.594,
+  "heur_share_positive_when_active": 1.0,
+  "heur_share_at_bound_when_active": 0.547
+ },
+ "shrinkage": {
+  "sd_ratio_median_by_sessions": {
+   "1": 0.976,
+   "2": 0.862,
+   "3": 0.817,
+   "4": 0.626,
+   "6": 0.47,
+   "8": 0.59,
+   "12": 0.674,
+   "16": 0.409,
+   "24": 0.295,
+   "32": 0.297,
+   "48": 0.31,
+   "64": 0.262,
+   "80": 0.247
+  },
+  "pooling_median_by_sessions": {
+   "1": 0.92,
+   "2": 0.667,
+   "3": 0.709,
+   "4": 0.477,
+   "6": 0.274,
+   "8": 0.293,
+   "12": 0.106,
+   "16": -0.102,
+   "24": -0.015,
+   "32": 0.083,
+   "48": 0.012,
+   "64": 0.023,
+   "80": 0.001
+  }
+ },
+ "coverage": {
+  "50": 0.506,
+  "80": 0.836,
+  "90": 0.931,
+  "95": 0.961
+ },
+ "coverage_by_bucket": {
+  "1-4 sessions": {
+   "50": 0.558,
+   "80": 0.875,
+   "90": 0.958,
+   "95": 0.992
+  },
+  "24-80 sessions": {
+   "50": 0.508,
+   "80": 0.8,
+   "90": 0.875,
+   "95": 0.908
+  },
+  "6-16 sessions": {
+   "50": 0.45,
+   "80": 0.833,
+   "90": 0.958,
+   "95": 0.983
+  }
+ },
+ "error_by_sessions": {
+  "1-2": {
+   "hier": 0.165,
+   "heur": 0.206,
+   "const": 0.206,
+   "nopool": 0.503
+  },
+  "3-4": {
+   "hier": 0.16,
+   "heur": 0.196,
+   "const": 0.196,
+   "nopool": 0.463
+  },
+  "6-8": {
+   "hier": 0.124,
+   "heur": 0.184,
+   "const": 0.164,
+   "nopool": 0.193
+  },
+  "12-16": {
+   "hier": 0.119,
+   "heur": 0.255,
+   "const": 0.155,
+   "nopool": 0.155
+  },
+  "24-32": {
+   "hier": 0.085,
+   "heur": 0.442,
+   "const": 0.235,
+   "nopool": 0.077
+  },
+  "48-80": {
+   "hier": 0.054,
+   "heur": 0.481,
+   "const": 0.216,
+   "nopool": 0.049
+  }
+ },
+ "error_diff_vs_const_90ci": {
+  "1-2": [
+   -0.041,
+   -0.093,
+   0.005
+  ],
+  "3-4": [
+   -0.036,
+   -0.103,
+   0.03
+  ],
+  "6-8": [
+   -0.04,
+   -0.137,
+   0.046
+  ],
+  "12-16": [
+   -0.036,
+   -0.144,
+   0.051
+  ],
+  "24-32": [
+   -0.15,
+   -0.256,
+   -0.056
+  ],
+  "48-80": [
+   -0.162,
+   -0.239,
+   -0.087
+  ]
+ },
+ "error_diff_vs_heur_90ci": {
+  "1-2": [
+   -0.041,
+   -0.093,
+   0.005
+  ],
+  "3-4": [
+   -0.036,
+   -0.103,
+   0.03
+  ],
+  "6-8": [
+   -0.06,
+   -0.151,
+   0.029
+  ],
+  "12-16": [
+   -0.136,
+   -0.229,
+   -0.048
+  ],
+  "24-32": [
+   -0.357,
+   -0.49,
+   -0.227
+  ],
+  "48-80": [
+   -0.427,
+   -0.53,
+   -0.317
+  ]
+ },
+ "heldout": {
+  "n_reports": 1194,
+  "n_non_fresh": 440,
+  "hier": {
+   "lpd_per_report": -0.6983,
+   "accuracy": 0.7127,
+   "lpd_non_fresh": -1.3298
+  },
+  "heur": {
+   "lpd_per_report": -0.9845,
+   "accuracy": 0.5779,
+   "lpd_non_fresh": -1.3108
+  },
+  "const": {
+   "lpd_per_report": -0.7358,
+   "accuracy": 0.701,
+   "lpd_non_fresh": -1.3898
+  },
+  "nopool": {
+   "lpd_per_report": -0.7002,
+   "accuracy": 0.7161,
+   "lpd_non_fresh": -1.3306
+  }
+ },
+ "cold_start": {
+  "0": {
+   "reports": 1.65,
+   "err_hier": 0.247,
+   "err_plugin": 0.247,
+   "err_heur": 0.243,
+   "err_const": 0.243,
+   "err_nopool": 0.243,
+   "cover90": 0.892,
+   "cover90_plugin": 0.879,
+   "width90": 1.013
+  },
+  "1": {
+   "reports": 6.0,
+   "err_hier": 0.239,
+   "err_plugin": 0.239,
+   "err_heur": 0.243,
+   "err_const": 0.243,
+   "err_nopool": 0.481,
+   "cover90": 0.912,
+   "cover90_plugin": 0.904,
+   "width90": 0.977
+  },
+  "2": {
+   "reports": 9.6,
+   "err_hier": 0.224,
+   "err_plugin": 0.226,
+   "err_heur": 0.243,
+   "err_const": 0.243,
+   "err_nopool": 0.41,
+   "cover90": 0.875,
+   "cover90_plugin": 0.875,
+   "width90": 0.9
+  },
+  "4": {
+   "reports": 18.3,
+   "err_hier": 0.171,
+   "err_plugin": 0.172,
+   "err_heur": 0.243,
+   "err_const": 0.243,
+   "err_nopool": 0.286,
+   "cover90": 0.879,
+   "cover90_plugin": 0.867,
+   "width90": 0.741
+  },
+  "8": {
+   "reports": 33.15,
+   "err_hier": 0.15,
+   "err_plugin": 0.15,
+   "err_heur": 0.243,
+   "err_const": 0.243,
+   "err_nopool": 0.205,
+   "cover90": 0.821,
+   "cover90_plugin": 0.804,
+   "width90": 0.541
+  },
+  "16": {
+   "reports": 62.4,
+   "err_hier": 0.089,
+   "err_plugin": 0.089,
+   "err_heur": 0.319,
+   "err_const": 0.243,
+   "err_nopool": 0.094,
+   "cover90": 0.908,
+   "cover90_plugin": 0.896,
+   "width90": 0.398
+  },
+  "32": {
+   "reports": 123.75,
+   "err_hier": 0.065,
+   "err_plugin": 0.066,
+   "err_heur": 0.405,
+   "err_const": 0.243,
+   "err_nopool": 0.052,
+   "cover90": 0.933,
+   "cover90_plugin": 0.863,
+   "width90": 0.286
+  },
+  "64": {
+   "reports": 243.75,
+   "err_hier": 0.057,
+   "err_plugin": 0.057,
+   "err_heur": 0.427,
+   "err_const": 0.243,
+   "err_nopool": 0.042,
+   "cover90": 0.863,
+   "cover90_plugin": 0.779,
+   "width90": 0.223
+  },
+  "80": {
+   "reports": 304.8,
+   "err_hier": 0.057,
+   "err_plugin": 0.058,
+   "err_heur": 0.434,
+   "err_const": 0.243,
+   "err_nopool": 0.041,
+   "cover90": 0.863,
+   "cover90_plugin": 0.758,
+   "width90": 0.206
+  }
+ },
+ "case_study": {
+  "sessions": 68,
+  "span_days": 118.0,
+  "sessions_per_week": 4.04,
+  "working_sets_total": 1058,
+  "quick_log_sessions": 2,
+  "cardio_entries_excluded": 0,
+  "sessions_without_time_of_day": 40,
+  "median_gap_between_sessions_h_by_zone": {
+   "chest": 94.0,
+   "back": 70.0,
+   "shoulders": 72.0,
+   "arms": 48.0,
+   "legs": 193.0,
+   "core": 70.0
+  },
+  "sessions_training_zone": {
+   "chest": 16,
+   "back": 22,
+   "shoulders": 18,
+   "arms": 26,
+   "legs": 9,
+   "core": 14
+  },
+  "exertion_labels": {
+   "tough": 15,
+   "good": 35,
+   "wiped": 15,
+   "easy": 3
+  },
+  "self_reports_available": 0,
+  "exported_personalDecayOffset": {
+   "chest": 0,
+   "back": 0,
+   "shoulders": 0,
+   "arms": 0,
+   "legs": 0,
+   "core": 0
+  },
+  "replayed_heuristic_offset_final": {
+   "chest": 0.008,
+   "back": 0.008,
+   "shoulders": 0.008,
+   "arms": 0.008,
+   "legs": 0.0024,
+   "core": 0.0078
+  },
+  "replayed_heuristic_half_life_h": {
+   "chest": 49.2,
+   "back": 59.9,
+   "shoulders": 39.3,
+   "arms": 36.1,
+   "legs": 42.8,
+   "core": 32.4
+  },
+  "legs_median_post_session_score": 42.5,
+  "hours_to_fresh_cold_start_median": 39.0,
+  "hours_to_fresh_cold_start_90": [
+   24.0,
+   64.0
+  ],
+  "hours_to_fresh_constant": 40.0,
+  "hours_to_fresh_heuristic": 46.0
+ },
+ "generated_at_utc": "2026-12-13 20:35 UTC",
+ "versions": {
+  "pymc": "5.28.5",
+  "arviz": "0.23.4",
+  "numpyro": "0.22.0",
+  "jax": "0.10.2",
+  "numpy": "2.4.6",
+  "python": "3.11.7"
+ },
+ "seed": 20261214
+}

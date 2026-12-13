@@ -2267,7 +2267,7 @@ button,
     }
 
     .navbar.is-active .nav-links {
-        max-height: 350px;
+        max-height: 560px;
         opacity: 1;
         pointer-events: auto;
     }
