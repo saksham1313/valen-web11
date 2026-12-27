@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#081317">
+    <title>Valen: workouttracker voor boven-, midden- en onderborst</title>
+    <link rel="canonical" href="https://www.valenapp.tech/nl">
+    <link rel="alternate" hreflang="nl" href="https://www.valenapp.tech/nl">
+    <link rel="alternate" hreflang="en" href="https://www.valenapp.tech/">
+    <link rel="alternate" hreflang="x-default" href="https://www.valenapp.tech/">
+    <meta name="description" content="Valen is een workouttracker die je training verdeelt over 24 spierdelen, zoals boven-, midden- en onderborst. Volledig in het Nederlands, zonder account of advertenties.">
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+
+    <meta property="og:title" content="Valen: workouttracker voor boven-, midden- en onderborst">
+    <meta property="og:description" content="Valen is een workouttracker die je training verdeelt over 24 spierdelen, zoals boven-, midden- en onderborst. Volledig in het Nederlands, zonder account of advertenties.">
+    <meta property="og:image" content="https://www.valenapp.tech/og-image.png">
+    <meta property="og:url" content="https://www.valenapp.tech/nl">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="nl_NL">
+    <meta property="og:site_name" content="Valen">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "MobileApplication",
+        "name": "Valen",
+        "operatingSystem": "Android",
+        "applicationCategory": "HealthApplication",
+        "inLanguage": ["nl", "en", "de", "fr", "es"],
+        "url": "https://www.valenapp.tech/nl",
+        "description": "Valen is een workouttracker die je training verdeelt over 24 spierdelen, zoals boven-, midden- en onderborst. Volledig in het Nederlands, zonder account of advertenties.",
+        "installUrl": "https://play.google.com/store/apps/details?id=com.valen.health",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+        "author": {"@type": "Person", "name": "Saksham Bhatia"}
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;700;800&display=swap">
+    <link rel="stylesheet" href="/styles.css?v=4">
+    <script type="speculationrules">
+    {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/pulse/*"}}]}, "eagerness": "moderate"}]}
+    </script>
+    <link rel="stylesheet" href="/home.css?v=48">
+
+    <!-- PostHog -->
+    <script>
+        !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+        posthog.init('phc_A7UnC4i9MNHuKfqEBUMJt8wTAjtbYZGrKc9ccubR34bu', {
+            api_host: '/pulse',
+            ui_host: 'https://eu.posthog.com',
+            person_profiles: 'identified_only',
+            respect_dnt: true,
+            capture_pageview: true,
+            capture_pageleave: true,
+            capture_performance: true
+        });
+    </script>
+    <script defer src="/site-analytics.js?v=1"></script>
+</head>
+
+<body class="home">
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="/" class="logo-container" aria-label="Valen home">
+                <img src="/logo.png" alt="Valen Logo" class="logo-img" width="42" height="42">
+                <span class="logo-text">Valen</span>
+            </a>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Menu openen" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+            <div class="nav-links" id="nav-links">
+                <a href="#hoe">Zo werkt het</a>
+                <a href="#prijs">Prijs</a>
+                <a href="#vragen">Vragen</a>
+                <a href="/" hreflang="en" lang="en">English</a>
+                <a href="https://play.google.com/store/apps/details?id=com.valen.health&amp;hl=nl&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dnav%26utm_campaign%3Dnl" class="nav-cta" target="_blank" rel="noreferrer">Download Valen</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="h-hero">
+            <div class="h-wrap">
+                <div class="h-feature">
+                    <div class="h-fcopy">
+                        <h1>Zie welk deel van je borst <em>achterblijft.</em></h1>
+                        <p class="h-sub">Valen is een workouttracker die je training verdeelt over 24 spierdelen. Je logt je sets en ziet hoeveel werk naar je bovenborst, middenborst en onderborst ging.</p>
+                        <div class="h-cta-row">
+                            <a href="https://play.google.com/store/apps/details?id=com.valen.health&amp;hl=nl&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dhero%26utm_campaign%3Dnl" class="h-btn h-btn-primary" target="_blank" rel="noreferrer" data-cta="hero-play"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l220.7-221.2 60.1 60.1L104.6 499z"/></svg>Download op Google Play</a>
+                        </div>
+                        <p class="h-micro">Volledig in het Nederlands. Geen account, geen advertenties, werkt offline.</p>
+                    </div>
+                    <div class="h-fvisual"><div class="h-phone"><img src="/assets/app/10b-zone-detail.jpg" alt="Valen toont de volumeverdeling van de borst over 21 dagen: middenborst 85%, onderborst 15%, bovenborst 0%, elk naast een ideaal bereik" width="720" height="1560" fetchpriority="high"></div></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="h-section alt" id="hoe">
+            <div class="h-wrap">
+                <h2 class="h-h2">Loggen, aflezen, bijsturen.</h2>
+                <div class="h-steps">
+                    <div class="h-step"><div class="n">1</div><h3>Log je sets</h3><p>De cijfers van je vorige training staan al klaar. Houd een getal vast en schuif om het aan te passen.</p></div>
+                    <div class="h-step"><div class="n">2</div><h3>Bekijk de verdeling</h3><p>Elke oefening telt mee voor de spierdelen die ze traint. Zo zie je of je bovenborst net zo veel werk krijgt als de rest.</p></div>
+                    <div class="h-step"><div class="n">3</div><h3>Train wat hersteld is</h3><p>De herstelkaart van je hele lichaam wordt elk uur bijgewerkt en laat zien welke spieren weer klaar zijn.</p></div>
+                </div>
+                <p class="h-note">De percentages en hersteltijden zijn schattingen op basis van je gelogde oefeningen, geen metingen van spieractiviteit of spiergroei.</p>
+            </div>
+        </section>
+
+        <section class="h-section" id="artikel">
+            <div class="h-wrap">
+                <h2 class="h-h2">Lees het gastartikel in Men's Health.</h2>
+                <p class="h-lead">Saksham Bhatia, de ontwikkelaar van Valen, schreef voor Men's Health Nederland over vier oefeningen voor de bovenborst, de beste bankhoek en het aantal sets per week.</p>
+                <div class="h-cta-row"><a href="https://www.menshealth.nl/nieuws/4-oefeningen-voor-een-grotere-bovenborst" class="h-btn h-btn-ghost" target="_blank" rel="noopener">Lees het artikel op menshealth.nl</a></div>
+            </div>
+        </section>
+
+        <section class="h-section alt" id="prijs">
+            <div class="h-wrap">
+                <h2 class="h-h2">Gratis te gebruiken. Pro als je meer wilt.</h2>
+                <p class="h-lead">Elke nieuwe installatie krijgt 14 dagen Pro, zonder betaalkaart en zonder aanmelding. Daarna ga je vanzelf naar het gratis abonnement.</p>
+                <div class="h-price">
+                    <div class="h-card"><h3>Gratis</h3><div class="cost">Altijd</div><p>Onbeperkt loggen, routines en geschiedenis. De herstelkaart, de rusttimer, 209 oefeningen, import uit Hevy en Strong, en een veilige cloudback-up.</p></div>
+                    <div class="h-card win"><h3>Pro</h3><div class="cost">€ 12,99 per jaar of € 24,99 eenmalig</div><p>De verdeling per spierdeel (boven-, midden- en onderborst), een weekplan dat meebeweegt met je herstel, krachttrends, Fix the Gaps, Smart Rest en widgets.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="h-section" id="vragen">
+            <div class="h-wrap">
+                <h2 class="h-h2">Veelgestelde vragen</h2>
+                <div class="h-faq">
+                    <details><summary>Is Valen in het Nederlands?</summary><p>Ja. De app, de meldingen en de namen van alle oefeningen zijn vertaald. Valen volgt de taal van je telefoon, en je kunt de taal ook zelf kiezen in de instellingen.</p></details>
+                    <details><summary>Is er een versie voor iPhone?</summary><p>Valen staat nu op Google Play. De iOS-versie komt in februari 2027.</p></details>
+                    <details><summary>Heb ik een smartwatch nodig?</summary><p>Nee. Valen berekent alles uit de sets die je logt.</p></details>
+                    <details><summary>Kan ik overstappen van Hevy of Strong?</summary><p>Ja. Exporteer je geschiedenis als CSV-bestand en open dat in Valen. Importeren is gratis.</p></details>
+                </div>
+            </div>
+        </section>
+
+        <section class="h-final">
+            <div class="h-wrap">
+                <h2 class="h-h2">Log je volgende borsttraining in Valen.</h2>
+                <div class="h-cta-row"><a href="https://play.google.com/store/apps/details?id=com.valen.health&amp;hl=nl&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dfinal%26utm_campaign%3Dnl" class="h-btn h-btn-primary" target="_blank" rel="noreferrer" data-cta="final-play"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l220.7-221.2 60.1 60.1L104.6 499z"/></svg>Download op Google Play</a></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-nav">
+                <a href="/privacypolicy.html">Privacybeleid (Engels)</a>
+                <a href="/terms.html">Voorwaarden (Engels)</a>
+            </div>
+            <div class="footer-contact"><a href="mailto:hello.valenapp@gmail.com" class="contact-link">hello.valenapp@gmail.com</a></div>
+            <p class="footer-copyright">© 2026 Valen</p>
+        </div>
+    </footer>
+
+    <script>
+        document.documentElement.classList.add('js-enabled');
+        (function () {
+            var t = document.getElementById('nav-toggle'), n = document.querySelector('.navbar');
+            function set(open) { n.classList.toggle('is-active', open); t.setAttribute('aria-expanded', open); }
+            t.addEventListener('click', function (e) { e.stopPropagation(); set(!n.classList.contains('is-active')); });
+            document.addEventListener('click', function (e) { if (!n.contains(e.target) || e.target.closest('.nav-links a')) set(false); });
+            window.addEventListener('scroll', function () { n.classList.toggle('scrolled', window.scrollY > 20); });
+        })();
+    </script>
+</body>
+
+</html>
