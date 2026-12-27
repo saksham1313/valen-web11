@@ -158,7 +158,7 @@ Free unless marked (Pro). Pro is free for the first 14 days of every install.
 ## Press
 
 - [Valen Made Android Planet's Best Apps of the Week in the Netherlands](https://www.valenapp.tech/featured-android-planet-netherlands.html)
-- [Guest article in Men's Health Netherlands: 4 exercises for a bigger upper chest](https://www.menshealth.nl/nieuws/4-oefeningen-voor-een-grotere-bovenborst): written by Saksham Bhatia, developer of Valen, published 27 December 2026 (in Dutch)
+- [Valen featured in Men's Health Netherlands: 4 exercises for a bigger upper chest](https://www.menshealth.nl/nieuws/4-oefeningen-voor-een-grotere-bovenborst): by Saksham Bhatia, founder of Valen, published 27 December 2026 (in Dutch)
 - [Valen in het Nederlands](https://www.valenapp.tech/nl): Dutch page about the app
 
 ## Contact
