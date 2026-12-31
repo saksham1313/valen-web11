@@ -158,7 +158,7 @@ page = f"""<!DOCTYPE html>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#081317">
     <title>Research: Learning How Fast Each Person Recovers | Valen</title>
-    <link rel="canonical" href="https://www.valenapp.tech/research.html">
+    <link rel="canonical" href="https://www.valenapp.tech/research">
     <meta name="description" content="A hierarchical Bayesian model for personal muscle recovery rates, tested on synthetic users with known rates and one real training log. Methods, results, limitations and the full notebook.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
@@ -167,7 +167,7 @@ page = f"""<!DOCTYPE html>
     <meta property="og:title" content="Research: Learning How Fast Each Person Recovers">
     <meta property="og:description" content="A hierarchical Bayesian model for personal muscle recovery rates, with methods, results, limitations and the full notebook.">
     <meta property="og:image" content="https://www.valenapp.tech/research/figures/fig1_true_vs_estimated.png">
-    <meta property="og:url" content="https://www.valenapp.tech/research.html">
+    <meta property="og:url" content="https://www.valenapp.tech/research">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Valen">
     <meta name="twitter:card" content="summary_large_image">
@@ -210,7 +210,7 @@ page = f"""<!DOCTYPE html>
 
     <nav class="navbar">
         <div class="container nav-container">
-            <a href="index.html" class="logo-container" aria-label="Valen home">
+            <a href="/" class="logo-container" aria-label="Valen home">
                 <img src="logo.png" alt="Valen Logo" class="logo-img" width="42" height="42">
                 <span class="logo-text">Valen</span>
             </a>
@@ -220,12 +220,12 @@ page = f"""<!DOCTYPE html>
                 <span></span>
             </button>
             <div class="nav-links" id="nav-links">
-                <a href="index.html#how">How it works</a>
-                <a href="index.html#features">Features</a>
-                <a href="pricing.html">Pricing</a>
-                <a href="blog.html">Blog</a>
-                <a href="research.html" aria-current="page">Research</a>
-                <a href="index.html#faq">FAQ</a>
+                <a href="/#how">How it works</a>
+                <a href="/#features">Features</a>
+                <a href="/pricing">Pricing</a>
+                <a href="/blog">Blog</a>
+                <a href="/research" aria-current="page">Research</a>
+                <a href="/#faq">FAQ</a>
                 <a href="https://play.google.com/store/apps/details?id=com.valen.health&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dnav%26utm_campaign%3Dresearch" class="nav-cta" target="_blank"
                     rel="noreferrer">Get Valen</a>
             </div>
@@ -234,7 +234,7 @@ page = f"""<!DOCTYPE html>
 
     <main>
         <article class="container" style="max-width: 820px; margin: 0 auto; padding-top: 110px; padding-bottom: 80px;">
-            <nav class="article-breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Research</span></nav>
+            <nav class="article-breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Research</span></nav>
             <p class="kicker" style="text-align: center; margin-bottom: 20px;">RESEARCH</p>
             <h1 class="hero-title" style="font-size: clamp(1.8rem, 5vw, 2.8rem); line-height: 1.15; margin-bottom: 26px; text-align: center;">Learning how fast <span class="text-accent" style="display: inline-block;">each person recovers</span></h1>
             <p style="text-align: center; color: var(--text-faint); font-size: 0.9rem; margin-bottom: 40px;">Saksham Bhatia, Valen &middot; A standalone study. Nothing here changes the app. &middot; Notebook run {R["generated_at_utc"]}</p>
@@ -356,9 +356,9 @@ rating ~ OrderedLogistic(score(t) / sigma, cutpoints / sigma)</div>
                 <p class="footer-motto">Built by people who got tired of wasted sessions.</p>
             </div>
             <div class="footer-nav">
-                <a href="privacypolicy.html">Privacy Policy</a>
-                <a href="terms.html">Terms of Service</a>
-                <a href="delete-account.html">Delete Account</a>
+                <a href="/privacypolicy">Privacy Policy</a>
+                <a href="/terms">Terms of Service</a>
+                <a href="/delete-account">Delete Account</a>
             </div>
             <p class="footer-copyright">© 2026 Valen. All rights reserved.</p>
         </div>

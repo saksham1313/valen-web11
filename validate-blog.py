@@ -40,7 +40,7 @@ def validate(root, slug):
     path=root/(slug+'.html')
     text=path.read_text()
     doc=Document(text)
-    expected='https://www.valenapp.tech/'+slug+'.html'
+    expected='https://www.valenapp.tech/'+slug
     assert 'valen-android-redirect' not in text and 'intent://' not in text, 'Do not add an Android redirect; the Play Store opens only from the download buttons'
     assert len([t for t,a in doc.elements if t=='h1'])==1, 'Exactly one H1 required'
     levels=[int(t[1]) for t,a in doc.elements if re.fullmatch('h[1-6]',t)]
@@ -71,13 +71,16 @@ def validate(root, slug):
                 assert link.scheme=='https', 'External links must use HTTPS'
                 continue
             if not link.path: continue
-            target=root/unquote(link.path.lstrip('/'))
+            assert not link.path.endswith('.html'), f'Internal links use clean URLs without .html: {value}'
+            target=root/(unquote(link.path.lstrip('/')) or 'index.html')
+            # Vercel cleanUrls serves /slug from slug.html
+            if not target.suffix and target.with_suffix('.html').exists(): target=target.with_suffix('.html')
             assert target.exists(), f'Missing internal target: {value}'
             if link.fragment and target.suffix=='.html':
                 ids={a.get('id') for t,a in Document(target.read_text()).elements}
                 assert link.fragment in ids, f'Missing anchor: {value}'
     blog=(root/'blog.html').read_text()
-    assert f'href="{slug}.html"' in blog, 'Missing blog card'
+    assert f'href="/{slug}"' in blog, 'Missing blog card'
     blog_schema=json.loads(re.search(r'<script type="application/ld\+json">\s*(.*?)\s*</script>',blog,re.S).group(1))
     assert sum(p['url']==expected for p in blog_schema['blogPost'])==1, 'Blog schema missing or duplicated'
     tree=ET.parse(root/'sitemap.xml')

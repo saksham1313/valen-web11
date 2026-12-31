@@ -95,69 +95,69 @@ Free unless marked (Pro). Pro is free for the first 14 days of every install.
 ## Pages
 
 - [Homepage](https://www.valenapp.tech/): product overview, feature breakdown, FAQ
-- [Pricing](https://www.valenapp.tech/pricing.html): full Free vs Pro feature and price comparison
+- [Pricing](https://www.valenapp.tech/pricing): full Free vs Pro feature and price comparison
 - [Pricing (machine-readable)](https://www.valenapp.tech/pricing.md): plain-text pricing data for AI agents
-- [Blog](https://www.valenapp.tech/blog.html): comparisons and training-science articles
+- [Blog](https://www.valenapp.tech/blog): comparisons and training-science articles
 
 ## Guides
 
-- [Muscle Subzone Tracking: The Complete Guide to Recovery Apps in 2026](https://www.valenapp.tech/muscle-subzone-tracking-guide.html): what subzone tracking is, how it's calculated, and how the major recovery apps compare on it
+- [Muscle Subzone Tracking: The Complete Guide to Recovery Apps in 2026](https://www.valenapp.tech/muscle-subzone-tracking-guide): what subzone tracking is, how it's calculated, and how the major recovery apps compare on it
 
 ## Comparisons
 
-- [Hevy vs Strong vs Valen](https://www.valenapp.tech/hevy-vs-strong-vs-valen.html)
-- [Fitbod vs Valen](https://www.valenapp.tech/fitbod-vs-valen.html)
-- [Whoop vs Valen](https://www.valenapp.tech/whoop-vs-valen.html)
-- [Fitbit Air vs Valen](https://www.valenapp.tech/fitbit-air-vs-valen.html)
-- [Oura vs Valen](https://www.valenapp.tech/oura-vs-valen.html)
+- [Hevy vs Strong vs Valen](https://www.valenapp.tech/hevy-vs-strong-vs-valen)
+- [Fitbod vs Valen](https://www.valenapp.tech/fitbod-vs-valen)
+- [Whoop vs Valen](https://www.valenapp.tech/whoop-vs-valen)
+- [Fitbit Air vs Valen](https://www.valenapp.tech/fitbit-air-vs-valen)
+- [Oura vs Valen](https://www.valenapp.tech/oura-vs-valen)
 
 ## Training science
 
-- [Free weights versus machines for muscle growth](https://www.valenapp.tech/free-weights-vs-machines-muscle-growth.html): Explains study uncertainty, movement-specific strength and practical equipment selection, with an evidence plot and substitution examples.
+- [Free weights versus machines for muscle growth](https://www.valenapp.tech/free-weights-vs-machines-muscle-growth): Explains study uncertainty, movement-specific strength and practical equipment selection, with an evidence plot and substitution examples.
 
-- [Sets per muscle per week](https://www.valenapp.tech/sets-per-muscle-per-week-volume-guide.html): A practical volume guide with weekly tallies, compound-set counting conventions, schedule comparisons and research limitations.
+- [Sets per muscle per week](https://www.valenapp.tech/sets-per-muscle-per-week-volume-guide): A practical volume guide with weekly tallies, compound-set counting conventions, schedule comparisons and research limitations.
 
-- [Poor sleep and strength training](https://www.valenapp.tech/poor-sleep-strength-training-workout.html): Explains sleep-loss evidence and practical workout decisions, with a confidence-interval chart and an illustrative log.
+- [Poor sleep and strength training](https://www.valenapp.tech/poor-sleep-strength-training-workout): Explains sleep-loss evidence and practical workout decisions, with a confidence-interval chart and an illustrative log.
 
-- [Protein digestion and muscle recovery](https://www.valenapp.tech/protein-digestion-muscle-recovery.html): Follows dietary protein through digestion and muscle protein turnover, with study limitations and practical food/workout records.
+- [Protein digestion and muscle recovery](https://www.valenapp.tech/protein-digestion-muscle-recovery): Follows dietary protein through digestion and muscle protein turnover, with study limitations and practical food/workout records.
 
-- [Eccentric training, tempo and recovery](https://www.valenapp.tech/eccentric-training-lowering-weights-recovery.html): Distinguishes ordinary lowering, slow tempo and eccentric overload, with study limitations and a practical logging checklist.
+- [Eccentric training, tempo and recovery](https://www.valenapp.tech/eccentric-training-lowering-weights-recovery): Distinguishes ordinary lowering, slow tempo and eccentric overload, with study limitations and a practical logging checklist.
 
-- [Why Your Chest Never Grows Evenly](https://www.valenapp.tech/chest-recovery-imbalance.html): upper vs mid vs lower pec fiber recruitment and recovery
-- [Why Your Back Still Looks Small](https://www.valenapp.tech/back-recovery-imbalance.html): lats vs traps vs rear delts, and why biceps often steal the work
-- [Quad Dominant? Here's Why Your Hamstrings Never Catch Up](https://www.valenapp.tech/quad-hamstring-imbalance.html): quad vs hamstring imbalance and injury risk
-- [Why Your Arms Still Look Small](https://www.valenapp.tech/arm-recovery-imbalance.html): why triceps, not biceps, make up most of your arm
-- [Why You're Probably Doing More Pushing Than Pulling](https://www.valenapp.tech/push-pull-imbalance.html): push/pull volume ratio and shoulder health
-- [Why Your Shoulders Never Seem to Recover](https://www.valenapp.tech/why-shoulders-never-recover.html): anterior/lateral/posterior deltoid recovery
+- [Why Your Chest Never Grows Evenly](https://www.valenapp.tech/chest-recovery-imbalance): upper vs mid vs lower pec fiber recruitment and recovery
+- [Why Your Back Still Looks Small](https://www.valenapp.tech/back-recovery-imbalance): lats vs traps vs rear delts, and why biceps often steal the work
+- [Quad Dominant? Here's Why Your Hamstrings Never Catch Up](https://www.valenapp.tech/quad-hamstring-imbalance): quad vs hamstring imbalance and injury risk
+- [Why Your Arms Still Look Small](https://www.valenapp.tech/arm-recovery-imbalance): why triceps, not biceps, make up most of your arm
+- [Why You're Probably Doing More Pushing Than Pulling](https://www.valenapp.tech/push-pull-imbalance): push/pull volume ratio and shoulder health
+- [Why Your Shoulders Never Seem to Recover](https://www.valenapp.tech/why-shoulders-never-recover): anterior/lateral/posterior deltoid recovery
 
-- [Should You Train a Sore Muscle? What Soreness Says About Recovery](https://www.valenapp.tech/should-you-train-sore-muscles.html): soreness, recovery time after lifting, and when to train or rest, with five cited studies (DOMS vs muscle damage, failure vs non-failure recovery, repeated bout effect, training frequency)
+- [Should You Train a Sore Muscle? What Soreness Says About Recovery](https://www.valenapp.tech/should-you-train-sore-muscles): soreness, recovery time after lifting, and when to train or rest, with five cited studies (DOMS vs muscle damage, failure vs non-failure recovery, repeated bout effect, training frequency)
 
-- [Case Study: The Rear Delt Nobody Was Training](https://www.valenapp.tech/example-scenario-neglected-rear-delts.html): illustrative case study (composite lifter, indicative numbers) of subzone diagnosis, corrective sessions and what they do and do not mean
+- [Case Study: The Rear Delt Nobody Was Training](https://www.valenapp.tech/example-scenario-neglected-rear-delts): illustrative case study (composite lifter, indicative numbers) of subzone diagnosis, corrective sessions and what they do and do not mean
 
 ## Product guides
 
-- [Muscle Recovery Map: See Which Muscles Are Ready to Train Today](https://www.valenapp.tech/muscle-recovery-map.html): what the free recovery map shows, how fatigue from each set is calculated and fades hour by hour, suggested exercises, readiness, correcting the map (sore, injured, body check), 24 subzones
-- [The Best Muscle Recovery Apps in 2026: An Honest List](https://www.valenapp.tech/best-muscle-recovery-apps.html): Valen, Fitbod, JEFIT, Whoop and Oura compared: log-based vs wearable recovery, per-muscle detail, platforms, free plans and prices (Dec 2026)
-- [A Free Fitbod Alternative with a Muscle Recovery Map](https://www.valenapp.tech/fitbod-alternative.html): free Fitbod alternative for Android: recovery map in 24 subzones, suggested exercises, adaptive plan (Pro), prices side by side, and what is different (no generated workouts, no Fitbod import)
-- [The Best Free Workout Tracker Apps for Android, No Subscription Needed](https://www.valenapp.tech/free-workout-tracker-android.html): FitNotes, Hevy, Strong and Valen free plans compared: routine and custom exercise limits, history, ads, accounts, lifetime prices, which suits whom
-- [What Valen Does Not Do](https://www.valenapp.tech/what-valen-does-not-do.html): scope notes on platforms, programs and how recovery is estimated
-- [Your Data in Valen](https://www.valenapp.tech/workout-app-data-privacy-offline.html): no account, offline use, on-device data, free JSON export, optional free cloud backup with safety rails, deleting your backup or account, anonymous analytics
-- [A Free Hevy Alternative That Shows Which Muscles Are Ready](https://www.valenapp.tech/hevy-alternative.html): free Hevy alternative for Android: recovery map, unlimited free routines and history, no ads, and moving Hevy history in 3 steps
-- [A Free Strong App Alternative with No Ads and a Muscle Recovery Map](https://www.valenapp.tech/strong-app-alternative.html): free, ad-free Strong alternative for Android: fast logging, recovery map, unlimited free routines and history, and moving Strong history in 3 steps
-- [Import Your Hevy or Strong Workouts](https://www.valenapp.tech/import-workouts-from-hevy-strong.html): how the free CSV import works, exercise matching, the review step, units, dates and duplicates
-- [Every Way to Log a Workout in Valen](https://www.valenapp.tech/workout-logging-features.html): hold-to-dial, set types, supersets, RPE, cardio, holds, carries, past workouts, records and safety nets
-- [The Valen Exercise Library](https://www.valenapp.tech/exercise-library-custom-exercises.html): 209 exercises mapped to 24 subzones, filters by muscle part and equipment, form guides, exercise history and unlimited custom exercises
-- [Share Stickers, Widgets and Notifications](https://www.valenapp.tech/workout-share-stickers-widgets.html): story share cards and transparent stickers, four home screen widgets (Pro), the live rest notification and the daily reminder
-- [An Honest Review of Workout App Paid Tiers](https://www.valenapp.tech/workout-app-paid-tiers-honest-review.html): Hevy Pro, Strong PRO and Valen Pro prices (monthly, yearly, lifetime), free plan limits (Hevy 4 routines and 7 custom exercises, Strong 3 routines, Valen no cap), what each paid tier adds, three-year cost
+- [Muscle Recovery Map: See Which Muscles Are Ready to Train Today](https://www.valenapp.tech/muscle-recovery-map): what the free recovery map shows, how fatigue from each set is calculated and fades hour by hour, suggested exercises, readiness, correcting the map (sore, injured, body check), 24 subzones
+- [The Best Muscle Recovery Apps in 2026: An Honest List](https://www.valenapp.tech/best-muscle-recovery-apps): Valen, Fitbod, JEFIT, Whoop and Oura compared: log-based vs wearable recovery, per-muscle detail, platforms, free plans and prices (Dec 2026)
+- [A Free Fitbod Alternative with a Muscle Recovery Map](https://www.valenapp.tech/fitbod-alternative): free Fitbod alternative for Android: recovery map in 24 subzones, suggested exercises, adaptive plan (Pro), prices side by side, and what is different (no generated workouts, no Fitbod import)
+- [The Best Free Workout Tracker Apps for Android, No Subscription Needed](https://www.valenapp.tech/free-workout-tracker-android): FitNotes, Hevy, Strong and Valen free plans compared: routine and custom exercise limits, history, ads, accounts, lifetime prices, which suits whom
+- [What Valen Does Not Do](https://www.valenapp.tech/what-valen-does-not-do): scope notes on platforms, programs and how recovery is estimated
+- [Your Data in Valen](https://www.valenapp.tech/workout-app-data-privacy-offline): no account, offline use, on-device data, free JSON export, optional free cloud backup with safety rails, deleting your backup or account, anonymous analytics
+- [A Free Hevy Alternative That Shows Which Muscles Are Ready](https://www.valenapp.tech/hevy-alternative): free Hevy alternative for Android: recovery map, unlimited free routines and history, no ads, and moving Hevy history in 3 steps
+- [A Free Strong App Alternative with No Ads and a Muscle Recovery Map](https://www.valenapp.tech/strong-app-alternative): free, ad-free Strong alternative for Android: fast logging, recovery map, unlimited free routines and history, and moving Strong history in 3 steps
+- [Import Your Hevy or Strong Workouts](https://www.valenapp.tech/import-workouts-from-hevy-strong): how the free CSV import works, exercise matching, the review step, units, dates and duplicates
+- [Every Way to Log a Workout in Valen](https://www.valenapp.tech/workout-logging-features): hold-to-dial, set types, supersets, RPE, cardio, holds, carries, past workouts, records and safety nets
+- [The Valen Exercise Library](https://www.valenapp.tech/exercise-library-custom-exercises): 209 exercises mapped to 24 subzones, filters by muscle part and equipment, form guides, exercise history and unlimited custom exercises
+- [Share Stickers, Widgets and Notifications](https://www.valenapp.tech/workout-share-stickers-widgets): story share cards and transparent stickers, four home screen widgets (Pro), the live rest notification and the daily reminder
+- [An Honest Review of Workout App Paid Tiers](https://www.valenapp.tech/workout-app-paid-tiers-honest-review): Hevy Pro, Strong PRO and Valen Pro prices (monthly, yearly, lifetime), free plan limits (Hevy 4 routines and 7 custom exercises, Strong 3 routines, Valen no cap), what each paid tier adds, three-year cost
 
-- [The Workout App With Zero Learning Curve](https://www.valenapp.tech/workout-app-no-learning-curve.html): Quick Log, automatic recovery analysis and suggested exercises, with no fitness knowledge needed
-- [The Ad-Free Workout App](https://www.valenapp.tech/ad-free-workout-app.html): no ads on the free plan, no social feed, on-device data by default
-- [The Smart Rest Timer](https://www.valenapp.tech/smart-rest-timer.html): how Smart Rest (Pro) calculates rest from fatigue cost, load and set number, and what the research says
-- [Unlimited Workout Routines](https://www.valenapp.tech/unlimited-workout-routines.html): unlimited free routines, 209 exercises, warm-up, drop and failure sets, and Quick Log
+- [The Workout App With Zero Learning Curve](https://www.valenapp.tech/workout-app-no-learning-curve): Quick Log, automatic recovery analysis and suggested exercises, with no fitness knowledge needed
+- [The Ad-Free Workout App](https://www.valenapp.tech/ad-free-workout-app): no ads on the free plan, no social feed, on-device data by default
+- [The Smart Rest Timer](https://www.valenapp.tech/smart-rest-timer): how Smart Rest (Pro) calculates rest from fatigue cost, load and set number, and what the research says
+- [Unlimited Workout Routines](https://www.valenapp.tech/unlimited-workout-routines): unlimited free routines, 209 exercises, warm-up, drop and failure sets, and Quick Log
 
 ## Press
 
-- [Valen Made Android Planet's Best Apps of the Week in the Netherlands](https://www.valenapp.tech/featured-android-planet-netherlands.html)
+- [Valen Made Android Planet's Best Apps of the Week in the Netherlands](https://www.valenapp.tech/featured-android-planet-netherlands)
 - [Valen featured in Men's Health Netherlands: 4 exercises for a bigger upper chest](https://www.menshealth.nl/nieuws/4-oefeningen-voor-een-grotere-bovenborst): by Saksham Bhatia, founder of Valen, published 27 December 2026 (in Dutch)
 - [Valen in het Nederlands](https://www.valenapp.tech/nl): Dutch page about the app
 
